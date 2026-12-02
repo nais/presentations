@@ -714,10 +714,10 @@ layout: default
   <div class="feature-card">
     <h3>Veien gjennom Fleet</h3>
     <ul class="status">
-      <li><span class="chip blue">1</span>Teamet registrerer MCP-serveren i <code>/fleet</code>.</li>
-      <li><span class="chip blue">2</span><code>fleet-control</code> vurderer endringen. Mer tilgang går til team copilot for godkjenning.</li>
-      <li><span class="chip blue">3</span><code>fleet-gateway</code> henter ruten (<code>/mcp/&lt;team&gt;/&lt;navn&gt;</code>) fra <code>fleet-control</code>.</li>
-      <li><span class="chip blue">4</span><code>accessPolicy</code> i <code>nais.yaml</code> slipper inn <code>fleet-gateway</code>.</li>
+      <li><span class="chip blue">1</span><span>Teamet registrerer MCP-serveren i <code>/fleet</code>.</span></li>
+      <li><span class="chip blue">2</span><span><code>fleet-control</code> vurderer endringen. Mer tilgang går til team copilot for godkjenning.</span></li>
+      <li><span class="chip blue">3</span><span><code>fleet-gateway</code> henter ruten (<code>/mcp/&lt;team&gt;/&lt;navn&gt;</code>) fra <code>fleet-control</code>.</span></li>
+      <li><span class="chip blue">4</span><span><code>accessPolicy</code> i <code>nais.yaml</code> slipper inn <code>fleet-gateway</code>.</span></li>
       <li><span class="chip blue">5</span>Klienten kaller med brukerens innlogging. Gatewayen sjekker verktøylisten og logger.</li>
     </ul>
   </div>
@@ -725,8 +725,8 @@ layout: default
     <h3>Klienter og kontroll</h3>
     <ul class="status">
       <li><span class="chip green">kjører</span>Klienter i dag: VS Code, Copilot CLI og OpenCode.</li>
-      <li><span class="chip slate">visjon</span>Senere også jobber i <code>fleet-runtime</code>.</li>
-      <li><span class="chip green">kjører</span>Trekk tilbake i <code>/fleet</code>, så forsvinner ruten fra gatewayen.</li>
+      <li><span class="chip slate">visjon</span><span>Senere også jobber i <code>fleet-runtime</code>.</span></li>
+      <li><span class="chip green">kjører</span><span>Trekk tilbake i <code>/fleet</code>, så forsvinner ruten fra gatewayen.</span></li>
       <li><span class="chip amber">neste</span>Egne regler per verktøykall og agentprofil i gatewayen.</li>
     </ul>
   </div>
@@ -847,21 +847,21 @@ layout: default
   <div class="feature-card">
     <h3>Status nå</h3>
     <ul class="status">
-      <li><span class="chip green">kjører</span><code>fleet-gateway</code>, <code>fleet-control</code> og <code>/fleet</code> i lukket pilot i prod, bak naisdevice.</li>
+      <li><span class="chip green">kjører</span><span><code>fleet-gateway</code>, <code>fleet-control</code> og <code>/fleet</code> i lukket pilot i prod, bak naisdevice.</span></li>
       <li><span class="chip green">kjører</span>MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret.</li>
       <li><span class="chip amber">under arbeid</span>Tilbaketrekking/nødbryter for jobber og blokkering av ugodkjente Skills og Apps.</li>
       <li><span class="chip amber">neste</span>Regler per kall, agentprofiler og målbilde for identitet med Nais.</li>
-      <li><span class="chip slate">visjon</span><code>fleet-runtime</code> på eget GKE-cluster (ikke bygget).</li>
+      <li><span class="chip slate">visjon</span><span><code>fleet-runtime</code> på eget GKE-cluster (ikke bygget).</span></li>
     </ul>
   </div>
   <div class="feature-card green">
     <h3>Fem faser, fra få team til hele Nav</h3>
     <ul class="status">
-      <li><span class="chip green">kjører</span><b>Fase 1 · Gateway og register:</b> pilot i prod, revisjon av hvert kall.</li>
-      <li><span class="chip amber">neste</span><b>Fase 2 · fleet-control:</b> selvbetjening, godkjenning, innsyn og regler per kall.</li>
-      <li><span class="chip amber">neste</span><b>Fase 3 · Identitet:</b> målbilde med Nais, to–tre pilotteam (f.eks. Aksel Studio).</li>
-      <li><span class="chip slate">visjon</span><b>Fase 4 · fleet-runtime:</b> sandkasse per jobb for alle produktteam (f.eks. migrering av eldre systemer).</li>
-      <li><span class="chip slate">visjon</span><b>Fase 5 · Bredere bruk:</b> sikkerhetstest, oppdatert ROS og hele seksjoner.</li>
+      <li><span class="chip green">kjører</span><span><b>Fase 1 · Gateway og register:</b> pilot i prod, revisjon av hvert kall.</span></li>
+      <li><span class="chip amber">neste</span><span><b>Fase 2 · fleet-control:</b> selvbetjening, godkjenning, innsyn og regler per kall.</span></li>
+      <li><span class="chip amber">neste</span><span><b>Fase 3 · Identitet:</b> målbilde med Nais, to–tre pilotteam (f.eks. Aksel Studio).</span></li>
+      <li><span class="chip slate">visjon</span><span><b>Fase 4 · fleet-runtime:</b> sandkasse per jobb for alle produktteam (f.eks. migrering av eldre systemer).</span></li>
+      <li><span class="chip slate">visjon</span><span><b>Fase 5 · Bredere bruk:</b> sikkerhetstest, oppdatert ROS og hele seksjoner.</span></li>
     </ul>
   </div>
 </div>
@@ -898,16 +898,16 @@ layout: default
   <div class="feature-card">
     <h3>Forstå og flytte koden</h3>
     <ul class="status">
-      <li><span class="chip amber">eksempel</span><b>Lesende MCP-server</b> over det eldre systemet: kode, skjema, batchjobber og kontrakter, ingen data.</li>
-      <li><span class="chip amber">eksempel</span><b>Migreringsoppskrifter som Skills:</b> alltid nyeste versjon tilgjengelig for agentene.</li>
-      <li><span class="chip slate">visjon</span><b>Masse-migrering i fleet-runtime:</b> sandkasse på tvers av repoer, én PR per app som teamet godkjenner. Nødbryter stopper batchen.</li>
+      <li><span class="chip amber">eksempel</span><span><b>Lesende MCP-server</b> over det eldre systemet: kode, skjema, batchjobber og kontrakter, ingen data.</span></li>
+      <li><span class="chip amber">eksempel</span><span><b>Migreringsoppskrifter som Skills:</b> alltid nyeste versjon tilgjengelig for agentene.</span></li>
+      <li><span class="chip slate">visjon</span><span><b>Masse-migrering i fleet-runtime:</b> sandkasse på tvers av repoer, én PR per app som teamet godkjenner. Nødbryter stopper batchen.</span></li>
     </ul>
   </div>
   <div class="feature-card blue">
     <h3>Teste og bytte ut trygt</h3>
     <ul class="status">
-      <li><span class="chip amber">eksempel</span><b>Likhetstest med Dolly:</b> sammenlign gammel og ny løsning med syntetiske testdata.</li>
-      <li><span class="chip amber">eksempel</span><b>Stabil rute i fleet-gateway:</b> samme adresse utad mens baksiden byttes ut bit for bit.</li>
+      <li><span class="chip amber">eksempel</span><span><b>Likhetstest med Dolly:</b> sammenlign gammel og ny løsning med syntetiske testdata.</span></li>
+      <li><span class="chip amber">eksempel</span><span><b>Stabil rute i fleet-gateway:</b> samme adresse utad mens baksiden byttes ut bit for bit.</span></li>
     </ul>
   </div>
 </div>
