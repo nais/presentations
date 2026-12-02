@@ -686,7 +686,7 @@ layout: default
     </main>
   </div>
 </BrowserWindow>
-<p class="fl-api"><span class="chip amber">under arbeid</span> Skills og MCP Apps blokkeres til de er godkjent (MCP Apps låses på digest, Skills alltid nyeste). <span class="chip green ml-1">kjører</span> Hvert kall logges med bruker, klient, verktøy og utfall. <span class="chip amber ml-1">neste</span> Fullt innsyn per jobb for team, eiere og revisorer i <code>fleet-radar</code>.</p>
+<p class="fl-api"><span class="chip green">kjører</span> Skills og MCP Apps blokkeres til de er godkjent. <span class="chip green ml-1">kjører</span> Hvert kall logges med bruker, klient, verktøy og utfall. <span class="chip amber ml-1">neste</span> Fullt innsyn per jobb for team, eiere og revisorer i <code>fleet-radar</code>.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
@@ -695,7 +695,7 @@ layout: default
 - Besluttet: alle team kan sende inn. Endringer som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS), godkjennes av team copilot. Andre endringer publiseres med en gang. Alt logges
 - Sliden viser siden for eierteamet mens versjon 4 venter på team copilot, fordi den legger til et verktøy. Data er oppdiktet. Kjører i lukket pilot i prod siden 26. november, bak naisdevice
 - Siden gir kodebiten til nais.yaml som slipper inn fleet-gateway. Fleet kan ikke sjekke dette selv ennå
-- Skills og MCP Apps: gatewayen blokkerer Skills og MCP Apps til de er godkjent (under arbeid). MCP Apps låses på digest, mens Skills alltid henter nyeste godkjente versjon
+- Skills og MCP Apps: gatewayen blokkerer Skills og MCP Apps til de er godkjent. MCP Apps låses på digest, mens Skills alltid henter nyeste godkjente versjon
 - Innsyn og revisjon: i dag logger fleet-gateway hvert verktøykall med bruker, klient, verktøy og utfall. Neste steg er fleet-radar med fullt innsyn per agentjobb (hvem som spurte, fra hvilken app, hvilken agent og profil, hvert modell- og verktøykall, hvilke regler som ble sjekket, hvem som godkjente, én trace-ID gjennom hele jobben). Teamet, eierne og revisorene ser det samme. Om innholdet i prompter og svar skal lagres, er ikke bestemt
 - Eierteamet kan trekke tilbake en MCP-server uten godkjenning fra andre. Er feilen i koden, ruller teamet tilbake appen i Nais. Plattformteamet har nødstopp i fleet-gateway
 - Overgang: «Hvordan går veien fra registrering i /fleet til første kall?»
@@ -849,7 +849,7 @@ layout: default
     <ul class="status">
       <li><span class="chip green">kjører</span><span><code>fleet-gateway</code>, <code>fleet-control</code> og <code>/fleet</code> i lukket pilot i prod, bak naisdevice.</span></li>
       <li><span class="chip green">kjører</span>MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret.</li>
-      <li><span class="chip amber">under arbeid</span>Tilbaketrekking/nødbryter for jobber og blokkering av ugodkjente Skills og Apps.</li>
+      <li><span class="chip amber">under arbeid</span>Tilbaketrekking/nødbryter for jobber.</li>
       <li><span class="chip amber">neste</span>Regler per kall, agentprofiler og målbilde for identitet med Nais.</li>
       <li><span class="chip slate">visjon</span><span><code>fleet-runtime</code> på eget GKE-cluster (ikke bygget).</span></li>
     </ul>
@@ -872,7 +872,7 @@ layout: default
 
 <!--
 - Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 26. november, bak naisdevice
-- Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber, og blokkering av ugodkjente Skills og MCP Apps
+- Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
 - Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner
 - Fem faser, hver med krav før neste (kan overlappe, ingen datoer):
   - Fase 1 (kjører): gateway og register i prod med revisjon av hvert kall; gjenstår kvote som tåler omstart og felles hendelsesrutine
