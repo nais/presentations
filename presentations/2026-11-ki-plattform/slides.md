@@ -995,7 +995,8 @@ layout: default
 <p class="tagline mt-2">Teamene eier agentene. Fleet gjør det trygt å sette dem i produksjon.</p>
 
 ::default::
-<div class="three mt-4">
+<h2 class="text-2xl font-bold text-center mt-14 mb-6">Gjør dette på mandag</h2>
+<div class="three">
   <div class="feature-card">
     <h3>1. Registrer en MCP-server</h3>
     <p>Gå til <code>/fleet</code> (lukket pilot i prod, bak naisdevice) og registrer teamets første server.</p>
@@ -1009,20 +1010,6 @@ layout: default
     <p>Ta kontakt i <code>#ki-produktutvikling-diskusjon</code> hvis dere vil prøve ut eller lurer på noe.</p>
   </div>
 </div>
-<svg class="dg fly" style="max-height: 135px; margin-top: 0.75rem" viewBox="0 0 880 340" role="img" aria-label="Seks piler i trekantformasjon stiger mot øvre høyre hjørne. En stiplet linje foran den fremste pilen viser kursen.">
-  <g class="climb">
-    <path d="M572 98L620 50" class="course"/>
-    <path d="M607 48h15v15" class="courseh"/>
-    <g transform="translate(540 130) rotate(45)">
-      <FleetShip x="0" y="0" scale="2" trail="6" class="lead"/>
-      <FleetShip x="-29" y="50" scale="1.7" trail="6"/>
-      <FleetShip x="29" y="50" scale="1.7" trail="6"/>
-      <FleetShip x="-58" y="100" scale="1.7" trail="6"/>
-      <FleetShip x="0" y="100" scale="1.7" trail="6"/>
-      <FleetShip x="58" y="100" scale="1.7" trail="6"/>
-    </g>
-  </g>
-</svg>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
