@@ -69,11 +69,12 @@ fonts:
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-Overgang: «La oss se på fem agenter.»
+Overgang: «La oss se på fire agenter.»
 
 - Dette er en plan med gjeldende retning. Den er ikke låst, og eieren har sagt at ingenting er hugget i stein
-- Merkelappene: «besluttet» er bestemt av eieren, «forslag» er vår anbefaling, «visjon» er retningen uten plan, «hypotese» er noe vi tror, men ikke har avtalt med noen
-- Rekkefølgen i fem deler: 1) Eksempel: fem agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor: felles behov, formål og grenser, og visjonen. 3) Hvordan: laget mellom appene og modellene, fire moduler, fleet-runtime og egen modell. 4) Tillit: ansvar, selvbetjening og godkjenning, tilgang, forslag mot beslutning, og innsyn. 5) Veien videre: status, skalering, fem faser, seks spørsmål og avslutning
+- Statusordene vi bruker: «finnes» og «kjører» er i drift, «under arbeid» bygges nå, «neste» er planlagt steg, «eksempel» viser en tenkt bruk, og «visjon» er retningen uten ferdig løsning
+- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, fire moduler og fleet-runtime. 3) Tillit og praksis: ansvar, selvbetjening i /fleet, godkjenning og innsyn, fra registrering til første kall, tilgang og forslag mot beslutning. 4) Veien videre: status og veikart, migrering av eldre systemer, seks spørsmål og avslutning. Vedlegg: egen modell og kostnad
+- Status: lukket pilot i prod siden 26. november, bak naisdevice
 - Navnet: nav-fleet, til daglig Fleet, på linje med Nais, Nada og Aksel. nav-pilot var én pilot. Fleet er en flåte i produksjon, og plattformen er flåtestyringen
 - Modulene er fire: fleet-gateway, fleet-control, fleet-runtime og fleet-radar for innsyn og revisjon. I tillegg kommer et offentlig register og MCP-servere som teamene eier
 - Kjente navn utenfor Nav: Rancher Fleet, Fleet (enhetsstyring) og JetBrains Fleet. Vi har ikke sjekket varemerker
@@ -81,11 +82,11 @@ Overgang: «La oss se på fem agenter.»
 
 ---
 layout: default
-clicks: 4
+clicks: 3
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Fem agenter, samme behov</h1>
+<h1 class="text-3xl font-bold">Fire agenter, samme behov</h1>
 <p class="subtitle">Ulike team og formål. Under vannlinjen trenger alle det samme</p>
 
 ::default::
@@ -95,8 +96,7 @@ clicks: 4
     <span :class="{ on: $clicks === 0 }">Aksel Studio <i class="st ok">finnes</i></span>
     <span :class="{ on: $clicks === 1 }">Dolly <i class="st">eksempel</i></span>
     <span :class="{ on: $clicks === 2 }">Nais Console <i class="st">eksempel</i></span>
-    <span :class="{ on: $clicks === 3 }">Titt På Ting <i class="st">eksempel</i></span>
-    <span :class="{ on: $clicks === 4 }" class="later">Saksbehandling <i class="st">senere fase</i></span>
+    <span :class="{ on: $clicks === 3 }">Støtte til etterlevelse <i class="st">eksempel</i></span>
   </div>
   <div class="five-frame">
     <div class="app ax" :class="{ on: $clicks === 0 }">
@@ -144,26 +144,18 @@ clicks: 4
       </BrowserWindow>
     </div>
     <div class="app tt" :class="{ on: $clicks === 3 }">
-      <BrowserWindow url="titt på ting (skisse)" class="aw">
-        <div class="tt-tabs"><span class="on">Vulnerabilities</span><span>Compliance</span><span>Golden Path</span></div>
+      <BrowserWindow url="støtte til etterlevelse (skisse)" class="aw">
+        <div class="tt-tabs"><span class="on">Etterlevelse</span><span>Krav</span><span>Kilder</span></div>
         <div class="tt-grid">
           <main>
-            <h4>Vulnerability prioritization that makes sense</h4>
-            <div class="tt-buckets"><div><b>0</b>Immediately</div><div class="m"><b>18</b>Must be prioritized</div><div><b>634</b>Must be scheduled</div></div>
-            <div class="tt-group"><b>team/app</b> (15 vulnerabilities)<span>Rebuild base image: 15 vulnerabilities in 2 OS packages</span></div><div class="tt-group"><b>team/app-2</b> (3 vulnerabilities)<span>Upgrade dependency: 3 vulnerabilities in 1 library</span></div><table class="tt-list"><tr><th>App</th><th>Pakke</th><th>Prioritet</th></tr><tr><td>app</td><td>openssl</td><td>must be prioritized</td></tr><tr><td>app</td><td>libxml2</td><td>must be prioritized</td></tr><tr><td>app-2</td><td>json-bibliotek</td><td>must be scheduled</td></tr><tr><td>app-3</td><td>zlib</td><td>must be scheduled</td></tr></table>
+            <h4>Krav til dokumentasjon for min-app</h4>
+            <div class="tt-buckets"><div><b>14</b>Ferdig</div><div class="m"><b>3</b>Utkast klar</div><div><b>2</b>Mangler svar</div></div>
+            <div class="tt-group"><b>K123 · Tilgangsstyring</b><span>Kilder: nais.yaml, Behandlingskatalogen</span></div>
+            <div class="tt-group"><b>K148 · Logging og sporbarhet</b><span>Kilder: kodebase, Nais-oppsett</span></div>
+            <table class="tt-list"><tr><th>Krav</th><th>Kilde</th><th>Status</th></tr><tr><td>K123</td><td>nais.yaml</td><td>utkast klar</td></tr><tr><td>K148</td><td>kodebase</td><td>utkast klar</td></tr><tr><td>K162</td><td>Behandlingskat.</td><td>utkast klar</td></tr></table>
           </main>
-          <aside class="tt-chat"><p class="bot">Disse er prioritert fordi appene er eksponert og det finnes en fiks i et nyere base image.</p><div class="tt-pr">Bygg nytt base image · PR i 4 apper <u>Godkjenn</u></div><small>Teamets eier godkjenner</small></aside>
+          <aside class="tt-chat"><p class="bot">Utkast til K123 er klart med kilder fra kode, Nais-oppsett og Behandlingskatalogen.</p><div class="tt-pr">Forslag til svar (K123) <u>Godkjenn</u></div><small>Teamet godkjenner svaret</small></aside>
         </div>
-      </BrowserWindow>
-    </div>
-    <div class="app sb" :class="{ on: $clicks === 4 }">
-      <BrowserWindow url="saksbehandling (skisse)" class="aw">
-        <div class="sb-grid">
-          <nav><b>Dokumenter</b><span>Søknad</span><span>Vedlegg 1</span><span>Vedlegg 2</span><span>Notat</span></nav>
-          <main><h4>Sak</h4><dl class="sb-dl"><dt>Sakstype</dt><dd>Søknad om tjeneste</dd><dt>Mottatt</dt><dd>3. november</dd><dt>Status</dt><dd>Venter på vedlegg</dd><dt>Dokumenter</dt><dd>4</dd><dt>Saksbehandler</dt><dd>tildelt</dd><dt>Frist</dt><dd>om 14 dager</dd></dl><div class="sb-doc"><b>Søknad</b><div class="fld"></div><div class="fld"></div><div class="fld s"></div><div class="fld"></div><div class="fld s"></div></div></main>
-          <aside><b>Utkast til oppsummering</b><p>Søknaden mangler et vedlegg. <sup>[1]</sup></p><p>Søkeren har levert to av tre dokumenter. <sup>[2]</sup></p><div class="sb-act"><span>Rediger</span><u>Godkjenn</u></div></aside>
-        </div>
-        <div class="sb-later">senere fase</div>
       </BrowserWindow>
     </div>
   </div>
@@ -189,19 +181,13 @@ clicks: 4
       <p>Utvikleren bestemmer om rettelsen skal bli en PR.</p>
     </div>
     <div class="uc" :class="{ on: $clicks === 3 }">
-      <h3>Titt På Ting <span class="chip amber">eksempel</span></h3>
-      <p>Teamet har mange sårbarheter å rydde i.</p>
-      <p>Agenten forklarer hva som haster, og foreslår et nytt base image.</p>
-      <p>Teamets eier godkjenner endringen.</p>
-    </div>
-    <div class="uc later" :class="{ on: $clicks === 4 }">
-      <h3>Saksbehandling <span class="chip slate">senere fase</span></h3>
-      <p>Saksbehandleren får et utkast til oppsummering med kilder.</p>
-      <p>Agenten skriver bare utkast.</p>
-      <p>Saksbehandleren retter og godkjenner. Kommer etter piloten.</p>
+      <h3>Støtte til etterlevelse <span class="chip amber">eksempel</span></h3>
+      <p>Verktøyet eksponerer data som en MCP-server i Fleet, uten eget KI-prosjekt.</p>
+      <p>Agenten leser kode, Nais-oppsett og Behandlingskatalogen og skriver utkast per krav med kilder.</p>
+      <p>Teamet kontrollerer og godkjenner svaret.</p>
     </div>
   </div>
-  <p class="uc-common">Alle fem trenger det samme under: identitet, regler for verktøy, isolert kjøring, godkjenning og sporing.</p>
+  <p class="uc-common">Alle fire trenger det samme under: identitet, regler for verktøy, isolert kjøring, godkjenning og sporing.</p>
 </div>
 </div>
 
@@ -209,15 +195,13 @@ clicks: 4
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Klikk gjennom fem apper. Agenten sitter inne i appen, slik teamet har bygget den. Linjen nederst til høyre leder over til isfjellet
+- Klikk gjennom fire apper. Agenten sitter inne i appen, slik teamet har bygget den. Linjen nederst til høyre leder over til isfjellet
 - Alle skissene er forenklet. Navn og tall er oppdiktet
 - Aksel Studio (finnes): designeren ber agenten forbedre en prototype. Agenten foreslår, og ingenting endres før designeren trykker Godta. Byggingen kjører i en sandkasse
 - Dolly (eksempel): agenten gjør en setning om til en bestilling av syntetiske testpersoner. Bestill krever et klikk. Bare syntetiske data
 - Nais Console (eksempel): agenten forklarer en hendelse og finner årsaken. Den leser bare. Å opprette en PR krever et klikk
-- Titt På Ting (eksempel): en etterlevelsesagent forklarer hvorfor sårbarheter er prioritert, og foreslår å bygge nytt base image som en PR i flere apper. Teamets eier godkjenner. Bygget kjører i en sandkasse
-- Saksbehandling (senere fase): et utkast til oppsummering med kildehenvisninger, som saksbehandleren redigerer og godkjenner. Ikke i piloten. Krever brukerdata, PVK og juridisk avklaring
-- nav-pilot er også et aktuelt eksempel: agenter fra nav-pilot kan kjøre i fleet-runtime i stedet for på utviklerens maskin. Det er en hypotese
-- Vi har med vilje ikke tatt med en agent for innbyggere på nav.no. Tjenester for innbyggere er et ikke-mål
+- Støtte til etterlevelse (eksempel): et eksisterende etterlevelsesverktøy trenger ikke et eget KI-prosjekt. Det eksponerer data som en MCP-server i Fleet og får agent i egen app, i VS Code, Copilot CLI, OpenCode og senere fleet-runtime, med identitet, regler og revisjon inkludert. Agenten leser kode, Nais-oppsett og Behandlingskatalogen og foreslår svar per krav med kilder. Teamet godkjenner
+- Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet. Derfor viser vi bare interne verktøy og syntetiske testdata
 - Overgang: «La oss se hva som skjer under vannlinjen for den første av dem.»
 -->
 
@@ -283,9 +267,9 @@ layout: default
 - Punkt 2: fleet-control har agentprofilen. Den sier hvilke verktøy agenten får bruke. Rettighetene er snittet av det brukeren, MCP-serveren og agenten har lov til
 - Punkt 3: bygget kjører i fleet-runtime. Sandkassen er stengt for trafikk ut, og modellnøkler legges på utenfor sandkassen
 - Punkt 4: å bestille i Dolly er skriving. Appen spør brukeren, og jobben venter på svaret. At jobben kan pause og spørre, kommer etter fase 1
-- Ja/Nei i chatten bekrefter bare ett enkelt verktøykall. Bindende beslutninger, som i saksbehandling, tas i fagsystemet (se «Agenten foreslår, mennesket bestemmer»)
+- Ja/Nei i chatten bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
 - Punkt 5: fleet-radar viser revisjonen av hvert kall med bruker og agent, og bruken per team og agent
-- Data: bare åpne og interne data og syntetiske testdata går gjennom modellene i piloten
+- Data: bare åpne og interne data og syntetiske testdata. Data om Navs brukere er aldri tillatt i Fleet
 - Overgang: «Hva skjer egentlig under vannlinjen når Ola trykker enter?»
 -->
 
@@ -318,7 +302,7 @@ layout: default
 - 2: Agenten spør teamets egen modell, først Vertex AI i teamets eget GCP-prosjekt. Nøkkelen legges på utenfor sandkassen, så agenten ser den aldri
 - 3: Agenten søker i Dolly gjennom fleet-gateway. fleet-control sier hva agentprofilen har lov til. Dolly lager bare syntetiske testpersoner
 - 4: Å bestille er skriving. Appen spør Ola, og jobben venter. At jobben kan pause og spørre via appen, er utenfor fase 1
-- Ja/Nei i appen bekrefter bare ett enkelt verktøykall. Bindende beslutninger, som i saksbehandling, tas i fagsystemet (se «Agenten foreslår, mennesket bestemmer»)
+- Ja/Nei i appen bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
 - 5: Bestillingen går gjennom fleet-gateway, som sjekker godkjenningen. Jobben avsluttes, og resultatet kommer som et artefakt
 - Nederst: fleet-radar viser én revisjonslinje per steg, med bruker, agent, verktøy, utfall og trace-ID
 - Teamet har skrevet appen, chatten og agenten. Resten er Fleet
@@ -349,7 +333,7 @@ layout: default
   <div class="now">Knyttet til hvem appen og brukeren er</div>
   <div class="shift-l">Kostnad</div>
   <div>Ingen samlet oversikt</div>
-  <div class="now">Synlig per team og agent, med budsjett og stopp</div>
+  <div class="now">Synlig per team og agent, med budsjett og stopp <span class="chip amber ml-1">neste</span></div>
 </div>
 <p class="footnote">Alle trenger det samme: tilgang på vegne av brukeren, trygge verktøy og modeller, og sporing av hva agenten gjorde.</p>
 
@@ -363,7 +347,7 @@ Overgang: «Hva er formålet, og hva skal Fleet ikke gjøre?»
 - Det er også en risiko når hvert team bygger selv: hver løsning må få sin egen sikkerhetsvurdering, og feil gjentas
 - Vi telte i november seks apper med egen kode for brukertokener, og fire ulike måter å handle på vegne av en bruker. Tallene gjelder repoene vi har lest
 - At neste team kopierer dette mønsteret, er en hypotese
-- Det finnes nå en styringsmodell for Fleet. Den sier hvem som eier hva, se forrige lysbilde
+- Det finnes nå en styringsmodell for Fleet. Den sier hvem som eier hva, se «Teamet eier agenten» senere i presentasjonen
 
 Kilder, bare hvis noen spør:
 - MCP, spesifikasjon 2025-11-25: serveren skal ikke sende videre tokenet den fikk fra klienten. https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization
@@ -378,7 +362,7 @@ Det som virker i dag (fra det tidligere lysbildet «I dag virker det for utvikle
 - Verktøykatalogen på ki-utvikling.nav.no har agenter, skills, instruksjoner og MCP-servere tilpasset Nav. God praksis og guider ligger samme sted
 - nav-pilot legger agentpakker i repoet. MCP-registeret har godkjente servere, og ukjente blokkeres
 - Agentene kjører lokalt på utviklerens maskin. Det dekker ikke agenter som kjører som tjenester
-- Besluttet: selvbetjeningen for Fleet ligger i my-copilot under /fleet, med myk lansering på ki-utvikling.nav.no når den er klar. Alle publiserte MCP-servere vises i en katalog for alle som er logget inn
+- Besluttet: selvbetjeningen for Fleet ligger i my-copilot under /fleet, i lukket pilot i prod siden 26. november, bak naisdevice. Alle publiserte MCP-servere vises i en katalog for alle som er logget inn
 -->
 
 ---
@@ -387,178 +371,39 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Trygge KI-agenter i Nav, som byggeklosser</h1>
-<p class="subtitle">Nais-apper er målgruppen. Grensene er like viktige som målene <span class="chip green align-middle ml-2">Gjeldende retning</span></p>
+<p class="subtitle">Fyller laget mellom appene og modellene. Erstatter verken Nais eller Nada <span class="chip green align-middle ml-2">Gjeldende retning</span></p>
 
 ::default::
 <div class="goals">
   <div>
-    <h3>Formål</h3>
-    <p class="goal-big">Felles, trygge byggeklosser for agenter i Nais-apper. Interne verktøy først.</p>
-    <h3>Vi måler</h3>
-    <div class="goal-chips"><span>team med MCP-servere</span><span>agenter i produksjon</span><span>alvorlige hendelser</span><span>tid fra idé til agent</span></div>
+    <h3>Formål og plassering</h3>
+    <p class="goal-big">Felles byggeklosser for agenter i interne Nais-apper og utviklerverktøy. Fleet bruker Nais der det passer og henter kontekst fra Nada.</p>
+    <h3>Visjon: fire egenskaper <span class="chip amber align-middle ml-1">visjon</span></h3>
+    <div class="goal-chips"><span>Selvbetjent</span><span>Automatiske rekkverk</span><span>Egen modelltilgang</span><span>Fullt innsyn</span></div>
   </div>
   <div>
-    <h3>Ikke-mål</h3>
+    <h3>Grenser (ikke-mål)</h3>
+    <div class="nogo"><span class="i-carbon-close-outline" /><strong>Aldri data om Navs brukere</strong></div>
     <div class="nogo"><span class="i-carbon-close-outline" /><strong>Drifte språkmodeller</strong></div>
     <div class="nogo"><span class="i-carbon-close-outline" /><strong>Tjenester for innbyggere</strong></div>
-    <div class="nogo"><span class="i-carbon-close-outline" /><strong>Erstatte Nais</strong></div>
-    <div class="nogo"><span class="i-carbon-close-outline" /><strong>Eget agentrammeverk</strong></div>
+    <div class="nogo"><span class="i-carbon-close-outline" /><strong>Erstatte Nais eller eget rammeverk</strong></div>
   </div>
 </div>
+<p class="footnote tight">Teamet tar med egen modell (først Vertex AI) og eier agenten. Fleet leverer gateway, kontroll, kjøretid og innsyn.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Formål, suksessmål og ikke-mål er eierens retning fra 22. november 2026. Den er ikke låst
-- Målgruppen er team som vil sette en KI-agent i produksjon i en Nais-app. Ikke enkeltpersoner som bruker Copilot eller en chat i hverdagen
-- Hva det betyr per rolle: ledere får synlig risiko og kostnad, fagfolk får sporbarhet og godkjenning, og utviklere slipper å bygge alt under vannlinjen selv
-- Piloten tar bare åpne og interne data og syntetiske testdata gjennom modellene. Saksbehandling og andre apper med brukerdata er en senere fase
-- Formålet i sin helhet: felles, trygge byggeklosser for team som vil ha agenter i appene sine. Først interne verktøy, flere parallelt, for eksempel Aksel Studio og våre egne. Senere apper med brukerdata, når identitet, personvern og risiko er avklart
-- Suksessmålene: antall team som tilbyr MCP-servere, antall agenter i produksjon, ingen alvorlige hendelser, og tiden fra idé til kjørende agent
-- Ikke-målene: vi drifter ikke språkmodeller (teamene tar med egen modelltilgang), vi lager ikke tjenester for innbyggere (målgruppen er team og apper i Nav), vi erstatter ikke Nais (appene kjører på Nais som før), og vi lager ikke et eget rammeverk eller SDK (standard MCP-SDK, veiledning og maler)
-- Overgang: «Hvordan ser det ut når det virker?»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Visjonen: KI i produksjon, enkelt, trygt og raskt</h1>
-<p class="subtitle">Fire egenskaper plattformen skal ha. Gjeldende retning, ikke låst <span class="chip amber align-middle ml-2">Visjon</span></p>
-
-::default::
-<svg class="dg fly" viewBox="0 0 880 328" role="img" aria-label="Fem piler i V-formasjon med stiplede spor. Foran formasjonen viser en stiplet linje felles kurs. Den fremste pilen er nav-fleet. De fire andre er selvbetjent, automatiske rekkverk, egen modelltilgang og fullt innsyn. Underlaget har tre felt: eget GKE-cluster for agentsandkassene, samme modellregler som for Copilot, og Nais der det passer, for apper, identitet og nettverk.">
-  <g class="a-fade" style="--d: 1.9s">
-    <path d="M440 46V14" class="course"/>
-    <path d="M432 19l8-9 8 9" class="courseh"/>
-    <text x="456" y="30" class="courset">felles kurs</text>
-  </g>
-  <g class="a-rise a-trails" style="--dy: 48px; --t: 1.2s">
-    <FleetShip x="440" y="80" scale="2" trail="5"/>
-    <FleetShip x="290" y="114" scale="1.7" trail="3"/>
-    <FleetShip x="590" y="114" scale="1.7" trail="3"/>
-    <FleetShip x="105" y="160" scale="1.7" trail="3"/>
-    <FleetShip x="775" y="160" scale="1.7" trail="3"/>
-    <rect x="388" y="142" width="104" height="26" rx="13" class="pill"/>
-    <text x="440" y="160" text-anchor="middle" class="pillt">nav-fleet</text>
-    <rect x="185" y="172" width="210" height="44" rx="8" class="card"/>
-    <text x="290" y="191" text-anchor="middle" class="t">Selvbetjent</text>
-    <text x="290" y="208" text-anchor="middle" class="s">Teamet endrer selv, alt logges</text>
-    <rect x="485" y="172" width="210" height="44" rx="8" class="card"/>
-    <text x="590" y="191" text-anchor="middle" class="t">Automatiske rekkverk</text>
-    <text x="590" y="208" text-anchor="middle" class="s">Kvote, nødstopp og revisjon</text>
-    <rect x="0" y="222" width="210" height="44" rx="8" class="card"/>
-    <text x="105" y="241" text-anchor="middle" class="t">Egen modelltilgang</text>
-    <text x="105" y="258" text-anchor="middle" class="s">Teamet tar med sin egen</text>
-    <rect x="670" y="222" width="210" height="44" rx="8" class="card"/>
-    <text x="775" y="241" text-anchor="middle" class="t">Fullt innsyn</text>
-    <text x="775" y="258" text-anchor="middle" class="s">For teamet, eierne og revisorene</text>
-  </g>
-  <rect x="0" y="276" width="880" height="52" rx="8" class="n"/>
-  <line x1="293" y1="285" x2="293" y2="319" class="div"/>
-  <line x1="587" y1="285" x2="587" y2="319" class="div"/>
-  <text x="146" y="299" text-anchor="middle" class="t">Eget GKE-cluster</text>
-  <text x="146" y="317" text-anchor="middle" class="s">for agentsandkassene</text>
-  <text x="440" y="299" text-anchor="middle" class="t">Samme modellregler</text>
-  <text x="440" y="317" text-anchor="middle" class="s">som for Copilot</text>
-  <text x="733" y="299" text-anchor="middle" class="t">Nais der det passer</text>
-  <text x="733" y="317" text-anchor="middle" class="s">apper, identitet og nettverk</text>
-</svg>
-<p class="footnote tight">Fra lokale agenter på én maskin til skyagenter for ulike formål, kjørt på Fleet. Agenten gjør forarbeidet med rettighetene til et menneske, og mennesket avgjør.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
-
-<!--
-Overgang: «Hvor hører Fleet hjemme blant plattformene vi allerede har?»
-
-- Visjonen i én setning: det skal være enkelt, trygt og raskt for produktteam å bygge, drifte og videreutvikle KI i produksjon, med etterlevelse innebygd og uten dobbeltarbeid
-- Selvbetjent: som i Nais. Teamet endrer selv, og alt logges. Bare endringer som gir mer tilgang, går til team copilot for godkjenning
-- Automatiske rekkverk: plattformen håndhever kvote, nødstopp, utestenging og revisjon, og sjekker i CI
-- Egen modelltilgang: hvert team tar med sin egen modelltilgang og betaler selv. Plattformen koster infrastruktur og folk til drift
-- Fullt innsyn: ikke bare for teamet, men for dem som eier og reviderer teamet
-- Underlaget: agentsandkassene kjører i et eget GKE-cluster utenfor Nais. Modellene følger samme regler som for Copilot. Resten kjører på Nais der det passer
-- Figuren: fem piler i formasjon, samme tegn som i logoen
-- Navs oppdrag er utgangspunktet: Arbeids- og velferdsforvaltningen skal «møte det enkelte mennesket med respekt, bidra til sosial og økonomisk trygghet og fremme overgang til arbeid og aktiv virksomhet» (Nav-loven § 1 andre ledd, https://lovdata.no/lov/2006-06-16-20/§1)
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Fleet fyller laget mellom appene og modellene</h1>
-<p class="subtitle">nav-fleet erstatter ingen plattform. Rollene er vår beskrivelse og ikke avklart med Nais eller Nada</p>
-
-::default::
-<svg class="dg" viewBox="0 0 880 330" role="img" aria-label="Tre plattformer side om side: Nais, nav-fleet og Nada. Fleet bruker Nais der det passer og henter data og kontekst fra Nada, med tilgangsstyring. Nais og Nada bruker også Fleet. Over står Nais-apper og utviklerverktøy, som bygger på Fleet. Under står teamets egen modelltilgang og fleet-runtime på eget GKE-cluster utenfor Nais. Verktøykatalogen og god praksis på ki-utvikling.nav.no kan bli inngangen til Fleet.">
-  <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
-  <rect x="200" y="2" width="480" height="40" rx="8" class="b"/>
-  <text x="440" y="27" text-anchor="middle" class="t">Nais-apper og utviklerverktøy</text>
-  <line x1="440" y1="42" x2="440" y2="72" class="a" marker-end="url(#ar1)"/>
-  <text x="452" y="61" class="s">bygger på Fleet</text>
-  <rect x="0" y="74" width="190" height="124" rx="10" class="n"/>
-  <text x="95" y="112" text-anchor="middle" class="h">Nais</text>
-  <text x="95" y="140" text-anchor="middle" class="s">kjøre apper</text>
-  <text x="95" y="158" text-anchor="middle" class="s">og infrastruktur</text>
-  <rect x="345" y="74" width="190" height="124" rx="10" class="p"/>
-  <text x="440" y="112" text-anchor="middle" class="h">nav-fleet</text>
-  <text x="440" y="140" text-anchor="middle" class="s">gateway, control,</text>
-  <text x="440" y="158" text-anchor="middle" class="s">runtime og radar</text>
-  <text x="440" y="184" text-anchor="middle" class="s x">fleet.nav.no (forslag)</text>
-  <rect x="690" y="74" width="190" height="124" rx="10" class="n"/>
-  <text x="785" y="112" text-anchor="middle" class="h">Nada</text>
-  <text x="785" y="140" text-anchor="middle" class="s">data og domenekunnskap:</text>
-  <text x="785" y="158" text-anchor="middle" class="s">konteksten agentene trenger</text>
-  <g style="--d: 0.3s">
-    <text x="267" y="104" text-anchor="middle" class="s a-fade">bruker Nais</text>
-    <line x1="343" y1="112" x2="194" y2="112" class="a a-draw" pathLength="1"/>
-    <path d="M206.6 105L192.6 112L206.6 119z" class="ah a-head"/>
-    <text x="267" y="130" text-anchor="middle" class="s a-fade">der det passer</text>
-  </g>
-  <g style="--d: 1s">
-    <line x1="192" y1="160" x2="341" y2="160" class="a a-draw" pathLength="1"/>
-    <path d="M328.4 153L342.4 160L328.4 167z" class="ah a-head"/>
-    <text x="267" y="178" text-anchor="middle" class="s a-fade">bruker Fleet</text>
-  </g>
-  <g style="--d: 1.7s">
-    <text x="612" y="104" text-anchor="middle" class="s a-fade">henter data og kontekst</text>
-    <line x1="537" y1="112" x2="686" y2="112" class="a a-draw" pathLength="1"/>
-    <path d="M673.4 105L687.4 112L673.4 119z" class="ah a-head"/>
-    <text x="612" y="130" text-anchor="middle" class="s a-fade">med tilgangsstyring</text>
-  </g>
-  <g style="--d: 2.4s">
-    <line x1="688" y1="160" x2="539" y2="160" class="a a-draw" pathLength="1"/>
-    <path d="M551.6 153L537.6 160L551.6 167z" class="ah a-head"/>
-    <text x="612" y="178" text-anchor="middle" class="s a-fade">bruker Fleet</text>
-  </g>
-  <line x1="440" y1="198" x2="440" y2="228" class="a" marker-end="url(#ar1)"/>
-  <text x="452" y="217" class="s">bruker modellene og kjører sandkassene</text>
-  <rect x="0" y="230" width="880" height="64" rx="8" class="b"/>
-  <text x="20" y="255" class="t">Modeller</text>
-  <text x="200" y="255" class="s">teamets egen modelltilgang, først Vertex AI i teamets eget GCP-prosjekt</text>
-  <text x="20" y="281" class="t">fleet-runtime</text>
-  <text x="200" y="281" class="s">på eget GKE-cluster, utenfor Nais-clusterne</text>
-  <text x="0" y="322" class="t">ki-utvikling.nav.no</text>
-  <text x="170" y="322" class="s">selvbetjening under /fleet og katalog over MCP-servere (besluttet)</text>
-</svg>
-<p class="footnote tight">Bygget på samme premiss og integrasjoner som plattformen og verktøyene teamene allerede kjenner.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
-
-<!--
-Overgang: «Hva består Fleet av?»
-
-- Tre plattformer som jobber sammen, hver med sin oppgave. Fleet erstatter ingen av dem
-- Rollene er vår beskrivelse. Vi har ikke avklart dem med Nais eller Nada
-- Nais der det passer: apper, nettverk og innlogging gjennom Texas. Agentsandkassene kjører i et eget GKE-cluster som team copilot drifter
-- Modeller: hvert team tar med sin egen modelltilgang. Først Vertex AI i teamets eget GCP-prosjekt. Vi drifter ikke språkmodeller
-- Fleet henter data og kontekst fra Nada, med tilgangsstyring. Hypotese. Vi har ikke snakket med Nada
-- KI-grunnmuren: målbildet fra 6. november 2026 beskriver grunnmuren for produktutvikling. Fleet er vårt forslag til delene i kjøreplanet for agenter som kjører som tjenester. Modellgatewayen ligger utenfor Fleet: teamet tar med egen modelltilgang, og nøklene legges på i fleet-runtime. Oppdrag og arbeidsflyter eies av appen, som starter jobber gjennom fleet-control. Ressurseier avgjør tilgangen
-- Målbildet holder saksbehandling og innbyggerdialog utenfor piloten. Det er vi enige i
+- Formål, suksessmål og ikke-mål er eierens retning. Den er ikke låst
+- Målgruppen er team som vil sette en KI-agent i produksjon i interne Nais-apper og utviklerverktøy (VS Code, Copilot CLI, OpenCode, senere fleet-runtime)
+- Laget mellom apper og modeller: tre plattformer som jobber sammen. Nais kjører apper, identitet og nettverk. Nada har data og domenekunnskap. nav-fleet fyller laget imellom. Rollene er vår beskrivelse og ikke avklart med Nais eller Nada
+- Visjonen i fire egenskaper: selvbetjent (teamet endrer selv, alt logges), automatiske rekkverk (kvote, nødstopp og revisjon), egen modelltilgang (teamet tar med egen modell, først Vertex AI), og fullt innsyn (for teamet, eierne og revisorene)
+- Grense: data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet. Bare åpne og interne data og syntetiske testdata
+- Ikke-målene: vi drifter ikke språkmodeller, vi lager ikke tjenester for innbyggere, vi erstatter ikke Nais, og vi lager ikke et eget agentrammeverk (standard MCP-SDK, veiledning og maler)
+- Suksessmål: antall team som tilbyr MCP-servere, antall agenter i produksjon, ingen alvorlige hendelser, og tiden fra idé til kjørende agent
+- Selvbetjeningen ligger under /fleet på ki-utvikling.nav.no (lukket pilot i prod siden 26. november, bak naisdevice)
+- Overgang: «Hva består Fleet av?»
 -->
 
 ---
@@ -580,7 +425,7 @@ layout: default
   <g class="a-rise" style="--d: 0.2s; --dy: -12px">
     <rect x="580" y="2" width="300" height="48" rx="8" class="b"/>
     <text x="730" y="22" class="t" text-anchor="middle">Utviklerverktøy</text>
-    <text x="730" y="40" class="s" text-anchor="middle">Copilot, nav-pilot og andre MCP-klienter</text>
+    <text x="730" y="40" class="s" text-anchor="middle">VS Code, Copilot CLI og OpenCode</text>
   </g>
   <g class="a-fade" style="--d: 0.4s"><line x1="150" y1="50" x2="150" y2="105" class="a" marker-end="url(#ar2)"/>
   <text x="160" y="80" class="s">jobb-API</text></g>
@@ -647,7 +492,7 @@ Overgang: «Hvorfor kjører agentene ikke på Nais?»
 - Identitet i dag: fleet-gateway bytter til et nytt token per MCP-server (OBO), så tokenet til verktøyet gjelder bare den MCP-serveren. Agenten kan aldri mer enn brukeren, og modellen ser aldri tokenet. Nais STS som utsteder og egen agentidentitet for agenter uten bruker vurderes, men er ikke med i fase 1
 - Det enkle tilfellet er også med: en Nais-app med et standard MCP-SDK kaller ett eller to verktøy gjennom fleet-gateway, uten fleet-runtime
 - Vi lager ikke eget SDK eller agentrammeverk. Vi gir veiledning og maler
-- Status: fleet-gateway er i pilot i produksjon med leseruter bak naisdevice. fleet-control har skrive-API med godkjenning av to og agentprofiler i dev. fleet-runtime er ikke bygget
+- Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 26. november, bak naisdevice. fleet-runtime er ikke bygget (visjon)
 -->
 
 ---
@@ -656,7 +501,7 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">fleet-runtime kjører i vårt eget GKE-cluster</h1>
-<p class="subtitle">Agentkode holdes unna Navs apper <span class="chip green align-middle ml-2">Besluttet: eget cluster</span> <span class="chip amber align-middle ml-1">Agent Substrate: forslag</span></p>
+<p class="subtitle">Agentkode holdes unna Navs apper <span class="chip green align-middle ml-2">Besluttet: eget cluster</span> <span class="chip slate align-middle ml-1">visjon</span></p>
 
 ::default::
 <div class="rt4">
@@ -706,45 +551,7 @@ layout: default
 - Nettverket: fleet-control kjører på Nais. Trafikk mellom fleet-control og fleet-runtime går gjennom en offentlig ingress som bare tar imot maskin-til-maskin-kall. fleet-runtime henter kommandoer fra fleet-control, så fleet-control trenger ikke å nå inn i clusteret
 - Dokumenterte alternativer, ikke valgt: Pub/Sub som kø mellom dem, et WireGuard-mesh (bare hvis vi drifter det selv) og peering via et nettverkshub
 - Vi eier hele clusteret: oppgradering, hendelser og kapasitet. Det står under åpne spørsmål
-- Overgang: «Hva koster det, og hvilke modeller kan teamene bruke?»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Teamene tar med egen modell</h1>
-<p class="subtitle">Plattformen koster infrastruktur og drift. Ingen felles modellpott <span class="chip green align-middle ml-2">Besluttet</span></p>
-
-::default::
-<div class="card-row">
-  <div class="feature-card">
-    <h3>Egen modell</h3>
-    <p>Hvert team har egen modelltilgang, avtale og faktura. Først Vertex AI i teamets eget GCP-prosjekt.</p>
-  </div>
-  <div class="feature-card green">
-    <h3>Copilots regler</h3>
-    <p>Én liste over godkjente modeller og leverandører. Copilot brukes bare på vegne av en bruker med lisens.</p>
-  </div>
-  <div class="feature-card amber">
-    <h3>Ingen persondata</h3>
-    <p>Åpne og interne data og syntetiske testdata. Ingen personopplysninger gjennom modellene.</p>
-  </div>
-</div>
-<p class="footnote">Bruk og kostnad måles per team og agent, med budsjett, varsler og stopp. Nøklene legges på utenfor sandkassen.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
-
-<!--
-- Eierens beslutninger fra 22. november 2026
-- Copilot-lisensen er personlig. En agent uten en person bak bruker ikke Copilot-lisens, men Vertex AI i teamets prosjekt eller en annen kobling teamet tar med selv
-- Vertex AI først: ingen statisk nøkkel, faktura til teamets prosjekt, og den brukes allerede av apper i Nav
-- Modellreglene er de samme som for Copilot. Vi lager ikke en egen liste for agenter
-- Gatewayen skal avvise kall fra piloten som er merket med en annen datakategori
-- Måling skjer i Fleet, ikke hos agenten, så agenten kan ikke underrapportere
-- Åpent spørsmål: dekker GCP-avtalen modellene vi trenger?
+- Status: fleet-runtime er ikke bygget (visjon). Valg av sandkasseløsning venter på utprøvingen, så sier produkteieren ja eller nei
 - Overgang: «Hvem har ansvaret for det agenten gjør?»
 -->
 
@@ -760,7 +567,7 @@ layout: default
 <div class="two">
   <div class="feature-card">
     <h3>Produktteamet</h3>
-    <p>Eier agenten, formålet og det agenten gjør. Har risikovurderingen (ROS) og personvernkonsekvensvurderingen (PVK). Teamets risikoeier eier risikoen som en del av produktet.</p>
+    <p>Eier agenten, formålet og det agenten gjør. Har risikovurderingen (ROS). Teamets risikoeier eier risikoen som en del av produktet.</p>
   </div>
   <div class="feature-card purple">
     <h3>Fleet</h3>
@@ -775,13 +582,13 @@ layout: default
 <!--
 - Én linje å ta med: teamet som bruker agenten, eier den og det den gjør. Fleet leverer byggeklosser og kontroller
 - Dette står i styringsmodellen for Fleet. Den er gjeldende retning, ikke låst
-- Teamet publiserer egne endringer med en gang, og alt logges. Endringer som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS) går til team copilot for godkjenning. PVK for agenter som skriver godkjennes av ansvarlig eier, og personvernombudet gir råd
+- Teamet publiserer egne endringer med en gang, og alt logges. Endringer som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS) går til team copilot for godkjenning. ROS dekker ansattdata og interne data; data om Navs brukere er aldri tillatt i Fleet
 - Eierteamet til MCP-serveren har ROS for serveren og bestemmer datakategorien: Åpne data, Interne data og Fortrolige data (besluttet). Strengt fortrolig er ikke tillatt ennå
 - Fleet, det vil si team copilot, drifter plattformen og eier rekkverkene. Fleet tar ikke juridiske beslutninger og har ikke ansvaret for det agenten gjør
 - Nav er behandlingsansvarlig. Vi skriver derfor «teamet har ansvaret for tjenesten», ikke «behandlingsansvar». Ordlyden bør sjekkes med en jurist
-- Styring (besluttet): endringer som gir mer tilgang, godkjennes av team copilot. Andre endringer publiseres med en gang og logges. Eierteamet bestemmer hvilke konsumenter (agentprofiler) som får tilgang, som accessPolicy.inbound i Nais. Eierteamet eller plattformteamet kan stoppe en MCP-server. Å trekke tilbake en versjon er endelig. Se skissene av selvbetjeningen senere i presentasjonen. Automatiske rekkverk: sjekker i CI, kvote, nødstopp og utestenging. Eiere og revisorer (ledelsen, sikkerhet, personvernombudet og internrevisjonen) ser revisjon og rapporter for sine team
+- Styring (besluttet): endringer som gir mer tilgang, godkjennes av team copilot. Andre endringer publiseres med en gang og logges. Eierteamet bestemmer hvilke konsumenter (agentprofiler) som får tilgang, som accessPolicy.inbound i Nais. Eierteamet eller plattformteamet kan stoppe en MCP-server. Tilbaketrekking og nødbryter som også stopper kjørende jobber er under arbeid. Eiere og revisorer (ledelsen, sikkerhet og internrevisjonen) ser revisjon og rapporter for sine team
 - Samme tanke som i Nais: teamene eier sine egne objekter og godkjenner selv. Plattformteamet godkjenner ikke hver endring
-- Risikoen styres per verktøy: lesing, skriving, eksterne kall og kjøring på vertsmaskinen. Det avgjør hvem som godkjenner, og om det trengs ROS eller PVK
+- Risikoen styres per verktøy: lesing, skriving, eksterne kall og kjøring på vertsmaskinen. Det avgjør hvem som godkjenner, og oppdatering av ROS
 - Et endret verktøy fjernes automatisk til det er godkjent på nytt
 - Eiere og revisorer setter ikke egne regler, men leser revisjonsspor og rapporter for teamene de har ansvar for
 - Hver fase i veikartet har egne krav til etterlevelse før den regnes som ferdig
@@ -794,10 +601,10 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Teamet ser sine MCP-servere først</h1>
-<p class="subtitle">Selvbetjening i my-copilot under /fleet, som i Nais Console <span class="chip green align-middle ml-2">Besluttet</span> <span class="chip amber align-middle ml-1">I dev</span></p>
+<p class="subtitle">Selvbetjening under /fleet. Lukket pilot i prod siden 26. november, bak naisdevice <span class="chip green align-middle ml-2">kjører</span></p>
 
 ::default::
-<BrowserWindow url="ki-utvikling.nav.no/fleet" class="fl-win" role="img" aria-label="Teamoversikten i Fleet for team-eksempel, slik den ser ut i dev. Til venstre velger du team, og menyen har Oversikt, MCP-servere, Katalog og Registrer MCP-server. Et kort forklarer kort hvordan MCP-servere og agentprofiler virker. Under står en agentprofil som venter på tilgang, med knappen Gi tilgang, og en tabell med teamets to MCP-servere.">
+<BrowserWindow url="ki-utvikling.nav.no/fleet" class="fl-win" role="img" aria-label="Teamoversikten i Fleet for team-eksempel i lukket pilot i prod. Til venstre velger du team, og menyen har Oversikt, MCP-servere, Katalog og Registrer MCP-server. Et kort forklarer kort hvordan MCP-servere og agentprofiler virker. Under står en agentprofil som venter på tilgang, med knappen Gi tilgang, og en tabell med teamets to MCP-servere.">
   <div class="fl-grid">
     <nav class="fl-side">
       <small>Team</small>
@@ -828,7 +635,7 @@ layout: default
 
 <!--
 - Besluttet: selvbetjeningen ligger i my-copilot under /fleet. Du velger team først, som i Nais Console, og siden husker teamet til neste gang
-- Sidene er bygget og kjører i dev. De er skjult i produksjon til myk lansering. Teamene og dataene på sliden er oppdiktet
+- Sidene kjører i lukket pilot i prod siden 26. november, bak naisdevice. Teamene og dataene på sliden er oppdiktet
 - Oversikten viser hva som venter på teamet: agentprofiler som vil bruke en MCP-server, med «Gi tilgang»
 - Besluttet: alle publiserte MCP-servere står i en katalog for alle som er logget inn, med søk og filter på datakategori. Andre team ber eierteamet om tilgang
 - Registrering skjer i seks steg: navn, app fra teamets Nais-apper, adresse, verktøy, datakategori, se over og send inn
@@ -843,10 +650,10 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Mer tilgang krever godkjenning fra team copilot</h1>
-<p class="subtitle">Endringer som ikke gir mer tilgang, publiseres med en gang. Alt logges <span class="chip green align-middle ml-2">Besluttet</span> <span class="chip amber align-middle ml-1">I dev</span></p>
+<p class="subtitle">Lukket pilot i prod siden 26. november, bak naisdevice. Alt logges <span class="chip green align-middle ml-2">kjører</span></p>
 
 ::default::
-<BrowserWindow url="ki-utvikling.nav.no/fleet/mcp-servere/team-eksempel/kodeverk" class="fl-win fl-short" role="img" aria-label="Siden for MCP-serveren kodeverk, slik den ser ut i dev. Versjon 4 legger til et verktøy og venter på godkjenning fra team copilot. Til høyre ligger kodebiten fra nais.yaml som slipper inn fleet-gateway. Nederst kan teamet trekke tilbake MCP-serveren, og en boks forklarer hva teamet gjør hvis MCP-serveren har et problem.">
+<BrowserWindow url="ki-utvikling.nav.no/fleet/mcp-servere/team-eksempel/kodeverk" class="fl-win fl-short" role="img" aria-label="Siden for MCP-serveren kodeverk i lukket pilot i prod. Versjon 4 legger til et verktøy og venter på godkjenning fra team copilot. Til høyre ligger kodebiten fra nais.yaml som slipper inn fleet-gateway. Nederst kan teamet trekke tilbake MCP-serveren, og en boks forklarer hva teamet gjør hvis MCP-serveren har et problem.">
   <div class="fl-grid">
     <nav class="fl-side">
       <small>Team</small>
@@ -879,17 +686,64 @@ layout: default
     </main>
   </div>
 </BrowserWindow>
-<p class="fl-api"><span class="chip amber">Utprøving i dev</span> API formet som Kubernetes: <code>fleet.nav.no/v1alpha1</code>, <code>MCPServer</code>, <code>AgentProfile</code>, <code>AgentJob</code>. MCPServer og AgentProfile kjører i dev, AgentJob er ikke bygget. Kan bli CRD-er senere.</p>
+<p class="fl-api"><span class="chip amber">under arbeid</span> Skills og MCP Apps blokkeres til de er godkjent (MCP Apps låses på digest, Skills alltid nyeste). <span class="chip green ml-1">kjører</span> Hvert kall logges med bruker, klient, verktøy og utfall. <span class="chip amber ml-1">neste</span> Fullt innsyn per jobb for team, eiere og revisorer i <code>fleet-radar</code>.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Besluttet: alle team kan sende inn. Endringer som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS), godkjennes av team copilot. Andre endringer publiseres med en gang. Teamet kan godkjenne egne endringer, og alt logges
-- Sliden viser siden for eierteamet mens versjon 4 venter på team copilot, fordi den legger til et verktøy. Data er oppdiktet
+- Besluttet: alle team kan sende inn. Endringer som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS), godkjennes av team copilot. Andre endringer publiseres med en gang. Alt logges
+- Sliden viser siden for eierteamet mens versjon 4 venter på team copilot, fordi den legger til et verktøy. Data er oppdiktet. Kjører i lukket pilot i prod siden 26. november, bak naisdevice
 - Siden gir kodebiten til nais.yaml som slipper inn fleet-gateway. Fleet kan ikke sjekke dette selv ennå
+- Skills og MCP Apps: gatewayen blokkerer Skills og MCP Apps til de er godkjent (under arbeid). MCP Apps låses på digest, mens Skills alltid henter nyeste godkjente versjon
+- Innsyn og revisjon: i dag logger fleet-gateway hvert verktøykall med bruker, klient, verktøy og utfall. Neste steg er fleet-radar med fullt innsyn per agentjobb (hvem som spurte, fra hvilken app, hvilken agent og profil, hvert modell- og verktøykall, hvilke regler som ble sjekket, hvem som godkjente, én trace-ID gjennom hele jobben). Teamet, eierne og revisorene ser det samme. Om innholdet i prompter og svar skal lagres, er ikke bestemt
 - Eierteamet kan trekke tilbake en MCP-server uten godkjenning fra andre. Er feilen i koden, ruller teamet tilbake appen i Nais. Plattformteamet har nødstopp i fleet-gateway
-- Under utprøving: API-et er formet som Kubernetes, fleet.nav.no/v1alpha1 med MCPServer, AgentProfile og AgentJob. MCPServer og AgentProfile kjører i dev. AgentJob er ikke bygget. Det kan bli CRD-er senere
+- Overgang: «Hvordan går veien fra registrering i /fleet til første kall?»
+-->
+
+---
+layout: default
+---
+
+::header::
+<h1 class="text-3xl font-bold">Fra registrering til første kall</h1>
+<p class="subtitle">Fem steg fra ny MCP-server i /fleet til godkjent verktøykall <span class="chip green align-middle ml-2">kjører</span></p>
+
+::default::
+<div class="two">
+  <div class="feature-card">
+    <h3>Veien gjennom Fleet</h3>
+    <ul class="status">
+      <li><span class="chip blue">1</span>Teamet registrerer MCP-serveren i <code>/fleet</code>.</li>
+      <li><span class="chip blue">2</span><code>fleet-control</code> vurderer endringen. Mer tilgang går til team copilot for godkjenning.</li>
+      <li><span class="chip blue">3</span><code>fleet-gateway</code> henter ruten (<code>/mcp/&lt;team&gt;/&lt;navn&gt;</code>) fra <code>fleet-control</code>.</li>
+      <li><span class="chip blue">4</span><code>accessPolicy</code> i <code>nais.yaml</code> slipper inn <code>fleet-gateway</code>.</li>
+      <li><span class="chip blue">5</span>Klienten kaller med brukerens innlogging. Gatewayen sjekker verktøylisten og logger.</li>
+    </ul>
+  </div>
+  <div class="feature-card blue">
+    <h3>Klienter og kontroll</h3>
+    <ul class="status">
+      <li><span class="chip green">kjører</span>Klienter i dag: VS Code, Copilot CLI og OpenCode.</li>
+      <li><span class="chip slate">visjon</span>Senere også jobber i <code>fleet-runtime</code>.</li>
+      <li><span class="chip green">kjører</span>Trekk tilbake i <code>/fleet</code>, så forsvinner ruten fra gatewayen.</li>
+      <li><span class="chip amber">neste</span>Egne regler per verktøykall og agentprofil i gatewayen.</li>
+    </ul>
+  </div>
+</div>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
+
+<!--
+- Slik kommer et team i gang i lukket pilot i prod siden 26. november, bak naisdevice
+- 1: Teamet registrerer MCP-serveren i selvbetjeningen under /fleet med navn, app, adresse, verktøy og datakategori
+- 2: fleet-control vurderer endringen. Endringer som gir mer tilgang, går til team copilot for godkjenning. Andre publiseres med en gang
+- 3: fleet-gateway henter godkjente ruter (/mcp/<team>/<navn>) fra fleet-control
+- 4: Teamet legger inn fleet-gateway i accessPolicy.inbound i nais.yaml for appen sin
+- 5: Klienten (VS Code, Copilot CLI eller OpenCode, senere fleet-runtime) kaller gatewayen med brukerens innlogging. Gatewayen sjekker verktøylisten og logger hvert kall
+- Trekker teamet tilbake serveren i /fleet, forsvinner ruten fra gatewayen
+- Neste: finmaskede regler per kall i gatewayen
 - Overgang: «Hva hindrer agenten i å bare gi seg selv tilgang?»
 -->
 
@@ -919,7 +773,7 @@ layout: default
       <li><span class="chip amber">neste</span>Agenter får egen identitet, atskilt fra brukeren.</li>
       <li><span class="chip amber">neste</span>fleet-gateway sjekker agentprofilen for hvert verktøykall.</li>
       <li><span class="chip amber">neste</span>fleet-runtime stenger all trafikk ut, unntatt til fleet-gateway.</li>
-      <li><span class="chip amber">neste</span>Når en tilgang trekkes tilbake, stopper også jobber som kjører.</li>
+      <li><span class="chip amber">under arbeid</span>Tilbaketrekking og nødbryter som også stopper jobber som kjører.</li>
     </ul>
   </div>
 </div>
@@ -931,10 +785,11 @@ layout: default
 - Spørsmålet vi får: hva hindrer agenten i å bare gjøre kallet selv, før eierteamet har gitt tilgang?
 - Bare personer kan skrive: fleet-control krever et personlig token med medlemskap i teamet. Apptokener får 401. Agenten kan derfor ikke registrere eller endre noe selv. Agentprofiler er ikke i bruk i produksjon ennå
 - Ingen omvei: MCP-serverne godtar bare tokener utstedt for fleet-gateway, med en innlogget person. accessPolicy.inbound slipper bare inn fleet-gateway. Begge deler kjører i produksjon
-- I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i Copilot har derfor brukerens egne rettigheter, ikke flere
-- Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går til godkjenning hos team copilot. Det er bygget i API-et
-- Ikke bygget ennå: egen agentidentitet, at gatewayen håndhever agentprofilen per verktøy, fleet-runtime i produksjon med trafikk ut bare til gatewayen, og at det å trekke tilbake én tilgang stopper en jobb som kjører
-- Overgang: «Hva når agenten forbereder noe viktig, som i saksbehandling?»
+- I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i VS Code, Copilot CLI eller OpenCode har derfor brukerens egne rettigheter, ikke flere
+- Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går til godkjenning hos team copilot. Det kjører i lukket pilot i prod siden 26. november, bak naisdevice
+- Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
+- Ikke bygget ennå: egen agentidentitet, at gatewayen håndhever agentprofilen per verktøy, og fleet-runtime i produksjon med trafikk ut bare til gatewayen
+- Overgang: «Hva når agenten forbereder noe viktig, som et etterlevelsesvar eller en PR?»
 -->
 
 ---
@@ -943,41 +798,40 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Agenten foreslår, mennesket bestemmer</h1>
-<p class="subtitle">Beslutningen tas i fagsystemet, med brukerens egen innlogging <span class="chip amber align-middle ml-2">Forslag</span></p>
+<p class="subtitle">Beslutningen tas i løsningen, med brukerens egen innlogging <span class="chip amber align-middle ml-2">eksempel</span></p>
 
 ::default::
 <div class="two">
   <div class="feature-card">
     <h3>Slik skal det virke</h3>
     <ul class="status">
-      <li><span class="chip blue">1</span>Agenten lager et forslag. Fagsystemet lagrer det med egen ID.</li>
-      <li><span class="chip blue">2</span>Brukeren åpner forslaget i fagsystemet og ser nøyaktig hva som foreslås.</li>
-      <li><span class="chip blue">3</span>Brukeren bestemmer med sin egen innlogging. Kallet går fra brukeren til fagsystemet, ikke via agenten.</li>
+      <li><span class="chip blue">1</span>Agenten lager et forslag, for eksempel et etterlevelsesvar eller en PR. Løsningen lagrer det med egen ID.</li>
+      <li><span class="chip blue">2</span>Brukeren åpner forslaget i løsningen og ser kilder og nøyaktig hva som foreslås.</li>
+      <li><span class="chip blue">3</span>Brukeren bestemmer med sin egen innlogging. Kallet går fra brukeren til løsningen, ikke via agenten.</li>
     </ul>
   </div>
   <div class="feature-card amber">
     <h3>Sperrene</h3>
     <ul class="status">
-      <li><span class="chip amber">forslag</span>Fagsystemet avviser alle beslutninger som kommer via fleet-gateway.</li>
-      <li><span class="chip amber">forslag</span>Fagsystemer kan bare registrere verktøy som leser eller foreslår, og fleet-gateway slipper bare gjennom de verktøyene.</li>
+      <li><span class="chip amber">neste</span>Løsningen avviser godkjenninger som kommer via fleet-gateway.</li>
+      <li><span class="chip amber">neste</span>MCP-serveren registrerer bare verktøy som leser eller foreslår, og fleet-gateway slipper bare gjennom dem.</li>
     </ul>
   </div>
 </div>
-<p class="footnote tight">I dag går ingen innbygger- eller saksdata gjennom Copilot eller KI-agenter. Å endre det krever en ny beslutning fra risikoeier og ny ROS.</p>
+<p class="footnote tight">Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Spørsmålet: hvordan sikrer vi at et menneske faktisk har bestemt, når agenten har gjort forarbeidet, for eksempel i saksbehandling?
-- Svaret er å holde beslutningen utenfor agentløkka. Agenten skriver bare forslag. Brukeren bestemmer i fagsystemets eget skjermbilde, med sin egen innlogging og vanlige regler for fire øyne
-- Alt som går gjennom fleet-gateway, er agenttrafikk. Tokenet viser hvilken app som ber om tilgang, og det kan ikke forfalskes. Fagsystemet kan derfor avvise beslutninger som kommer via gatewayen. Det er én sjekk per fagsystem
-- Forsvar i dybden: for fagsystemer og fortrolige data kan gatewayen skjule og avvise verktøy over «Foreslår». Andre ruter beholder verktøy som endrer, med spørsmål til brukeren først, og be om smale rettigheter per rute i stedet for alt
+- Spørsmålet: hvordan sikrer vi at et menneske faktisk har bestemt, når agenten har gjort forarbeidet, for eksempel for et svar i Støtte til etterlevelse eller en PR?
+- Svaret er å holde beslutningen utenfor agentløkka. Agenten skriver bare forslag. Brukeren bestemmer i løsningens eget skjermbilde, med sin egen innlogging og vanlige regler for godkjenning
+- Alt som går gjennom fleet-gateway, er agenttrafikk. Tokenet viser hvilken app som ber om tilgang, og det kan ikke forfalskes. Løsningen kan derfor avvise godkjenninger som kommer via gatewayen
+- Forsvar i dybden: gatewayen kan skjule og avvise verktøy over «Foreslår». Andre ruter beholder verktøy som endrer, med spørsmål til brukeren først, og ber om smale rettigheter per rute i stedet for alt
 - Forslaget lagres med ID og kontrollsum. Revisjonen kobler forslaget til agentøkten som laget det
-- Signering med passkey over selve forslaget er mulig senere, for de få tilfellene som trenger det. Innlogging med ekstra faktor alene beviser bare at brukeren er til stede, ikke hva brukeren godkjente
-- Status: risikoklasser per verktøy finnes i fleet i dag, men styrer bare godkjenning. Sperrene på sliden er forslag og ikke bygget
-- Besluttet: i dag går ingen innbygger- eller saksdata gjennom Copilot eller KI-agenter. Risikoeier er seksjonslederen, og ROS-en oppdateres årlig
-- Overgang: «Og kan vi i ettertid vise nøyaktig hva agenten gjorde?»
+- Status: risikoklasser per verktøy finnes i Fleet i dag, men styrer bare godkjenning. Sperrene på sliden er neste steg
+- Grense: data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet
+- Overgang: «Hvor står vi i dag, og hvordan tar vi dette videre?»
 -->
 
 ---
@@ -985,80 +839,50 @@ layout: default
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Vi skal kunne vise hva agenten gjorde</h1>
-<p class="subtitle">Skisse av innsynet for én agentjobb. Teamet, eierne og revisorene ser det samme <span class="chip amber align-middle ml-2">Forslag</span></p>
-
-::default::
-<div class="trace">
-  <FleetRadarTrace />
-  <div class="trace-side">
-    <h3>Dette skal logges</h3>
-    <ul>
-      <li>Hvem som spurte, fra hvilken app og når</li>
-      <li>Hvilken agent og hvilken profil</li>
-      <li>Hvert modellkall og verktøykall, med utfall</li>
-      <li>Hvilke regler som ble sjekket</li>
-      <li>Hvem som godkjente, og hva</li>
-      <li>Én trace-ID gjennom hele jobben</li>
-    </ul>
-    <p class="trace-open">Om innholdet i prompter og svar skal lagres, er ikke bestemt.</p>
-  </div>
-</div>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
-
-<!--
-- Den som skal godkjenne en KI-tjeneste, spør først: kan vi se hva den gjorde? Dette er svaret vårt
-- Panelet viser fleet-radar, modulen for innsyn og revisjon. Radene kommer én og én for to oppdiktede jobber: én der skriving krever ja, og én der regelen avviser et kall. Det er et forslag til hvordan innsynet kan se ut. Det er ikke bygget
-- Det som finnes i dag: fleet-gateway reviderer hvert verktøykall med bruker og klient. Revisjon av hver jobb i fleet-runtime er et krav før kjøretiden går i pilot
-- Hvem ser hva: teamet ser sine egne agenter. Eiere og revisorer over teamet (ledelsen, sikkerhet, personvernombudet og internrevisjonen) ser revisjonen for teamene de har ansvar for
-- Vi lover ikke mer enn det som står her. Om innholdet i prompter og svar, eller agentens begrunnelse, skal lagres, er et åpent designvalg. Det avhenger av formål, grunnlag og lagringstid
-- KI-forordningen har krav om logging og menneskelig tilsyn for høyrisiko-KI (artikkel 12 og 14). Hva som gjelder for Navs agenter, må en jurist vurdere
-- Overgang: «Hvor står vi i dag, og hvilke verktøy begynner vi med?»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Først interne verktøy, flere parallelt</h1>
-<p class="subtitle">Status 23. november 2026</p>
+<h1 class="text-3xl font-bold">Status og veikart: vi krabber før vi går</h1>
+<p class="subtitle">Lukket pilot i prod siden 26. november, bak naisdevice. Fasene kan overlappe, ingen datoer</p>
 
 ::default::
 <div class="two">
   <div class="feature-card">
-    <h3>Dette kjører, og dette kommer</h3>
+    <h3>Status nå</h3>
     <ul class="status">
-      <li><span class="chip green">kjører</span>fleet-gateway i pilot i produksjon, med leseruter bak naisdevice</li>
-      <li><span class="chip green">kjører</span>MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret</li>
-      <li><span class="chip blue">bygget</span>fleet-control med skrive-API, godkjenning og agentprofiler i dev</li>
-      <li><span class="chip amber">neste</span>skrive-API og godkjenning i selvbetjeningen under /fleet, parallelt med utprøving av fleet-runtime</li>
-      <li><span class="chip slate">venter</span>målbildet for identitet, avklares med Nais</li>
+      <li><span class="chip green">kjører</span><code>fleet-gateway</code>, <code>fleet-control</code> og <code>/fleet</code> i lukket pilot i prod, bak naisdevice.</li>
+      <li><span class="chip green">kjører</span>MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret.</li>
+      <li><span class="chip amber">under arbeid</span>Tilbaketrekking/nødbryter for jobber og blokkering av ugodkjente Skills og Apps.</li>
+      <li><span class="chip amber">neste</span>Regler per kall, agentprofiler og målbilde for identitet med Nais.</li>
+      <li><span class="chip slate">visjon</span><code>fleet-runtime</code> på eget GKE-cluster (ikke bygget).</li>
     </ul>
   </div>
   <div class="feature-card green">
-    <h3>De første agentene <span class="chip amber align-middle ml-1">Forslag</span></h3>
-    <ul>
-      <li><b>Aksel Studio:</b> bygg av prototyper kan bli første arbeidslast i fleet-runtime</li>
-      <li><b>Første agentprofil:</b> studio-api leser fra Dolly, godkjent av eierteamet</li>
-      <li><b>Våre egne verktøy:</b> Copilot og nav-pilot bruker verktøyene gjennom fleet-gateway</li>
-      <li><b>Senere fase:</b> apper med brukerdata, som saksbehandling</li>
+    <h3>Fem faser, fra få team til hele Nav</h3>
+    <ul class="status">
+      <li><span class="chip green">kjører</span><b>Fase 1 · Gateway og register:</b> pilot i prod, revisjon av hvert kall.</li>
+      <li><span class="chip amber">neste</span><b>Fase 2 · fleet-control:</b> selvbetjening, godkjenning, innsyn og regler per kall.</li>
+      <li><span class="chip amber">neste</span><b>Fase 3 · Identitet:</b> målbilde med Nais, to–tre pilotteam (f.eks. Aksel Studio).</li>
+      <li><span class="chip slate">visjon</span><b>Fase 4 · fleet-runtime:</b> sandkasse per jobb for alle produktteam (f.eks. migrering av eldre systemer).</li>
+      <li><span class="chip slate">visjon</span><b>Fase 5 · Bredere bruk:</b> sikkerhetstest, oppdatert ROS og hele seksjoner.</li>
     </ul>
   </div>
 </div>
+<p class="footnote tight">Vi går videre først når vi har sett verdien i steget før. Data om Navs brukere er aldri en fase i Fleet.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Vi beviser plattformen på interne verktøy først, flere parallelt. Aksel Studio tester både gatewayen og kjøretiden
-- Aksel Studio: designere skal lage prototyper med KI. Studio beholder domenet sitt, som forslagsflyten der brukeren godtar eller forkaster. Fleet tar kjøretiden, tokenbyttet og revisjonen
-- Første agent er studio-api med lesetilgang til Dolly. Profilen skal godkjennes både av Aksel Studio og av eierteamet til Dolly. Ingen frist, og ingen snarvei for å gå raskere
-- Det som kjører i dag, er en pilot. Det er ikke åpnet for alle
-- Besluttet: selvbetjeningen får myk lansering på ki-utvikling.nav.no når den er klar. Ingen frist. fleet-gateway i produksjon henter da alle ruter fra fleet-control
-- Overgang: «Hvordan kan dette vokse?»
+- Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 26. november, bak naisdevice
+- Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber, og blokkering av ugodkjente Skills og MCP Apps
+- Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner
+- Fem faser, hver med krav før neste (kan overlappe, ingen datoer):
+  - Fase 1 (kjører): gateway og register i prod med revisjon av hvert kall; gjenstår kvote som tåler omstart og felles hendelsesrutine
+  - Fase 2 (kjører/neste): fleet-control med selvbetjening, godkjenning, regler per kall og fleet-radar med innsyn for eiere og revisorer
+  - Fase 3 (neste): identitet gjøres riktig med Nais, første agentprofil (f.eks. studio-api mot Dolly)
+  - Fase 4 (visjon): fleet-runtime på eget GKE-cluster, sandkasse per jobb. Migrering av eldre systemer er et eksempel under fase 4, ikke en egen fase
+  - Fase 5 (visjon): uavhengig sikkerhetstest, oppdatert ROS og gjennomgang med sikkerhet og internrevisjonen
+- Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet
+- Ytre datoer vi kjenner: statsråden vil fremme KI-loven for Stortinget våren 2027, og de første reglene for høyrisiko-KI i EU gjelder fra 2. desember 2027. https://www.regjeringen.no/no/aktuelt/id3169693/
+- Overgang: «Hva kan disse byggeklossene gjøre mulig i fase 4? La oss se på ett eksempel: migrering av eldre systemer.»
 -->
 
 ---
@@ -1066,67 +890,42 @@ layout: default
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Vi krabber før vi går</h1>
-<p class="subtitle">Slik kan det vokse. Retning, ikke besluttet <span class="chip amber align-middle ml-2">Visjon</span></p>
+<h1 class="text-3xl font-bold">Eksempel i fase 4: migrering av eldre systemer</h1>
+<p class="subtitle">Mulig med byggeklossene; ingen team gjør dette i dag <span class="chip amber align-middle ml-2">eksempel</span></p>
 
 ::default::
-<div class="three">
+<div class="two">
+  <div class="feature-card">
+    <h3>Forstå og flytte koden</h3>
+    <ul class="status">
+      <li><span class="chip amber">eksempel</span><b>Lesende MCP-server</b> over det eldre systemet: kode, skjema, batchjobber og kontrakter, ingen data.</li>
+      <li><span class="chip amber">eksempel</span><b>Migreringsoppskrifter som Skills:</b> alltid nyeste versjon tilgjengelig for agentene.</li>
+      <li><span class="chip slate">visjon</span><b>Masse-migrering i fleet-runtime:</b> sandkasse på tvers av repoer, én PR per app som teamet godkjenner. Nødbryter stopper batchen.</li>
+    </ul>
+  </div>
   <div class="feature-card blue">
-    <h3>Nå: to–tre team</h3>
-    <p>Vi prøver ut byggeklossene med team som allerede er godt i gang, og lærer hvor agentene gir verdi.</p>
-  </div>
-  <div class="feature-card purple">
-    <h3>Neste: alle produktteam</h3>
-    <p>Teamene tar byggeklossene i bruk selv, slik de tar i bruk Nais for apper i dag.</p>
-  </div>
-  <div class="feature-card green">
-    <h3>På sikt: hele seksjoner</h3>
-    <p>Også andre enn utviklere får trygge agenter i arbeidet sitt, med samme tilgangsstyring og innsyn.</p>
+    <h3>Teste og bytte ut trygt</h3>
+    <ul class="status">
+      <li><span class="chip amber">eksempel</span><b>Likhetstest med Dolly:</b> sammenlign gammel og ny løsning med syntetiske testdata.</li>
+      <li><span class="chip amber">eksempel</span><b>Stabil rute i fleet-gateway:</b> samme adresse utad mens baksiden byttes ut bit for bit.</li>
+    </ul>
   </div>
 </div>
-<p class="footnote tight">Vi går videre først når vi har sett hvor det gir verdi. Det vi lærer i ett steg, avgjør det neste.</p>
+<p class="footnote tight">Ingen brukerdata. Data om saker flyttes utenfor Fleet.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Svar på spørsmålet om hvordan dette kan skalere i stort. Dette er retning, ikke beslutning
-- Nå: vi piloterer med to–tre team som er motivert, og flere har allerede egne løsninger på gang. De første interne agentene er designagenter og en støtteagent for Nais. Agenter for sikkerhet og etterlevelse er retning, ikke på plass ennå
-- Neste: byggeklossene blir selvbetjente for alle produktteam, på samme måte som apper i Nais. Teamet eier agenten og risikoen
-- På sikt: kunnskapsarbeidere utenfor utviklingsteamene, på seksjonsnivå. Samme gateway og samme finmaskede tilgangsstyring avgjør hvem som får bruke hva, når og hvordan
-- Hvert steg krever at vi har sett verdien i steget før. Mye blir enklere når vi har erfaring
-- Overgang: «Hva er stegene for å komme dit?»
--->
-
----
-layout: timeline
----
-
-::header::
-<h1 class="text-3xl font-bold">Fem faser, hver med krav før neste</h1>
-<p class="subtitle">Fasene kan overlappe. Ingen datoer</p>
-
-::default::
-<TimelineNode version="Fase 1" year="pilot" title="Gateway og register" description="Gateway i prod med leseruter. Kvote som tåler omstart, hendelsesrutine og revisjon av hvert kall." icon="i-carbon-gateway" />
-<TimelineNode version="Fase 2" year="styring" title="fleet-control" description="Skrive-API, godkjenning, rekkverk, jobb-API, innsyn og budsjett." icon="i-carbon-settings-adjust" />
-<TimelineNode version="Fase 3" year="identitet" title="Første agent" description="Målbildet bestemt med Nais. studio-api leser fra Dolly." icon="i-carbon-user-identification" />
-<TimelineNode version="Fase 4" year="kjøretid" title="fleet-runtime" description="Utprøving, så ja eller nei. Pilot i dev med egen modell og testdata." icon="i-carbon-container-software" />
-<TimelineNode version="Fase 5" year="åpning" title="Bredere bruk" description="Sikkerhetstest, oppdatert ROS og gjennomgang med sikkerhet og internrevisjonen." icon="i-carbon-unlocked" />
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
-
-<!--
-Overgang: «Det er ting vi ikke vet ennå.»
-
-- Hver fase har krav som må være oppfylt før neste regnes som startet for alvor, også krav til etterlevelse
-- Fase 1: gatewayen kjører allerede. Det som gjenstår, er kvote som tåler omstart, en felles hendelsesrutine og at eiere og revisorer kan lese revisjonen
-- Fase 2: fleet-control med selvbetjening, godkjenning, automatiske rekkverk, jobb-API og budsjett, og fleet-radar med innsyn for eiere og revisorer
-- Fase 3: identitet gjøres riktig, uten frist. Første agent er studio-api fra Aksel Studio med lesetilgang til Dolly
-- Fase 4: utprøvingen av fleet-runtime går parallelt med fase 2. Så sier produkteieren ja eller nei. Piloten bruker teamets egen modell og bare testdata
-- Fase 5: før plattformen åpnes bredere trengs uavhengig sikkerhetstest, oppdatert ROS og gjennomgang med sikkerhet og internrevisjonen
-- Etter dette: apper med brukerdata, som saksbehandling, krever egne avklaringer om personvern, KI-forordningen og risiko
-- Ytre datoer vi kjenner: statsråden vil fremme KI-loven for Stortinget våren 2027, og de første reglene for høyrisiko-KI i EU gjelder fra 2. desember 2027. https://www.regjeringen.no/no/aktuelt/id3169693/
+- Dette er et eksempel under fase 4, ikke en egen fase. Ingen team gjør dette i dag
+- Poenget er å vise hva de samme byggeklossene kan brukes til når team skal flytte av eldre systemer:
+  1) Lesende MCP-server (eksempel) eksponerer kode, skjema, batchjobber og kontrakter fra det eldre systemet, uten produksjonsdata
+  2) Migreringsoppskrifter som Skills (eksempel) sikrer at agentene alltid bruker nyeste godkjente oppskrift
+  3) fleet-runtime (visjon, ikke bygget) kan kjøre masse-migrering på tvers av repoer i sandkasse og opprette én PR per app. Teamet godkjenner hver PR, og nødbryter eller tilbaketrekking stopper batchen
+  4) Likhetstest med Dolly (eksempel) tester gammel mot ny løsning med syntetiske testdata
+  5) Stabil rute i fleet-gateway (eksempel) lar konsumentene beholde samme adresse mens baksiden byttes ut steg for steg
+- Viktig grense: ingen brukerdata i Fleet. Selve datamigreringen av saksdata skjer utenfor Fleet
+- Overgang: «Det er fortsatt ting vi må avklare underveis.»
 -->
 
 ---
@@ -1144,8 +943,8 @@ layout: default
     <p>Nais STS, Entra Agent ID eller begge?</p>
   </div>
   <div class="feature-card green">
-    <h3>Personvern</h3>
-    <p>Vi trenger en mal for PVK for agenter som skriver. Teamet som eier agenten, eier PVK-en.</p>
+    <h3>Datagrense</h3>
+    <p>ROS dekker ansattdata og interne data. Data om Navs brukere er aldri tillatt i Fleet. Hvordan håndhever vi grensen i praksis?</p>
   </div>
   <div class="feature-card amber">
     <h3>KI-loven</h3>
@@ -1171,20 +970,20 @@ layout: default
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-Overgang: «La oss oppsummere poenget i én setning.»
+Overgang: «La oss oppsummere, og se hva dere kan gjøre på mandag.»
 
 - Identitet: målbildet er ikke bestemt. Vi har sendt spørsmål til Nais om Nais STS. Det er det største hullet
-- Personvern: teamet som eier agenten eier PVK-en, men har ingen mal ennå. Malen lages sammen med personvernombudet
-- KI-loven: vi har ikke vurdert om noen Nav-agent blir høyrisiko etter KI-forordningen. Saksbehandling er det som ligger nærmest (vedlegg III nr. 5 bokstav a). Det må en jurist vurdere
-- Drift: vi eier hele clusteret for fleet-runtime. Det må planlegges før piloten går over i drift
+- Datagrense: ROS dekker ansattdata og interne data. Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet. Vi må avklare hvordan grensen håndheves teknisk og i oppfølgingen av teamene
+- KI-loven: vi har ikke vurdert om noen intern Nav-agent blir høyrisiko etter KI-forordningen. Det må en jurist vurdere
+- Drift: vi eier hele clusteret for fleet-runtime. Det må planlegges før kjøretiden går i drift
 - Modeller: dekker GCP-avtalen modellene vi trenger i Vertex AI? Det er et åpent spørsmål
 - Leverandørbinding: åpne standarder og «ta med egen modell» gjør det billigere å bytte (vår vurdering)
-- Lisensspørsmålet fra tidligere versjoner er avklart: agenter uten person bak bruker ikke Copilot-lisens. Eierskapet er også avklart: team copilot eier plattformen, og teamene eier sine agenter og verktøy
+- Lisensspørsmålet er avklart: agenter uten person bak bruker ikke Copilot-lisens. Eierskapet er også avklart: team copilot eier plattformen, og teamene eier sine agenter og verktøy
 
 Hva vi ber om, hvis noen spør:
 - Innspill til styringsmodellen og ansvarsdelingen
-- Navngitte folk fra Nais, sikkerhet, personvern og en jurist til å se på identitet, PVK-malen og KI-forordningen
-- Team med interne agenter som vil være med i piloten
+- Navngitte folk fra Nais, sikkerhet og en jurist til å se på identitet, datagrense og KI-forordningen
+- Team med interne verktøy som vil prøve ut /fleet i lukket pilot
 -->
 
 ---
@@ -1196,7 +995,21 @@ layout: default
 <p class="tagline mt-2">Teamene eier agentene. Fleet gjør det trygt å sette dem i produksjon.</p>
 
 ::default::
-<svg class="dg fly" viewBox="0 0 880 340" role="img" aria-label="Seks piler i trekantformasjon stiger mot øvre høyre hjørne. En stiplet linje foran den fremste pilen viser kursen.">
+<div class="three mt-4">
+  <div class="feature-card">
+    <h3>1. Registrer en MCP-server</h3>
+    <p>Gå til <code>/fleet</code> (lukket pilot i prod, bak naisdevice) og registrer teamets første server.</p>
+  </div>
+  <div class="feature-card green">
+    <h3>2. Start med bare lesing</h3>
+    <p>Begynn med verktøy som bare leser åpne eller interne data, eller syntetiske testdata.</p>
+  </div>
+  <div class="feature-card blue">
+    <h3>3. Spør oss på Slack</h3>
+    <p>Ta kontakt i <code>#ki-produktutvikling-diskusjon</code> hvis dere vil prøve ut eller lurer på noe.</p>
+  </div>
+</div>
+<svg class="dg fly" style="max-height: 135px; margin-top: 0.75rem" viewBox="0 0 880 340" role="img" aria-label="Seks piler i trekantformasjon stiger mot øvre høyre hjørne. En stiplet linje foran den fremste pilen viser kursen.">
   <g class="climb">
     <path d="M572 98L620 50" class="course"/>
     <path d="M607 48h15v15" class="courseh"/>
@@ -1216,6 +1029,48 @@ layout: default
 
 <!--
 - Avslutningen i én setning: teamene eier agentene, og Fleet gjør det trygt å sette dem i produksjon
+- Gjør dette på mandag:
+  1) Registrer en MCP-server i /fleet (lukket pilot i prod siden 26. november, bak naisdevice)
+  2) Start med verktøy som bare leser åpne eller interne data, eller syntetiske testdata
+  3) Spør i #ki-produktutvikling-diskusjon hvis dere vil prøve ut eller trenger hjelp
 - Figuren: de samme pilene som på forsiden, i formasjon på felles kurs
+-->
+
+---
+layout: default
+---
+
+::header::
+<h1 class="text-3xl font-bold">Teamene tar med egen modell</h1>
+<p class="subtitle">Plattformen koster infrastruktur og drift. Ingen felles modellpott <span class="chip slate align-middle ml-2">Vedlegg</span> <span class="chip green align-middle ml-1">Besluttet</span></p>
+
+::default::
+<div class="card-row">
+  <div class="feature-card">
+    <h3>Egen modell</h3>
+    <p>Hvert team har egen modelltilgang, avtale og faktura. Først Vertex AI i teamets eget GCP-prosjekt.</p>
+  </div>
+  <div class="feature-card green">
+    <h3>Copilots regler</h3>
+    <p>Én liste over godkjente modeller og leverandører. Copilot brukes bare på vegne av en bruker med lisens.</p>
+  </div>
+  <div class="feature-card amber">
+    <h3>Ingen brukerdata</h3>
+    <p>Åpne og interne data og syntetiske testdata. Data om Navs brukere er aldri tillatt i Fleet.</p>
+  </div>
+</div>
+<p class="footnote">Bruk og kostnad måles per team og agent, med budsjett, varsler og stopp <span class="chip amber ml-1">neste</span>. Nøklene legges på utenfor sandkassen.</p>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
+
+<!--
+- Vedlegg: modelltilgang og kostnadsmodell (besluttet retning)
+- Copilot-lisensen er personlig. En agent uten en person bak bruker ikke Copilot-lisens, men Vertex AI i teamets prosjekt eller en annen kobling teamet tar med selv
+- Vertex AI først: ingen statisk nøkkel, faktura til teamets prosjekt, og den brukes allerede av apper i Nav
+- Modellreglene er de samme som for Copilot. Vi lager ikke en egen liste for agenter
+- Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet. Gatewayen skal avvise kall som bryter datakategorien
+- Måling skjer i Fleet, ikke hos agenten, så agenten kan ikke underrapportere. Budsjett, varsler og stopp er neste steg
+- Åpent spørsmål: dekker GCP-avtalen modellene vi trenger?
 -->
 
