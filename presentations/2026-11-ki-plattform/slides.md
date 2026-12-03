@@ -623,7 +623,7 @@ layout: default
 <!--
 Overgang: «Hvem har ansvaret for det agenten gjør?»
 
-- Teamets app i Nais starter en jobb via jobb-API-et i fleet-control. fleet-runtime er visjon og er ikke bygget ennå.
+- Teamets app i Nais starter en jobb i fleet-runtime. fleet-runtime er visjon og er ikke bygget ennå.
 - Hver jobb får sin egen sandkasse. Agenten bruker teamets egen modell, for eksempel Vertex AI.
 - Agenten gjør verktøykall gjennom fleet-gateway med brukerens innlogging. Gatewayen får ruter og godkjenninger fra fleet-control, sjekker verktøylisten og logger hvert kall.
 - Gatewayen sender kallet til riktig MCP-server. Hvert team eier sin server og slipper bare inn trafikk fra fleet-gateway via accessPolicy.
@@ -885,7 +885,7 @@ layout: default
 - Spørsmålet vi får: hva hindrer agenten i å bare gjøre kallet selv, før eierteamet har gitt tilgang?
 - Bare en person på eierteamet kan registrere eller endre MCP-servere. fleet-control krever et personlig token med medlemskap i teamet. Apptokener får 401, og agenter og apper blir avvist. Agentprofiler er ikke i bruk i produksjon ennå
 - Ingen omvei: MCP-serverne godtar bare tokener utstedt for fleet-gateway, med en innlogget person. accessPolicy.inbound slipper bare inn fleet-gateway. Begge deler kjører i produksjon
-- I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i VS Code, Copilot CLI eller OpenCode har derfor brukerens egne rettigheter, ikke flere
+- I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i VS Code, Copilot CLI eller OpenCode har derfor brukerens egne rettigheter, ikke flere. MCP-serveren ser brukerens identitet og håndhever rettighetene selv
 - Bare mennesker godkjenner. Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går til godkjenning hos team copilot (plattformteamet). Det kjører i lukket pilot i prod siden 26. november, bak naisdevice
 - Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
 - Neste: Bare personer på eierteamet skal kunne opprette agentprofiler og gi tilgang. Agenten får en identitet atskilt fra brukeren, og fleet-gateway sjekker agentprofilen for hvert verktøykall. I produksjon skal fleet-runtime stenge all trafikk ut unntatt til fleet-gateway. Dette er ikke bygget ennå
@@ -961,7 +961,8 @@ layout: default
     <li class="z-1 flex flex-col items-center gap-2 !m-0 !leading-normal">
       <span class="pin" aria-label="Fase 2">2</span>
       <h3 class="!m-0 !text-base">fleet-control</h3>
-      <div class="flex gap-1"><span class="chip green">kjører</span><span class="chip amber">neste</span></div>
+      <span class="text-xs">Selvbetjening <span class="chip green">kjører</span></span>
+      <span class="text-xs">Regler per kall <span class="chip amber">neste</span></span>
       <span class="text-xs">Nødbryter <span class="chip amber">under arbeid</span></span>
     </li>
     <li class="z-1 flex flex-col items-center gap-2 !m-0 !leading-normal">
@@ -991,10 +992,10 @@ layout: default
 - Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 26. november, bak naisdevice
 - Kjører: MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret
 - Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
-- Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner. Vi går videre først når vi har sett verdien i steget før
+- Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner og hele Nav. Vi går videre først når vi har sett verdien i steget før
 - Fem faser, hver med krav før neste (kan overlappe, ingen datoer):
   - Fase 1 (kjører): gateway og register i prod med revisjon av hvert kall; gjenstår kvote som tåler omstart og felles hendelsesrutine
-  - Fase 2 (kjører/neste): fleet-control med selvbetjening, godkjenning, regler per kall og fleet-radar med innsyn for eiere og revisorer
+  - Fase 2: fleet-control med selvbetjening og godkjenning (kjører), regler per kall (neste) og fleet-radar med innsyn for eiere og revisorer
   - Fase 3 (neste): målbilde for identitet med Nais, to–tre pilotteam (f.eks. Aksel Studio) og første agentprofil (f.eks. studio-api mot Dolly)
   - Fase 4 (visjon): fleet-runtime på eget GKE-cluster er ikke bygget. Målet er en sandkasse per jobb for alle produktteam. Migrering av eldre systemer er et eksempel under fase 4, ikke en egen fase
   - Fase 5 (visjon): uavhengig sikkerhetstest, oppdatert ROS og gjennomgang med sikkerhet og internrevisjonen
@@ -1046,7 +1047,7 @@ layout: default
 <!--
 - Dette er et eksempel under fase 4, ikke en egen fase. Ingen team gjør dette i dag
 - Poenget er å vise hva de samme byggeklossene kan brukes til når team skal flytte av eldre systemer:
-  1) Lesende MCP-server (eksempel) eksponerer kode, skjema, batchjobber og kontrakter fra det eldre systemet, uten produksjonsdata
+  1) Lesende MCP-server (eksempel) eksponerer kode, skjema, batchjobber og kontrakter fra det eldre systemet, uten data
   2) Migreringsoppskrifter som Skills (eksempel) sikrer at agentene alltid bruker nyeste godkjente oppskrift
   3) fleet-runtime (visjon, ikke bygget) kan kjøre masse-migrering på tvers av repoer i sandkasse og opprette én PR per app. Teamet godkjenner hver PR, og nødbryter eller tilbaketrekking stopper batchen
   4) Likhetstest med Dolly (eksempel) tester gammel mot ny løsning med syntetiske testdata
