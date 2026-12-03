@@ -707,28 +707,54 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Fra registrering til første kall</h1>
-<p class="subtitle">Fem steg fra ny MCP-server i /fleet til godkjent verktøykall <span class="chip green align-middle ml-2">kjører</span></p>
+<span class="chip green">kjører</span>
 
 ::default::
-<div class="two">
-  <div class="feature-card">
-    <h3>Veien gjennom Fleet</h3>
-    <ul class="status">
-      <li><span class="chip blue">1</span><span>Teamet registrerer MCP-serveren i <code>/fleet</code>.</span></li>
-      <li><span class="chip blue">2</span><span><code>fleet-control</code> vurderer endringen. Mer tilgang går til team copilot for godkjenning.</span></li>
-      <li><span class="chip blue">3</span><span><code>fleet-gateway</code> henter ruten (<code>/mcp/&lt;team&gt;/&lt;navn&gt;</code>) fra <code>fleet-control</code>.</span></li>
-      <li><span class="chip blue">4</span><span><code>accessPolicy</code> i <code>nais.yaml</code> slipper inn <code>fleet-gateway</code>.</span></li>
-      <li><span class="chip blue">5</span>Klienten kaller med brukerens innlogging. Gatewayen sjekker verktøylisten og logger.</li>
-    </ul>
-  </div>
-  <div class="feature-card blue">
-    <h3>Klienter og kontroll</h3>
-    <ul class="status">
-      <li><span class="chip green">kjører</span>Klienter i dag: VS Code, Copilot CLI og OpenCode.</li>
-      <li><span class="chip slate">visjon</span><span>Senere også jobber i <code>fleet-runtime</code>.</span></li>
-      <li><span class="chip green">kjører</span><span>Trekk tilbake i <code>/fleet</code>, så forsvinner ruten fra gatewayen.</span></li>
-      <li><span class="chip amber">neste</span>Egne regler per verktøykall og agentprofil i gatewayen.</li>
-    </ul>
+<div class="my-auto">
+  <svg class="dg" viewBox="0 0 880 118" role="img" aria-label="Fem steg: Teamet registrerer MCP-serveren i /fleet, fleet-control vurderer endringen, fleet-gateway henter ruten, nais.yaml slipper inn gatewayen, og klienten kaller.">
+    <defs><marker id="registration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+    <g text-anchor="middle">
+      <g>
+        <rect x="0" y="4" width="156" height="110" rx="8" class="b"/>
+        <text x="78" y="34" class="s">1</text>
+        <text x="78" y="64" class="t">/fleet</text>
+        <text x="78" y="88" class="s">Registrering</text>
+      </g>
+      <g transform="translate(181 0)">
+        <rect x="0" y="4" width="156" height="110" rx="8" class="p"/>
+        <text x="78" y="34" class="s">2</text>
+        <text x="78" y="64" class="t">fleet-control</text>
+        <text x="78" y="88" class="s">Vurderer</text>
+      </g>
+      <g transform="translate(362 0)">
+        <rect x="0" y="4" width="156" height="110" rx="8" class="p"/>
+        <text x="78" y="34" class="s">3</text>
+        <text x="78" y="64" class="t">fleet-gateway</text>
+        <text x="78" y="88" class="s">Henter rute</text>
+      </g>
+      <g transform="translate(543 0)">
+        <rect x="0" y="4" width="156" height="110" rx="8" class="n"/>
+        <text x="78" y="34" class="s">4</text>
+        <text x="78" y="64" class="t">nais.yaml</text>
+        <text x="78" y="88" class="s">Slipper inn</text>
+      </g>
+      <g transform="translate(724 0)">
+        <rect x="0" y="4" width="156" height="110" rx="8" class="b"/>
+        <text x="78" y="34" class="s">5</text>
+        <text x="78" y="64" class="t">Klient</text>
+        <text x="78" y="88" class="s">Kaller</text>
+      </g>
+    </g>
+    <path d="M157 59H177" class="a" marker-end="url(#registration-arrow)"/>
+    <path d="M338 59H358" class="a" marker-end="url(#registration-arrow)"/>
+    <path d="M519 59H539" class="a" marker-end="url(#registration-arrow)"/>
+    <path d="M700 59H720" class="a" marker-end="url(#registration-arrow)"/>
+  </svg>
+  <div class="mt-8 flex justify-center gap-6 text-sm">
+    <span><span class="chip green mr-1">kjører</span> Klienter</span>
+    <span><span class="chip green mr-1">kjører</span> Tilbaketrekking</span>
+    <span><span class="chip amber mr-1">neste</span> Kallregler</span>
+    <span><span class="chip slate mr-1">visjon</span> fleet-runtime</span>
   </div>
 </div>
 
@@ -737,13 +763,13 @@ layout: default
 
 <!--
 - Slik kommer et team i gang i lukket pilot i prod siden 26. november, bak naisdevice
-- 1: Teamet registrerer MCP-serveren i selvbetjeningen under /fleet med navn, app, adresse, verktøy og datakategori
+- 1: Teamet registrerer en ny MCP-server i selvbetjeningen under /fleet med navn, app, adresse, verktøy og datakategori. De fem stegene leder fram til et godkjent verktøykall
 - 2: fleet-control vurderer endringen. Endringer som gir mer tilgang, går til team copilot for godkjenning. Andre publiseres med en gang
 - 3: fleet-gateway henter godkjente ruter (/mcp/<team>/<navn>) fra fleet-control
 - 4: Teamet legger inn fleet-gateway i accessPolicy.inbound i nais.yaml for appen sin
-- 5: Klienten (VS Code, Copilot CLI eller OpenCode, senere fleet-runtime) kaller gatewayen med brukerens innlogging. Gatewayen sjekker verktøylisten og logger hvert kall
-- Trekker teamet tilbake serveren i /fleet, forsvinner ruten fra gatewayen
-- Neste: finmaskede regler per kall i gatewayen
+- 5 (kjører): VS Code, Copilot CLI og OpenCode kan kalle gatewayen med brukerens innlogging. Gatewayen sjekker verktøylisten og logger hvert kall. Jobber i fleet-runtime er en visjon
+- Kjører: Trekker teamet tilbake serveren i /fleet, forsvinner ruten fra gatewayen
+- Neste: egne regler per verktøykall og agentprofil i gatewayen
 - Overgang: «Hva hindrer agenten i å bare gi seg selv tilgang?»
 -->
 
@@ -753,29 +779,28 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Agenten kan ikke gi seg selv tilgang</h1>
-<p class="subtitle">Bare mennesker godkjenner, og fleet-gateway er eneste vei inn</p>
 
 ::default::
-<div class="two">
-  <div class="feature-card">
-    <h3>Slik er det i dag</h3>
-    <ul class="status">
-      <li><span class="chip green">kjører</span>Bare en person på eierteamet kan registrere og endre MCP-servere. Agenter og apper blir avvist.</li>
-      <li><span class="chip green">kjører</span>MCP-serverne slipper bare inn kall fra fleet-gateway, med en innlogget bruker.</li>
-      <li><span class="chip green">kjører</span>Agenten opptrer som brukeren. MCP-serveren ser brukerens identitet og gir aldri mer enn brukeren har lov til.</li>
-      <li><span class="chip green">kjører</span>Mer tilgang, ny datakategori eller endret ROS må godkjennes av team copilot (plattformteamet).</li>
-    </ul>
-  </div>
-  <div class="feature-card amber">
-    <h3>Neste steg</h3>
-    <ul class="status">
-      <li><span class="chip amber">neste</span>Eierteamet oppretter agentprofiler og gir tilgang, bare personer.</li>
-      <li><span class="chip amber">neste</span>Agenter får egen identitet, atskilt fra brukeren.</li>
-      <li><span class="chip amber">neste</span>fleet-gateway sjekker agentprofilen for hvert verktøykall.</li>
-      <li><span class="chip amber">neste</span>fleet-runtime stenger all trafikk ut, unntatt til fleet-gateway.</li>
-      <li><span class="chip amber">under arbeid</span>Tilbaketrekking og nødbryter som også stopper jobber som kjører.</li>
-    </ul>
-  </div>
+<div class="two mx-auto my-auto w-full max-w-3xl">
+  <section class="feature-card green" aria-label="Tilgang i dag">
+    <h3>I dag</h3>
+    <dl class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3">
+      <dt>Eierteamets medlemmer</dt><dd><span class="chip green">kjører</span></dd>
+      <dt>Bare fleet-gateway</dt><dd><span class="chip green">kjører</span></dd>
+      <dt>Brukerrettigheter</dt><dd><span class="chip green">kjører</span></dd>
+      <dt>Godkjenning: team copilot</dt><dd><span class="chip green">kjører</span></dd>
+    </dl>
+  </section>
+  <section class="feature-card amber" aria-label="Planlagte tilgangssperrer">
+    <h3>Planlagt</h3>
+    <dl class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3">
+      <dt>Agentprofiler</dt><dd><span class="chip amber">neste</span></dd>
+      <dt>Egen agentidentitet</dt><dd><span class="chip amber">neste</span></dd>
+      <dt>Profilsjekk per kall</dt><dd><span class="chip amber">neste</span></dd>
+      <dt>Trafikksperre</dt><dd><span class="chip amber">neste</span></dd>
+      <dt>Nødbryter</dt><dd><span class="chip amber whitespace-nowrap">under arbeid</span></dd>
+    </dl>
+  </section>
 </div>
 
 ::footer::
@@ -783,12 +808,12 @@ layout: default
 
 <!--
 - Spørsmålet vi får: hva hindrer agenten i å bare gjøre kallet selv, før eierteamet har gitt tilgang?
-- Bare personer kan skrive: fleet-control krever et personlig token med medlemskap i teamet. Apptokener får 401. Agenten kan derfor ikke registrere eller endre noe selv. Agentprofiler er ikke i bruk i produksjon ennå
+- Bare en person på eierteamet kan registrere eller endre MCP-servere. fleet-control krever et personlig token med medlemskap i teamet. Apptokener får 401, og agenter og apper blir avvist. Agentprofiler er ikke i bruk i produksjon ennå
 - Ingen omvei: MCP-serverne godtar bare tokener utstedt for fleet-gateway, med en innlogget person. accessPolicy.inbound slipper bare inn fleet-gateway. Begge deler kjører i produksjon
 - I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i VS Code, Copilot CLI eller OpenCode har derfor brukerens egne rettigheter, ikke flere
-- Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går til godkjenning hos team copilot. Det kjører i lukket pilot i prod siden 26. november, bak naisdevice
+- Bare mennesker godkjenner. Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går til godkjenning hos team copilot (plattformteamet). Det kjører i lukket pilot i prod siden 26. november, bak naisdevice
 - Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
-- Ikke bygget ennå: egen agentidentitet, at gatewayen håndhever agentprofilen per verktøy, og fleet-runtime i produksjon med trafikk ut bare til gatewayen
+- Neste: Bare personer på eierteamet skal kunne opprette agentprofiler og gi tilgang. Agenten får en identitet atskilt fra brukeren, og fleet-gateway sjekker agentprofilen for hvert verktøykall. I produksjon skal fleet-runtime stenge all trafikk ut unntatt til fleet-gateway. Dette er ikke bygget ennå
 - Overgang: «Hva når agenten forbereder noe viktig, som et etterlevelsesvar eller en PR?»
 -->
 
@@ -798,36 +823,42 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Agenten foreslår, mennesket bestemmer</h1>
-<p class="subtitle">Beslutningen tas i løsningen, med brukerens egen innlogging <span class="chip amber align-middle ml-2">eksempel</span></p>
+<span class="chip amber">eksempel</span>
 
 ::default::
-<div class="two">
-  <div class="feature-card">
-    <h3>Slik skal det virke</h3>
-    <ul class="status">
-      <li><span class="chip blue">1</span>Agenten lager et forslag, for eksempel et etterlevelsesvar eller en PR. Løsningen lagrer det med egen ID.</li>
-      <li><span class="chip blue">2</span>Brukeren åpner forslaget i løsningen og ser kilder og nøyaktig hva som foreslås.</li>
-      <li><span class="chip blue">3</span>Brukeren bestemmer med sin egen innlogging. Kallet går fra brukeren til løsningen, ikke via agenten.</li>
-    </ul>
-  </div>
-  <div class="feature-card amber">
-    <h3>Sperrene</h3>
-    <ul class="status">
-      <li><span class="chip amber">neste</span>Løsningen avviser godkjenninger som kommer via fleet-gateway.</li>
-      <li><span class="chip amber">neste</span>MCP-serveren registrerer bare verktøy som leser eller foreslår, og fleet-gateway slipper bare gjennom dem.</li>
-    </ul>
+<div class="mx-auto my-auto w-full max-w-3xl">
+  <svg class="dg" viewBox="0 0 760 155" role="img" aria-label="Agenten leverer et forslag i løsningen. Brukeren ser forslaget og kildene og tar beslutningen i løsningen med egen innlogging.">
+    <defs><marker id="decision-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+    <rect x="0" y="51" width="184" height="100" rx="8" class="b"/>
+    <rect x="226" y="4" width="534" height="147" rx="10" class="p"/>
+    <rect x="242" y="51" width="230" height="84" rx="8" class="b"/>
+    <rect x="514" y="51" width="230" height="84" rx="8" class="w"/>
+    <g text-anchor="middle">
+      <text x="92" y="94" class="h">Agent</text>
+      <text x="92" y="118" class="s">Utkast</text>
+      <text x="493" y="34" class="h">I løsningen</text>
+      <text x="357" y="88" class="h">Forslag</text>
+      <text x="357" y="111" class="s">Kilder og innhold</text>
+      <text x="629" y="88" class="h">Brukerens beslutning</text>
+      <text x="629" y="111" class="s">Egen innlogging</text>
+    </g>
+    <path d="M185 93H237" class="a" marker-end="url(#decision-arrow)"/>
+    <path d="M473 93H509" class="a" marker-end="url(#decision-arrow)"/>
+  </svg>
+  <div class="mt-8 flex justify-center gap-8 text-sm">
+    <span><span class="chip amber mr-1">neste</span> MCP: lesing og forslag</span>
+    <span><span class="chip amber mr-1">neste</span> Ingen godkjenning via gateway</span>
   </div>
 </div>
-<p class="footnote tight">Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
 - Spørsmålet: hvordan sikrer vi at et menneske faktisk har bestemt, når agenten har gjort forarbeidet, for eksempel for et svar i Støtte til etterlevelse eller en PR?
-- Svaret er å holde beslutningen utenfor agentløkka. Agenten skriver bare forslag. Brukeren bestemmer i løsningens eget skjermbilde, med sin egen innlogging og vanlige regler for godkjenning
+- Agenten lager et forslag. Brukeren åpner forslaget i løsningen og ser kildene og nøyaktig hva agenten foreslår. Brukeren bestemmer i løsningens eget skjermbilde, med egen innlogging og vanlige regler for godkjenning. Kallet går direkte fra brukeren til løsningen, utenom agenten
 - Alt som går gjennom fleet-gateway, er agenttrafikk. Tokenet viser hvilken app som ber om tilgang, og det kan ikke forfalskes. Løsningen kan derfor avvise godkjenninger som kommer via gatewayen
-- Forsvar i dybden: gatewayen kan skjule og avvise verktøy over «Foreslår». Andre ruter beholder verktøy som endrer, med spørsmål til brukeren først, og ber om smale rettigheter per rute i stedet for alt
+- Neste: Løsningen avviser godkjenninger via fleet-gateway. MCP-serveren registrerer bare verktøy som leser eller foreslår for denne ruten, og fleet-gateway slipper bare gjennom dem. Gatewayen kan skjule og avvise verktøy over «Foreslår». Andre ruter beholder verktøy som endrer, med spørsmål til brukeren først, og ber om smale rettigheter per rute i stedet for alt
 - Forslaget lagres med ID og kontrollsum. Revisjonen kobler forslaget til agentøkten som laget det
 - Status: risikoklasser per verktøy finnes i Fleet i dag, men styrer bare godkjenning. Sperrene på sliden er neste steg
 - Grense: data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet
@@ -839,46 +870,58 @@ layout: default
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Status og veikart: vi krabber før vi går</h1>
-<p class="subtitle">Lukket pilot i prod siden 26. november, bak naisdevice. Fasene kan overlappe, ingen datoer</p>
+<h1 class="text-3xl font-bold">Status og veikart</h1>
+<p class="subtitle !opacity-100">Lukket pilot i prod siden 26. november, bak naisdevice</p>
 
 ::default::
-<div class="two">
-  <div class="feature-card">
-    <h3>Status nå</h3>
-    <ul class="status">
-      <li><span class="chip green">kjører</span><span><code>fleet-gateway</code>, <code>fleet-control</code> og <code>/fleet</code> i lukket pilot i prod, bak naisdevice.</span></li>
-      <li><span class="chip green">kjører</span>MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret.</li>
-      <li><span class="chip amber">under arbeid</span>Tilbaketrekking/nødbryter for jobber.</li>
-      <li><span class="chip amber">neste</span>Regler per kall, agentprofiler og målbilde for identitet med Nais.</li>
-      <li><span class="chip slate">visjon</span><span><code>fleet-runtime</code> på eget GKE-cluster (ikke bygget).</span></li>
-    </ul>
-  </div>
-  <div class="feature-card green">
-    <h3>Fem faser, fra få team til hele Nav</h3>
-    <ul class="status">
-      <li><span class="chip green">kjører</span><span><b>Fase 1 · Gateway og register:</b> pilot i prod, revisjon av hvert kall.</span></li>
-      <li><span class="chip amber">neste</span><span><b>Fase 2 · fleet-control:</b> selvbetjening, godkjenning, innsyn og regler per kall.</span></li>
-      <li><span class="chip amber">neste</span><span><b>Fase 3 · Identitet:</b> målbilde med Nais, to–tre pilotteam (f.eks. Aksel Studio).</span></li>
-      <li><span class="chip slate">visjon</span><span><b>Fase 4 · fleet-runtime:</b> sandkasse per jobb for alle produktteam (f.eks. migrering av eldre systemer).</span></li>
-      <li><span class="chip slate">visjon</span><span><b>Fase 5 · Bredere bruk:</b> sikkerhetstest, oppdatert ROS og hele seksjoner.</span></li>
-    </ul>
-  </div>
+<div class="relative my-auto text-center">
+  <div class="absolute inset-x-1/10 top-[9px] border-t-2 border-slate-300" aria-hidden="true"></div>
+  <ol class="grid grid-cols-5 list-none !m-0 !p-0" aria-label="Veikartets fem faser">
+    <li class="z-1 flex flex-col items-center gap-2 !m-0 !leading-normal">
+      <span class="pin" aria-label="Fase 1">1</span>
+      <h3 class="!m-0 !text-base">Gateway og register</h3>
+      <span class="chip green">kjører</span>
+      <span class="text-xs">MCP-servere <span class="chip green">kjører</span></span>
+    </li>
+    <li class="z-1 flex flex-col items-center gap-2 !m-0 !leading-normal">
+      <span class="pin" aria-label="Fase 2">2</span>
+      <h3 class="!m-0 !text-base">fleet-control</h3>
+      <div class="flex gap-1"><span class="chip green">kjører</span><span class="chip amber">neste</span></div>
+      <span class="text-xs">Nødbryter <span class="chip amber">under arbeid</span></span>
+    </li>
+    <li class="z-1 flex flex-col items-center gap-2 !m-0 !leading-normal">
+      <span class="pin" aria-label="Fase 3">3</span>
+      <h3 class="!m-0 !text-base">Identitet</h3>
+      <span class="chip amber">neste</span>
+      <span class="text-xs">Agentprofiler <span class="chip amber">neste</span></span>
+    </li>
+    <li class="z-1 flex flex-col items-center gap-2 !m-0 !leading-normal">
+      <span class="pin" aria-label="Fase 4">4</span>
+      <h3 class="!m-0 !text-base">fleet-runtime</h3>
+      <span class="chip slate">visjon</span>
+      <span class="text-xs">GKE-cluster <span class="chip slate">visjon</span></span>
+    </li>
+    <li class="z-1 flex flex-col items-center gap-2 !m-0 !leading-normal">
+      <span class="pin" aria-label="Fase 5">5</span>
+      <h3 class="!m-0 !text-base">Bredere bruk</h3>
+      <span class="chip slate">visjon</span>
+    </li>
+  </ol>
 </div>
-<p class="footnote tight">Vi går videre først når vi har sett verdien i steget før. Data om Navs brukere er aldri en fase i Fleet.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
 - Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 26. november, bak naisdevice
+- Kjører: MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret
 - Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
-- Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner
+- Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner. Vi går videre først når vi har sett verdien i steget før
 - Fem faser, hver med krav før neste (kan overlappe, ingen datoer):
   - Fase 1 (kjører): gateway og register i prod med revisjon av hvert kall; gjenstår kvote som tåler omstart og felles hendelsesrutine
   - Fase 2 (kjører/neste): fleet-control med selvbetjening, godkjenning, regler per kall og fleet-radar med innsyn for eiere og revisorer
-  - Fase 3 (neste): identitet gjøres riktig med Nais, første agentprofil (f.eks. studio-api mot Dolly)
-  - Fase 4 (visjon): fleet-runtime på eget GKE-cluster, sandkasse per jobb. Migrering av eldre systemer er et eksempel under fase 4, ikke en egen fase
+  - Fase 3 (neste): målbilde for identitet med Nais, to–tre pilotteam (f.eks. Aksel Studio) og første agentprofil (f.eks. studio-api mot Dolly)
+  - Fase 4 (visjon): fleet-runtime på eget GKE-cluster er ikke bygget. Målet er en sandkasse per jobb for alle produktteam. Migrering av eldre systemer er et eksempel under fase 4, ikke en egen fase
   - Fase 5 (visjon): uavhengig sikkerhetstest, oppdatert ROS og gjennomgang med sikkerhet og internrevisjonen
 - Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet
 - Ytre datoer vi kjenner: statsråden vil fremme KI-loven for Stortinget våren 2027, og de første reglene for høyrisiko-KI i EU gjelder fra 2. desember 2027. https://www.regjeringen.no/no/aktuelt/id3169693/
@@ -891,27 +934,36 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Eksempel i fase 4: migrering av eldre systemer</h1>
-<p class="subtitle">Mulig med byggeklossene; ingen team gjør dette i dag <span class="chip amber align-middle ml-2">eksempel</span></p>
+<p class="subtitle !opacity-100">Ingen team gjør dette i dag <span class="chip amber align-middle ml-2">eksempel</span></p>
 
 ::default::
-<div class="two">
-  <div class="feature-card">
-    <h3>Forstå og flytte koden</h3>
-    <ul class="status">
-      <li><span class="chip amber">eksempel</span><span><b>Lesende MCP-server</b> over det eldre systemet: kode, skjema, batchjobber og kontrakter, ingen data.</span></li>
-      <li><span class="chip amber">eksempel</span><span><b>Migreringsoppskrifter som Skills:</b> alltid nyeste versjon tilgjengelig for agentene.</span></li>
-      <li><span class="chip slate">visjon</span><span><b>Masse-migrering i fleet-runtime:</b> sandkasse på tvers av repoer, én PR per app som teamet godkjenner. Nødbryter stopper batchen.</span></li>
-    </ul>
+<div class="my-auto grid grid-cols-5 gap-4 text-center">
+  <div class="feature-card grid grid-rows-[2rem_2.5rem_auto] place-items-center gap-2 !px-2 !text-center">
+    <span class="i-carbon-document-view text-2xl text-blue-700" aria-hidden="true"></span>
+    <h3 class="!m-0 !text-base">Lesende MCP-server</h3>
+    <span class="chip amber">eksempel</span>
   </div>
-  <div class="feature-card blue">
-    <h3>Teste og bytte ut trygt</h3>
-    <ul class="status">
-      <li><span class="chip amber">eksempel</span><span><b>Likhetstest med Dolly:</b> sammenlign gammel og ny løsning med syntetiske testdata.</span></li>
-      <li><span class="chip amber">eksempel</span><span><b>Stabil rute i fleet-gateway:</b> samme adresse utad mens baksiden byttes ut bit for bit.</span></li>
-    </ul>
+  <div class="feature-card grid grid-rows-[2rem_2.5rem_auto] place-items-center gap-2 !px-2 !text-center">
+    <span class="i-carbon-notebook text-2xl text-blue-700" aria-hidden="true"></span>
+    <h3 class="!m-0 !text-base">Skills</h3>
+    <span class="chip amber">eksempel</span>
+  </div>
+  <div class="feature-card grid grid-rows-[2rem_2.5rem_auto] place-items-center gap-2 !px-2 !text-center">
+    <img class="size-8" src="/icons/fleet/nav-fleet.svg?v=8" alt="" />
+    <h3 class="!m-0 !text-base">fleet-runtime</h3>
+    <span class="chip slate">visjon</span>
+  </div>
+  <div class="feature-card grid grid-rows-[2rem_2.5rem_auto] place-items-center gap-2 !px-2 !text-center">
+    <span class="i-carbon-compare text-2xl text-blue-700" aria-hidden="true"></span>
+    <h3 class="!m-0 !text-base">Dolly-test</h3>
+    <span class="chip amber">eksempel</span>
+  </div>
+  <div class="feature-card grid grid-rows-[2rem_2.5rem_auto] place-items-center gap-2 !px-2 !text-center">
+    <span class="i-carbon-direction-straight text-2xl text-blue-700" aria-hidden="true"></span>
+    <h3 class="!m-0 !text-base">Stabil gatewayrute</h3>
+    <span class="chip amber">eksempel</span>
   </div>
 </div>
-<p class="footnote tight">Ingen brukerdata. Data om saker flyttes utenfor Fleet.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
