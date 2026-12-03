@@ -73,7 +73,7 @@ Overgang: «La oss se på fire agenter.»
 
 - Dette er en plan med gjeldende retning. Den er ikke låst, og eieren har sagt at ingenting er hugget i stein
 - Statusordene vi bruker: «finnes» og «kjører» er i drift, «under arbeid» bygges nå, «neste» er planlagt steg, «eksempel» viser en tenkt bruk, og «visjon» er retningen uten ferdig løsning
-- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, fire moduler og fleet-runtime. 3) Tillit og praksis: ansvar, selvbetjening i /fleet, godkjenning og innsyn, fra registrering til første kall, tilgang og forslag mot beslutning. 4) Veien videre: status og veikart, migrering av eldre systemer, seks spørsmål og avslutning. Vedlegg: egen modell og kostnad
+- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, fire moduler, fleet-runtime og flyten fra app til MCP-servere. 3) Tillit og praksis: ansvar, selvbetjening i /fleet, godkjenning og innsyn, fra registrering til første kall, tilgang og forslag mot beslutning. 4) Veien videre: status og veikart, migrering av eldre systemer, seks spørsmål og avslutning. Vedlegg: egen modell og kostnad
 - Status: lukket pilot i prod siden 26. november, bak naisdevice
 - Navnet: nav-fleet, til daglig Fleet, på linje med Nais, Nada og Aksel. nav-pilot var én pilot. Fleet er en flåte i produksjon, og plattformen er flåtestyringen
 - Modulene er fire: fleet-gateway, fleet-control, fleet-runtime og fleet-radar for innsyn og revisjon. I tillegg kommer et offentlig register og MCP-servere som teamene eier
@@ -552,7 +552,82 @@ layout: default
 - Dokumenterte alternativer, ikke valgt: Pub/Sub som kø mellom dem, et WireGuard-mesh (bare hvis vi drifter det selv) og peering via et nettverkshub
 - Vi eier hele clusteret: oppgradering, hendelser og kapasitet. Det står under åpne spørsmål
 - Status: fleet-runtime er ikke bygget (visjon). Valg av sandkasseløsning venter på utprøvingen, så sier produkteieren ja eller nei
-- Overgang: «Hvem har ansvaret for det agenten gjør?»
+- Overgang: «Hvordan går et verktøykall fra agenten til MCP-serveren?»
+-->
+
+---
+layout: default
+---
+
+::header::
+<h1 class="text-3xl font-bold">Slik henger det sammen</h1>
+<p class="subtitle">Fra app i Nais til MCP-servere, gjennom fleet-gateway</p>
+
+::default::
+<svg class="dg" viewBox="0 0 880 270" role="img" aria-label="Visjon: Teamets app i Nais starter en jobb for en agent i fleet-runtime. Hver jobb får en egen sandkasse, og agenten bruker teamets modell, for eksempel Vertex AI. Agenten kaller fleet-gateway med brukerens innlogging. fleet-control gir gatewayen ruter og godkjenninger. Gatewayen sjekker verktøylisten, logger hvert kall og sender det til team A eller team B sin MCP-server. Hver server tar bare imot trafikk fra fleet-gateway. Gatewayen og MCP-serverne kjører i dag.">
+  <defs><marker id="ar-app-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <rect x="2" y="126" width="114" height="98" rx="8" class="n"/>
+  <text x="59" y="168" class="t" text-anchor="middle">App i Nais</text>
+  <text x="59" y="190" class="s" text-anchor="middle">teamets app</text>
+
+  <rect x="133" y="119" width="58" height="22" rx="11" fill="var(--nais-surface)" stroke="var(--nais-border)"/>
+  <text x="162" y="134" class="s" font-weight="600" text-anchor="middle">visjon</text>
+  <text x="162" y="164" class="s" text-anchor="middle">starter jobb</text>
+  <line x1="116" y1="175" x2="205" y2="175" class="a" marker-end="url(#ar-app-mcp)"/>
+
+  <rect x="208" y="126" width="170" height="98" rx="8" class="p"/>
+  <text x="293" y="153" class="t" text-anchor="middle" style="font-size: 14px">Agent i fleet-runtime</text>
+  <text x="293" y="176" class="s" text-anchor="middle">sandkasse per jobb</text>
+  <text x="293" y="195" class="s" text-anchor="middle">teamets egen modell,</text>
+  <text x="293" y="211" class="s" text-anchor="middle">f.eks. Vertex AI</text>
+
+  <text x="446" y="146" class="s" text-anchor="middle"><tspan x="446">verktøykall med</tspan> <tspan x="446" dy="16">brukerens innlogging</tspan></text>
+  <line x1="378" y1="175" x2="511" y2="175" class="a" marker-end="url(#ar-app-mcp)"/>
+
+  <rect x="514" y="12" width="160" height="48" rx="8" class="b"/>
+  <text x="594" y="41" class="t" text-anchor="middle">fleet-control</text>
+  <line x1="594" y1="60" x2="594" y2="123" class="a" stroke-dasharray="5 4" marker-end="url(#ar-app-mcp)"/>
+  <text x="583" y="96" class="s" text-anchor="end">ruter og godkjenninger</text>
+
+  <rect x="514" y="126" width="160" height="98" rx="8" class="p"/>
+  <text x="594" y="153" class="t" text-anchor="middle">fleet-gateway</text>
+  <text x="594" y="177" class="s" text-anchor="middle">sjekker verktøylisten</text>
+  <image href="/icons/fleet/fleet-radar.svg?v=8" x="533" y="187" width="20" height="20"/>
+  <text x="559" y="202" class="s">logger hvert kall</text>
+
+  <rect x="662" y="107" width="54" height="22" rx="11" fill="#ecfdf5"/>
+  <text x="689" y="122" class="s" style="fill: #047857" font-weight="600" text-anchor="middle">kjører</text>
+  <path d="M674 175H689V135H730" class="a" marker-end="url(#ar-app-mcp)"/>
+  <path d="M689 175V229H730" class="a" marker-end="url(#ar-app-mcp)"/>
+
+  <g>
+    <rect x="716" y="88" width="162" height="80" rx="8" class="q"/>
+    <text x="797" y="105" class="s" text-anchor="middle" style="font-size: 9.75px">accessPolicy: bare fleet-gateway</text>
+    <rect x="733" y="112" width="128" height="46" rx="8" class="b"/>
+    <text x="797" y="132" class="t" text-anchor="middle">MCP-server</text>
+    <text x="797" y="149" class="s" text-anchor="middle">team A</text>
+  </g>
+  <g transform="translate(0 94)">
+    <rect x="716" y="88" width="162" height="80" rx="8" class="q"/>
+    <text x="797" y="105" class="s" text-anchor="middle" style="font-size: 9.75px">accessPolicy: bare fleet-gateway</text>
+    <rect x="733" y="112" width="128" height="46" rx="8" class="b"/>
+    <text x="797" y="132" class="t" text-anchor="middle">MCP-server</text>
+    <text x="797" y="149" class="s" text-anchor="middle">team B</text>
+  </g>
+</svg>
+<p class="footnote tight">Klienter i dag: VS Code, Copilot CLI og OpenCode <span class="chip green align-middle ml-1">kjører</span></p>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
+
+<!--
+Overgang: «Hvem har ansvaret for det agenten gjør?»
+
+- Teamets app i Nais starter en jobb via jobb-API-et i fleet-control. fleet-runtime er visjon og er ikke bygget ennå.
+- Hver jobb får sin egen sandkasse. Agenten bruker teamets egen modell, for eksempel Vertex AI.
+- Agenten gjør verktøykall gjennom fleet-gateway med brukerens innlogging. Gatewayen får ruter og godkjenninger fra fleet-control, sjekker verktøylisten og logger hvert kall.
+- Gatewayen sender kallet til riktig MCP-server. Hvert team eier sin server og slipper bare inn trafikk fra fleet-gateway via accessPolicy.
+- fleet-gateway og MCP-serverne kjører i dag. Klientene er VS Code, Copilot CLI og OpenCode.
 -->
 
 ---
@@ -1112,4 +1187,3 @@ layout: default
 - Måling skjer i Fleet, ikke hos agenten, så agenten kan ikke underrapportere. Budsjett, varsler og stopp er neste steg
 - Åpent spørsmål: dekker GCP-avtalen modellene vi trenger?
 -->
-
