@@ -74,7 +74,7 @@ Overgang: «La oss se på fire agenter.»
 - Dette er en plan med gjeldende retning. Den er ikke låst, og eieren har sagt at ingenting er hugget i stein
 - Statusordene vi bruker: «finnes» og «kjører» er i drift, «under arbeid» bygges nå, «neste» er planlagt steg, «eksempel» viser en tenkt bruk, og «visjon» er retningen uten ferdig løsning
 - Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, fire moduler, fleet-runtime og flyten fra app til MCP-servere. 3) Tillit og praksis: ansvar, selvbetjening i /fleet, godkjenning og innsyn, fra registrering til første kall, tilgang og forslag mot beslutning. 4) Veien videre: status og veikart, migrering av eldre systemer, seks spørsmål og avslutning. Vedlegg: egen modell og kostnad
-- Status: lukket pilot i prod siden 26. november, bak naisdevice
+- Status: lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - Navnet: nav-fleet, til daglig Fleet, på linje med Nais, Nada og Aksel. nav-pilot var én pilot. Fleet er en flåte i produksjon, og plattformen er flåtestyringen
 - Modulene er fire: fleet-gateway, fleet-control, fleet-runtime og fleet-radar for innsyn og revisjon. I tillegg kommer et offentlig register og MCP-servere som teamene eier
 - Kjente navn utenfor Nav: Rancher Fleet, Fleet (enhetsstyring) og JetBrains Fleet. Vi har ikke sjekket varemerker
@@ -362,7 +362,7 @@ Det som virker i dag (fra det tidligere lysbildet «I dag virker det for utvikle
 - Verktøykatalogen på ki-utvikling.nav.no har agenter, skills, instruksjoner og MCP-servere tilpasset Nav. God praksis og guider ligger samme sted
 - nav-pilot legger agentpakker i repoet. MCP-registeret har godkjente servere, og ukjente blokkeres
 - Agentene kjører lokalt på utviklerens maskin. Det dekker ikke agenter som kjører som tjenester
-- Besluttet: selvbetjeningen for Fleet ligger i my-copilot under /fleet, i lukket pilot i prod siden 26. november, bak naisdevice. Alle publiserte MCP-servere vises i en katalog for alle som er logget inn
+- Besluttet: selvbetjeningen for Fleet ligger i my-copilot under /fleet, i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice). Alle publiserte MCP-servere vises i en katalog for alle som er logget inn
 -->
 
 ---
@@ -402,7 +402,7 @@ layout: default
 - Grense: data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet. Bare åpne og interne data og syntetiske testdata
 - Ikke-målene: vi drifter ikke språkmodeller, vi lager ikke tjenester for innbyggere, vi erstatter ikke Nais, og vi lager ikke et eget agentrammeverk (standard MCP-SDK, veiledning og maler)
 - Suksessmål: antall team som tilbyr MCP-servere, antall agenter i produksjon, ingen alvorlige hendelser, og tiden fra idé til kjørende agent
-- Selvbetjeningen ligger under /fleet på ki-utvikling.nav.no (lukket pilot i prod siden 26. november, bak naisdevice)
+- Selvbetjeningen ligger under /fleet på ki-utvikling.nav.no (lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice))
 - Overgang: «Hva består Fleet av?»
 -->
 
@@ -492,7 +492,7 @@ Overgang: «Hvorfor kjører agentene ikke på Nais?»
 - Identitet i dag: fleet-gateway bytter til et nytt token per MCP-server (OBO), så tokenet til verktøyet gjelder bare den MCP-serveren. Agenten kan aldri mer enn brukeren, og modellen ser aldri tokenet. Nais STS som utsteder og egen agentidentitet for agenter uten bruker vurderes, men er ikke med i fase 1
 - Det enkle tilfellet er også med: en Nais-app med et standard MCP-SDK kaller ett eller to verktøy gjennom fleet-gateway, uten fleet-runtime
 - Vi lager ikke eget SDK eller agentrammeverk. Vi gir veiledning og maler
-- Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 26. november, bak naisdevice. fleet-runtime er ikke bygget (visjon)
+- Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice). fleet-runtime er ikke bygget (visjon)
 -->
 
 ---
@@ -676,7 +676,7 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Teamet ser sine MCP-servere først</h1>
-<p class="subtitle">Selvbetjening under /fleet. Lukket pilot i prod siden 26. november, bak naisdevice <span class="chip green align-middle ml-2">kjører</span></p>
+<p class="subtitle">Selvbetjening under /fleet. Lukket pilot i prod siden 25. november <span class="chip green align-middle ml-2">kjører</span></p>
 
 ::default::
 <BrowserWindow url="ki-utvikling.nav.no/fleet" class="fl-win" role="img" aria-label="Teamoversikten i Fleet for team-eksempel i lukket pilot i prod. Til venstre velger du team, og menyen har Oversikt, MCP-servere, Katalog og Registrer MCP-server. Et kort forklarer kort hvordan MCP-servere og agentprofiler virker. Under står en agentprofil som venter på tilgang, med knappen Gi tilgang, og en tabell med teamets to MCP-servere.">
@@ -710,7 +710,7 @@ layout: default
 
 <!--
 - Besluttet: selvbetjeningen ligger i my-copilot under /fleet. Du velger team først, som i Nais Console, og siden husker teamet til neste gang
-- Sidene kjører i lukket pilot i prod siden 26. november, bak naisdevice. Teamene og dataene på sliden er oppdiktet
+- Sidene kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice). Teamene og dataene på sliden er oppdiktet
 - Oversikten viser hva som venter på teamet: agentprofiler som vil bruke en MCP-server, med «Gi tilgang»
 - Besluttet: alle publiserte MCP-servere står i en katalog for alle som er logget inn, med søk og filter på datakategori. Andre team ber eierteamet om tilgang
 - Registrering skjer i seks steg: navn, app fra teamets Nais-apper, adresse, verktøy, datakategori, se over og send inn
@@ -725,7 +725,7 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Mer tilgang krever godkjenning fra team copilot</h1>
-<p class="subtitle">Lukket pilot i prod siden 26. november, bak naisdevice. Alt logges <span class="chip green align-middle ml-2">kjører</span></p>
+<p class="subtitle">Lukket pilot i prod siden 25. november. Alt logges <span class="chip green align-middle ml-2">kjører</span></p>
 
 ::default::
 <BrowserWindow url="ki-utvikling.nav.no/fleet/mcp-servere/team-eksempel/kodeverk" class="fl-win fl-short" role="img" aria-label="Siden for MCP-serveren kodeverk i lukket pilot i prod. Versjon 4 legger til et verktøy og venter på godkjenning fra team copilot. Til høyre ligger kodebiten fra nais.yaml som slipper inn fleet-gateway. Nederst kan teamet trekke tilbake MCP-serveren, og en boks forklarer hva teamet gjør hvis MCP-serveren har et problem.">
@@ -768,7 +768,7 @@ layout: default
 
 <!--
 - Besluttet: alle team kan sende inn. Endringer som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS), godkjennes av team copilot. Andre endringer publiseres med en gang. Alt logges
-- Sliden viser siden for eierteamet mens versjon 4 venter på team copilot, fordi den legger til et verktøy. Data er oppdiktet. Kjører i lukket pilot i prod siden 26. november, bak naisdevice
+- Sliden viser siden for eierteamet mens versjon 4 venter på team copilot, fordi den legger til et verktøy. Data er oppdiktet. Kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - Siden gir kodebiten til nais.yaml som slipper inn fleet-gateway. Fleet kan ikke sjekke dette selv ennå
 - Skills og MCP Apps: gatewayen blokkerer Skills og MCP Apps til de er godkjent. MCP Apps låses på digest, mens Skills alltid henter nyeste godkjente versjon
 - Innsyn og revisjon: i dag logger fleet-gateway hvert verktøykall med bruker, klient, verktøy og utfall. Neste steg er fleet-radar med fullt innsyn per agentjobb (hvem som spurte, fra hvilken app, hvilken agent og profil, hvert modell- og verktøykall, hvilke regler som ble sjekket, hvem som godkjente, én trace-ID gjennom hele jobben). Teamet, eierne og revisorene ser det samme. Om innholdet i prompter og svar skal lagres, er ikke bestemt
@@ -837,7 +837,7 @@ layout: default
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Slik kommer et team i gang i lukket pilot i prod siden 26. november, bak naisdevice
+- Slik kommer et team i gang i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - 1: Teamet registrerer en ny MCP-server i selvbetjeningen under /fleet med navn, app, adresse, verktøy og datakategori. De fem stegene leder fram til et godkjent verktøykall
 - 2: fleet-control vurderer endringen. Endringer som gir mer tilgang, går til team copilot for godkjenning. Andre publiseres med en gang
 - 3: fleet-gateway henter godkjente ruter (/mcp/<team>/<navn>) fra fleet-control
@@ -886,7 +886,7 @@ layout: default
 - Bare en person på eierteamet kan registrere eller endre MCP-servere. fleet-control krever et personlig token med medlemskap i teamet. Apptokener får 401, og agenter og apper blir avvist. Agentprofiler er ikke i bruk i produksjon ennå
 - Ingen omvei: MCP-serverne godtar bare tokener utstedt for fleet-gateway, med en innlogget person. accessPolicy.inbound slipper bare inn fleet-gateway. Begge deler kjører i produksjon
 - I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i VS Code, Copilot CLI eller OpenCode har derfor brukerens egne rettigheter, ikke flere. MCP-serveren ser brukerens identitet og håndhever rettighetene selv
-- Bare mennesker godkjenner. Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går til godkjenning hos team copilot (plattformteamet). Det kjører i lukket pilot i prod siden 26. november, bak naisdevice
+- Bare mennesker godkjenner. Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går i prod til godkjenning hos team copilot (plattformteamet). Det kjører i lukket pilot i prod siden 25. november. /fleet krever Nav-innlogging, og fleet-gateway krever naisdevice
 - Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
 - Neste: Bare personer på eierteamet skal kunne opprette agentprofiler og gi tilgang. Agenten får en identitet atskilt fra brukeren, og fleet-gateway sjekker agentprofilen for hvert verktøykall. I produksjon skal fleet-runtime stenge all trafikk ut unntatt til fleet-gateway. Dette er ikke bygget ennå
 - Overgang: «Hva når agenten forbereder noe viktig, som et etterlevelsesvar eller en PR?»
@@ -946,7 +946,7 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Status og veikart</h1>
-<p class="subtitle !opacity-100">Lukket pilot i prod siden 26. november, bak naisdevice</p>
+<p class="subtitle !opacity-100">Lukket pilot i prod siden 25. november</p>
 
 ::default::
 <div class="relative my-auto text-center">
@@ -989,7 +989,7 @@ layout: default
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning · ikke låst</span>
 
 <!--
-- Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 26. november, bak naisdevice
+- Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - Kjører: MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret
 - Under arbeid: tilbaketrekking og nødbryter som også stopper kjørende jobber
 - Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner og hele Nav. Vi går videre først når vi har sett verdien i steget før
@@ -1127,7 +1127,7 @@ layout: default
 <div class="three">
   <div class="feature-card">
     <h3>1. Registrer en MCP-server</h3>
-    <p>Gå til <code>/fleet</code> (lukket pilot i prod, bak naisdevice) og registrer teamets første server.</p>
+    <p>Gå til <code>/fleet</code> (lukket pilot i prod, med Nav-innlogging) og registrer teamets første server.</p>
   </div>
   <div class="feature-card green">
     <h3>2. Start med bare lesing</h3>
@@ -1145,7 +1145,7 @@ layout: default
 <!--
 - Avslutningen i én setning: teamene eier agentene, og Fleet gjør det trygt å sette dem i produksjon
 - Gjør dette på mandag:
-  1) Registrer en MCP-server i /fleet (lukket pilot i prod siden 26. november, bak naisdevice)
+  1) Registrer en MCP-server i /fleet (lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice))
   2) Start med verktøy som bare leser åpne eller interne data, eller syntetiske testdata
   3) Spør i #ki-produktutvikling-diskusjon hvis dere vil prøve ut eller trenger hjelp
 - Figuren: de samme pilene som på forsiden, i formasjon på felles kurs
