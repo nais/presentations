@@ -115,7 +115,8 @@ pre,
 
 /* Subtitle */
 .subtitle {
-  color: var(--nais-text-secondary);
+  color: #475569;
+  opacity: 1 !important; /* Slidev dims h1 + p to 0.5 */
   font-size: 1.2rem;
   margin-top: -0.5rem;
 }
@@ -2199,6 +2200,98 @@ pre,
 
 .rt4 .frd {
   width: 570px;
+}
+
+.fleet-overview .fleet-bg {
+  fill: #0e130f;
+  stroke: #243028;
+}
+
+.fleet-overview .fleet-stack {
+  fill: #c8d3cb;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.fleet-overview .fleet-name {
+  fill: #edf4ee;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fleet-overview .fleet-module {
+  fill: #151d17;
+  stroke: #435449;
+}
+
+.fleet-overview .fleet-job rect {
+  fill: currentColor;
+  fill-opacity: 0.1;
+  stroke: currentColor;
+  stroke-opacity: 0.55;
+}
+
+.fleet-overview .fleet-job text {
+  fill: currentColor;
+}
+
+.fleet-overview .a {
+  stroke: #64748b;
+}
+
+.fleet-overview .fleet-links .s {
+  font-size: 11px;
+}
+
+.audit-log {
+  width: min(100%, 52rem);
+  margin: auto;
+}
+
+.fl-panel.audit-panel {
+  padding: 0.85rem 1.35rem;
+  font-size: 0.9rem;
+}
+
+.audit-meta {
+  margin-top: 0.35rem;
+  color: #9aa89f;
+  font-size: 0.75rem;
+}
+
+.audit-panel table {
+  width: 100%;
+  margin: 0.75rem 0 0;
+  border-collapse: collapse;
+}
+
+.audit-panel th,
+.audit-panel td {
+  padding: 0.2rem 0.65rem;
+  border-bottom: 1px solid #243028;
+  text-align: left;
+}
+
+.audit-panel th {
+  color: #9aa89f;
+}
+
+.audit-panel tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.audit-denied {
+  background: #351e24;
+  color: #fda4af;
+  font-weight: 600;
+}
+
+.audit-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
 }
 
 /* Fleet self-service sketches (team overview and MCP-server page) */
