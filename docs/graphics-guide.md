@@ -35,4 +35,4 @@ For agents and humans who build figures, Vue diagram components (for example `sh
 ## Automated checks
 
 - **Vocabulary lint**: `pnpm lint:words` flags «klynge» and standalone «AI» in `presentations/*/slides.md` and `shared/components/*.vue`, printing `file:line`. Proper names such as «Vertex AI» are on a short allowlist in `scripts/lint-words.sh`. Runs in CI; its test is `pnpm test:scripts`.
-- **Overflow and footer detector, click-state screenshots**: planned on top of `pnpm shot`; see the follow-up PR.
+- **Overflow and footer detector, click-state screenshots**: `pnpm layout:check` in #18 renders every click state of the changed decks, fails on overflow or a hidden footer, and uploads screenshots per click state.
