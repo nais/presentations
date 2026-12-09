@@ -266,7 +266,7 @@ layout: default
 - Punkt 1: fleet-gateway vet hvem brukeren er og hvilken agent som spør, og bytter til et token per verktøy
 - Punkt 2: fleet-control har agentprofilen. Den sier hvilke verktøy agenten får bruke. Rettighetene er snittet av det brukeren, MCP-serveren og agenten har lov til
 - Punkt 3: bygget kjører i fleet-runtime. Sandkassen er stengt for trafikk ut, og modellnøkler legges på utenfor sandkassen
-- Punkt 4: å bestille i Dolly er skriving. Appen spør brukeren, og økten venter på svaret. At økten kan pause og spørre, kommer etter piloten
+- Punkt 4: å bestille i Dolly er skriving. Appen spør brukeren, og økten venter på svaret. At økten kan pause og spørre via appen, kommer
 - Ja/Nei i chatten bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
 - Punkt 5: fleet-innsikt viser loggen for hvert kall med bruker og agent, og bruken per team og agent
 - Data: bare åpne og interne data og syntetiske testdata. Data om Navs brukere er aldri tillatt i Fleet
@@ -301,7 +301,7 @@ layout: default
 - 1: Aksel Studio starter en agentøkt gjennom økt-API-et i fleet-control og får en økt-ID. Økten kjører i en egen sandkasse i fleet-runtime
 - 2: Agenten spør teamets egen modell. Forslaget er å starte med Vertex AI i teamets eget GCP-prosjekt. Modelltilgangen legges på utenfor sandkassen, så agenten ser aldri nøkkelen hvis modellen krever en
 - 3: Agenten søker i Dolly gjennom fleet-gateway. fleet-control sier hva agentprofilen har lov til. Dolly lager bare syntetiske testpersoner
-- 4: Å bestille er skriving. Appen spør designeren, og økten venter. At økten kan pause og spørre via appen, er ikke med i piloten
+- 4: Å bestille er skriving. Appen spør designeren, og økten venter. At økten kan pause og spørre via appen, kommer
 - Ja/Nei i appen bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
 - 5: Bestillingen går gjennom fleet-gateway, som sjekker godkjenningen. Økten avsluttes, og resultatet kommer som et artefakt
 - Nederst: fleet-innsikt viser én logglinje per steg, med bruker, agent, verktøy, utfall og trace-ID
@@ -567,7 +567,7 @@ Overgang: «Hva leverer teamene selv? MCP-servere.»
 - MCP-servere: teamene eier verktøyene, dataene og risikoen bak dem
 - Teamet tar med egen modell. Forslaget er å starte med Vertex AI i teamets eget GCP-prosjekt
 - Besluttet: fleet-gateway i produksjon henter alle ruter fra fleet-control ved lansering. En rute er bare adressen til en MCP-server
-- Identitet i dag: fleet-gateway bytter til et nytt token per MCP-server (OBO), så tokenet til verktøyet gjelder bare den MCP-serveren. Agenten kan aldri mer enn brukeren, og modellen ser aldri tokenet. Nais STS som utsteder og egen agentidentitet for agenter uten bruker vurderes, men er ikke med i piloten
+- Identitet i dag: fleet-gateway bytter til et nytt token per MCP-server (OBO), så tokenet til verktøyet gjelder bare den MCP-serveren. Agenten kan aldri mer enn brukeren, og modellen ser aldri tokenet. Nais STS som utsteder og egen agentidentitet for agenter uten bruker vurderes, men er ikke besluttet
 - Det enkle tilfellet er også med: en Nais-app med et standard MCP-SDK kaller ett eller to verktøy gjennom fleet-gateway, uten fleet-runtime
 - Vi lager ikke eget SDK eller agentrammeverk. Vi gir veiledning og maler
 - Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice). fleet-runtime er ikke bygget (visjon)
@@ -1079,7 +1079,7 @@ layout: default
 </style>
 
 <!--
-- Person: appen sender et ferskt OBO-token ved hver brukerhandling. Personens token forlater aldri fleet-control og fleet-gateway. I piloten finnes ikke lagret refresh-token
+- Person: appen sender et ferskt OBO-token ved hver brukerhandling. Personens token forlater aldri fleet-control og fleet-gateway. Det lagres ingen refresh-token. Det krever godkjenning fra IAM og Digital sikkerhet.
 - Team: apptokenet uten person, koblet til profilen med App-tilgang. Besluttet: ingen MCP før agentidentiteten er løst, og bare lesing i piloten. Én Entra-identitet per profil (Entra Agent ID) er et forslag, ikke besluttet
 - Detaljer i kjeden: kjøringen har sin egen runtime-identitet mot Fleets proxyer, aldri mot GitHub. Mot MCP-serveren sender fleet-gateway headeren Fleet-Agent-Assertion, en kortlivet JWT (60 sekunder, med profil, profiltype og team). Agenten har ingen egen Entra-app. For skriveverktøy godtas hver assertion bare én gang (jti)
 - fleet-gateway sjekker profilens Tilgang og risiko ved hvert kall og feiler lukket
