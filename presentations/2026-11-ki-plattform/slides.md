@@ -283,7 +283,7 @@ layout: default
 
 ::default::
 <svg class="dg seq" viewBox="0 0 880 340" role="img" aria-label="Sekvensdiagram i fem steg. 1: Designeren spør i Aksel Studio, og appen starter en økt i fleet-runtime. 2: Agenten spør teamets egen modell, og nøkkelen legges på utenfor sandkassen. 3: Agenten søker etter testpersoner i Dolly gjennom fleet-gateway, og fleet-control sjekker at agenten har lov. 4: Agenten foreslår å bestille en testperson, og designeren sier ja i appen. 5: Agenten bestiller gjennom fleet-gateway, som sjekker godkjenningen, og økten avsluttes med et artefakt. Nederst viser fleet-innsikt én logglinje per steg.">
-  <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <defs><marker id="ar9" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
   <rect x="15.0" y="0" width="110" height="44" rx="8" class="b"/><text x="70" y="19" class="t" text-anchor="middle">Designer</text><text x="70" y="36" class="s" text-anchor="middle">Aksel Studio</text><line x1="70" y1="44" x2="70" y2="284" class="life"/><rect x="215.0" y="0" width="150" height="44" rx="8" class="p"/><text x="290" y="19" class="t" text-anchor="middle">Agent</text><text x="290" y="36" class="s" text-anchor="middle">fleet-runtime</text><line x1="290" y1="44" x2="290" y2="284" class="life"/><rect x="425.0" y="0" width="150" height="44" rx="8" class="p"/><text x="500" y="19" class="t" text-anchor="middle">fleet-gateway</text><text x="500" y="36" class="s" text-anchor="middle">sjekker verktøykall</text><line x1="500" y1="44" x2="500" y2="284" class="life"/><rect x="635.0" y="0" width="110" height="44" rx="8" class="b"/><text x="690" y="19" class="t" text-anchor="middle">Modell</text><text x="690" y="36" class="s" text-anchor="middle">teamets egen</text><line x1="690" y1="44" x2="690" y2="284" class="life"/><rect x="760.0" y="0" width="110" height="44" rx="8" class="b"/><text x="815" y="19" class="t" text-anchor="middle">Verktøy</text><text x="815" y="36" class="s" text-anchor="middle">Dolly</text><line x1="815" y1="44" x2="815" y2="284" class="life"/>
   <rect x="0" y="292" width="880" height="46" rx="8" class="n"/><text x="10" y="302" class="s rad">logg i fleet-innsikt</text>
   <g><line x1="70" y1="74" x2="282" y2="74" class="a" marker-end="url(#ar9)"/><text x="190" y="68" class="s" text-anchor="middle">Start økt (økt-API)</text><rect x="47" y="59" width="18" height="18" rx="4" class="pn"/><text x="56" y="71.5" class="pnt" text-anchor="middle">1</text><rect x="282" y="64" width="16" height="200" rx="3" class="sbx"/><text x="276" y="100" class="s sbt" text-anchor="end">sandkasse for økten</text><g><g class="lg"><rect x="18" y="306" width="132" height="24" rx="5"/><text x="84" y="322" text-anchor="middle">1 · start</text></g></g></g>
@@ -417,7 +417,7 @@ layout: default
 
 ::default::
 <svg class="dg" viewBox="0 0 880 330" role="img" aria-label="samspillet mellom Nais, nav-fleet og Nada. Fleet bruker Nais der det passer og kan hente data og kontekst fra Nada med tilgangsstyring. Nais og Nada kan også bruke Fleet. Over står Nais-apper og utviklerverktøy som bygger på Fleet. Under står teamets egen modelltilgang, med Vertex AI i teamets eget GCP-prosjekt som forslag, og fleet-runtime på eget GKE-cluster utenfor Nais. Selvbetjeningen og MCP-katalogen ligger på ki-utvikling.nav.no.">
-  <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
   <rect x="200" y="2" width="480" height="40" rx="8" class="b"/>
   <text x="440" y="27" text-anchor="middle" class="t">Nais-apper og utviklerverktøy</text>
   <line x1="440" y1="42" x2="440" y2="72" class="a" marker-end="url(#ar1)"/>
@@ -481,7 +481,7 @@ layout: default
 
 ::default::
 <svg class="dg mod" viewBox="0 0 880 380" role="img" aria-label="Øverst tre innganger: Nais-apper som starter agentøkter, med et foreslått utviklersett; teamets oppsett med selvbetjening i /fleet og Git-deploy; og utviklerverktøy som kaller verktøy. I midten nav-fleet med fleet-control, fleet-runtime og fleet-gateway, fleet-innsikt for innsyn og et bånd for identitet. Nederst registeret, teamets egen modell og teamenes MCP-servere.">
-  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
   <g class="a-rise" style="--d: 0.1s; --dy: -12px">
     <rect x="0" y="2" width="270" height="66" rx="8" class="b"/>
     <text x="135" y="22" class="t" text-anchor="middle">Nais-apper</text>
@@ -521,8 +521,8 @@ layout: default
     <text x="733" y="174" class="s" text-anchor="middle">inngangen for alle verktøykall</text>
     <text x="733" y="194" class="s" text-anchor="middle">verktøyliste, bruksgrense og Pause</text>
   </g>
-  <g class="a-fade" style="--d: 0.55s"><line x1="278" y1="176" x2="304" y2="176" class="a" marker-end="url(#ar2)"/></g>
-  <g class="a-fade" style="--d: 0.7s"><line x1="571" y1="176" x2="597" y2="176" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.55s"><line x1="278" y1="176" x2="307" y2="176" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.7s"><line x1="571" y1="176" x2="600" y2="176" class="a" marker-end="url(#ar2)"/></g>
   <g class="a-rise" style="--d: 0.85s">
     <rect x="16" y="234" width="848" height="28" rx="8" class="b"/>
     <text x="32" y="253" class="t" style="font-size: 13.5px">fleet-innsikt</text>
@@ -533,18 +533,18 @@ layout: default
     <text x="32" y="290" class="t" style="font-size: 13.5px">Identitet</text>
     <text x="110" y="290" class="s">personens token (OBO) · App-tilgang · agentens signerte header fra fleet-gateway</text>
   </g>
-  <g class="a-fade" style="--d: 0.4s"><line x1="147" y1="312" x2="147" y2="323" class="a" marker-end="url(#ar2)"/></g>
-  <g class="a-fade" style="--d: 0.55s"><line x1="440" y1="312" x2="440" y2="323" class="a" marker-end="url(#ar2)"/></g>
-  <g class="a-fade" style="--d: 0.7s"><line x1="733" y1="312" x2="733" y2="323" class="a" marker-end="url(#ar2)"/></g>
-  <rect x="0" y="328" width="290" height="50" rx="8" class="n"/>
-  <text x="145" y="349" class="t" text-anchor="middle">Registeret</text>
-  <text x="145" y="367" class="s" text-anchor="middle">offentlig lesekopi av fleet-control</text>
-  <rect x="300" y="328" width="280" height="50" rx="8" class="q"/>
-  <text x="440" y="349" class="t" text-anchor="middle">Teamets egen modell</text>
-  <text x="440" y="367" class="s" text-anchor="middle">Forslag: Vertex AI</text>
-  <rect x="590" y="328" width="290" height="50" rx="8" class="n"/>
-  <text x="735" y="349" class="t" text-anchor="middle">MCP-servere</text>
-  <text x="735" y="367" class="s" text-anchor="middle">teamene eier verktøy, data og risiko</text>
+  <g class="a-fade" style="--d: 0.4s"><line x1="147" y1="312" x2="147" y2="338" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.55s"><line x1="440" y1="312" x2="440" y2="338" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.7s"><line x1="733" y1="312" x2="733" y2="338" class="a" marker-end="url(#ar2)"/></g>
+  <rect x="0" y="340" width="290" height="40" rx="8" class="n"/>
+  <text x="145" y="356" class="t" text-anchor="middle">Registeret</text>
+  <text x="145" y="373" class="s" text-anchor="middle">offentlig lesekopi av fleet-control</text>
+  <rect x="300" y="340" width="280" height="40" rx="8" class="q"/>
+  <text x="440" y="356" class="t" text-anchor="middle">Teamets egen modell</text>
+  <text x="440" y="373" class="s" text-anchor="middle">Forslag: Vertex AI</text>
+  <rect x="590" y="340" width="290" height="40" rx="8" class="n"/>
+  <text x="735" y="356" class="t" text-anchor="middle">MCP-servere</text>
+  <text x="735" y="373" class="s" text-anchor="middle">teamene eier verktøy, data og risiko</text>
 </svg>
 <style>
 .mod .idband { fill: #fff; stroke: #2563eb; stroke-dasharray: 5 4; }
@@ -651,20 +651,20 @@ layout: default
 ::default::
 <div class="rt4">
 <svg class="dg rt-nais" viewBox="0 0 380 300" preserveAspectRatio="xMaxYMid meet" role="img" aria-label="Nais til venstre med Nais-apper, fleet-control og fleet-gateway-runtime. Begge har en offentlig ingress på kanten av Nais som bare tar imot maskin-til-maskin-kall. Alle pilene kommer fra fleet-runtime til høyre: den henter kommandoer og sender status til fleet-control, og kaller MCP-servere gjennom fleet-gateway-runtime. Den siste veien er under utprøving og et forslag.">
-  <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <defs><marker id="ar6" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
   <rect x="0" y="0" width="220" height="300" rx="10" class="n"/>
   <text x="110" y="28" class="h" text-anchor="middle">Nais</text>
-  <rect x="20" y="42" width="176" height="34" rx="8" class="b"/>
-  <text x="108" y="64" class="s" text-anchor="middle">Nais-apper</text>
-  <line x1="108" y1="76" x2="108" y2="97" class="a" marker-end="url(#ar6)"/>
-  <rect x="20" y="100" width="176" height="62" rx="8" class="p"/>
-  <text x="108" y="137" class="t" text-anchor="middle">fleet-control</text>
-  <line x1="214" y1="131" x2="199" y2="131" class="a" marker-end="url(#ar6)"/>
+  <rect x="20" y="42" width="160" height="34" rx="8" class="b"/>
+  <text x="100" y="64" class="s" text-anchor="middle">Nais-apper</text>
+  <line x1="100" y1="76" x2="100" y2="98" class="a" marker-end="url(#ar6)"/>
+  <rect x="20" y="100" width="160" height="62" rx="8" class="p"/>
+  <text x="100" y="137" class="t" text-anchor="middle">fleet-control</text>
+  <line x1="214" y1="131" x2="182" y2="131" class="a" marker-end="url(#ar6)"/>
   <rect x="214" y="104" width="12" height="54" rx="3" class="w"/>
-  <rect x="20" y="196" width="176" height="62" rx="8" class="b" style="stroke-dasharray: 5 4"/>
-  <text x="108" y="224" class="t" text-anchor="middle" style="font-size: 12.5px">fleet-gateway-runtime</text>
-  <text x="108" y="243" class="s" text-anchor="middle">til MCP-servere</text>
-  <line x1="214" y1="227" x2="199" y2="227" class="a" marker-end="url(#ar6)"/>
+  <rect x="20" y="196" width="160" height="62" rx="8" class="b" style="stroke-dasharray: 5 4"/>
+  <text x="100" y="224" class="t" text-anchor="middle" style="font-size: 12.5px">fleet-gateway-runtime</text>
+  <text x="100" y="243" class="s" text-anchor="middle">til MCP-servere</text>
+  <line x1="214" y1="227" x2="182" y2="227" class="a" marker-end="url(#ar6)"/>
   <rect x="214" y="200" width="12" height="54" rx="3" class="w"/>
   <text x="303" y="84" class="s x" text-anchor="middle">ingress, bare M2M</text>
   <text x="303" y="111" class="s" text-anchor="middle">henter kommandoer</text>
@@ -707,7 +707,7 @@ layout: default
 
 ::default::
 <svg class="dg fleet-overview" viewBox="0 0 880 272" role="img" aria-label="I Nais har team-a og team-b hvert sitt namespace med en app og en MCP-server. Til høyre vises fleet-control, fleet-runtime med fire eksempeløkter og fleet-gateway. Visjon: studio-app i team-a starter en økt i fleet-control. Fleet-runtime henter kjøringen og sender verktøykall til fleet-gateway. Kjører: Fleet-gateway sjekker og logger hvert kall og sender det til riktig MCP-server i Nais. Begge MCP-serverne slipper bare inn trafikk fra fleet-gateway.">
-  <defs><marker id="ar-app-mcp" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="x"/></marker></defs>
+  <defs><marker id="ar-app-mcp" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" class="x"/></marker></defs>
   <rect x="1" y="1" width="418" height="270" rx="10" class="n"/>
   <rect x="461" y="1" width="418" height="270" rx="10" class="fleet-bg"/>
   <g text-anchor="middle">
@@ -752,10 +752,10 @@ layout: default
     <text x="495" y="235">sjekker og logger hvert kall</text>
   </g>
   <g class="fleet-links">
-    <path d="M90 68V55H481" class="a" marker-end="url(#ar-app-mcp)"/>
+    <path d="M90 66V55H479" class="a" marker-end="url(#ar-app-mcp)"/>
     <path d="M481 223H312" class="a"/>
-    <path d="M312 223V88H276" class="a" marker-end="url(#ar-app-mcp)"/>
-    <path d="M312 203H276" class="a" marker-end="url(#ar-app-mcp)"/>
+    <path d="M312 223V88H278" class="a" marker-end="url(#ar-app-mcp)"/>
+    <path d="M312 203H278" class="a" marker-end="url(#ar-app-mcp)"/>
     <rect x="435" y="44" width="10" height="22" rx="3" class="w"/>
     <rect x="435" y="212" width="10" height="22" rx="3" class="w"/>
     <text x="374" y="45" class="s x" text-anchor="middle">starter økt</text>
@@ -849,34 +849,34 @@ clicks: 1
 <p class="subtitle">Studio beholder domenet. Fleet tar fellesdelene</p>
 
 ::default::
-<svg class="ba" viewBox="0 0 880 330" role="img" aria-label="Før: nettleser, studio-api med verktøy, forslag, bruksgrense og tokenlagring, studio-ki og modell. Etter: nettleser, studio-api med forslagsflyten og verktøyene som MCP-server, deretter Fleet med fleet-control, fleet-runtime og fleet-gateway, teamets modell ved siden av fleet-runtime, og MCP-serveren nederst.">
-  <defs><marker id="ba-ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
-  <rect x="1" y="1" width="418" height="328" rx="12" class="pane"/>
-  <rect x="461" y="1" width="418" height="328" rx="12" class="pane"/>
+<svg class="ba" viewBox="0 0 880 370" role="img" aria-label="Før: nettleser, studio-api med verktøy, forslag, bruksgrense og tokenlagring, studio-ki og modell. Etter: nettleser, studio-api med forslagsflyten og verktøyene som MCP-server, deretter Fleet med fleet-control, fleet-runtime og fleet-gateway, teamets modell ved siden av fleet-runtime, og MCP-serveren nederst.">
+  <defs><marker id="ba-ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+  <rect x="1" y="1" width="418" height="368" rx="12" class="pane"/>
+  <rect x="461" y="1" width="418" height="368" rx="12" class="pane"/>
   <text x="210" y="28" class="ph">Før</text>
   <g class="bx">
     <rect x="85" y="44" width="250" height="30" rx="8"/><text x="210" y="64">nettleser</text>
-    <rect x="85" y="92" width="250" height="52" rx="8"/><text x="210" y="114" class="b">studio-api</text><text x="210" y="132" class="sm">verktøy, forslag, bruksgrense, tokenlagring</text>
-    <rect x="85" y="168" width="250" height="36" rx="8"/><text x="210" y="191" class="b">studio-ki</text>
-    <rect x="85" y="232" width="250" height="36" rx="8"/><text x="210" y="255">modell</text>
+    <rect x="85" y="98" width="250" height="52" rx="8"/><text x="210" y="120" class="b">studio-api</text><text x="210" y="138" class="sm">verktøy, forslag, bruksgrense, tokenlagring</text>
+    <rect x="85" y="174" width="250" height="36" rx="8"/><text x="210" y="197" class="b">studio-ki</text>
+    <rect x="85" y="234" width="250" height="36" rx="8"/><text x="210" y="257">modell</text>
   </g>
   <g class="ar" marker-end="url(#ba-ar)">
-    <path d="M210 74V92"/><path d="M210 144V168"/><path d="M210 204V232"/>
+    <path d="M210 74V96"/><path d="M210 150V172"/><path d="M210 210V232"/>
   </g>
   <g class="et" :class="{ on: $clicks >= 1 }">
   <text x="670" y="28" class="ph">Etter</text>
   <g class="bx">
     <rect x="495" y="44" width="230" height="30" rx="8"/><text x="610" y="64">nettleser</text>
-    <rect x="495" y="88" width="230" height="46" rx="8"/><text x="610" y="107" class="b">studio-api</text><text x="610" y="124" class="sm">forslag, verktøy som MCP-server</text>
-    <rect x="483" y="146" width="254" height="140" rx="12" class="fb"/>
-    <text x="745" y="166" class="fl" text-anchor="start">Fleet</text>
-    <rect x="495" y="156" width="230" height="30" rx="8" class="f"/><text x="610" y="176" class="b">fleet-control</text>
-    <rect x="495" y="198" width="230" height="30" rx="8" class="f"/><text x="610" y="218" class="b">fleet-runtime</text>
-    <rect x="495" y="240" width="230" height="36" rx="8" class="f"/><text x="610" y="263" class="b">fleet-gateway</text>
-    <rect x="760" y="198" width="104" height="30" rx="8"/><text x="812" y="218" class="sm">teamets modell</text>
-    <rect x="495" y="296" width="230" height="26" rx="8"/><text x="610" y="314" class="sm">MCP-server</text>
+    <rect x="495" y="98" width="230" height="44" rx="8"/><text x="610" y="117" class="b">studio-api</text><text x="610" y="133" class="sm">forslag, verktøy som MCP-server</text>
+    <rect x="483" y="156" width="254" height="158" rx="12" class="fb"/>
+    <text x="745" y="176" class="fl" text-anchor="start">Fleet</text>
+    <rect x="495" y="166" width="230" height="30" rx="8" class="f"/><text x="610" y="186" class="b">fleet-control</text>
+    <rect x="495" y="220" width="230" height="30" rx="8" class="f"/><text x="610" y="240" class="b">fleet-runtime</text>
+    <rect x="495" y="274" width="230" height="30" rx="8" class="f"/><text x="610" y="294" class="b">fleet-gateway</text>
+    <rect x="760" y="220" width="104" height="30" rx="8"/><text x="812" y="240" class="sm">teamets modell</text>
+    <rect x="495" y="336" width="230" height="26" rx="8"/><text x="610" y="354" class="sm">MCP-server</text>
   </g>
-    <g class="ar" marker-end="url(#ba-ar)"><path d="M610 74V88"/><path d="M610 134V156"/><path d="M610 186V198"/><path d="M610 228V240"/><path d="M725 213H760"/><path d="M610 276V296"/></g>
+    <g class="ar" marker-end="url(#ba-ar)"><path d="M610 74V96"/><path d="M610 142V164"/><path d="M610 196V218"/><path d="M610 250V272"/><path d="M725 235H758"/><path d="M610 304V334"/></g>
   </g>
 </svg>
 <p class="footnote tight">Studio slipper egen kjøretid, tokenlagring og bruksgrense. Neste team får de samme byggeklossene.</p>
@@ -884,7 +884,7 @@ clicks: 1
 <style>
 .ba .et { opacity: 0.2; transition: opacity .6s; }
 .ba .et.on { opacity: 1; }
-.ba { display: block; width: 100%; max-width: 840px; height: auto; margin: 0 auto; font-family: Inter, sans-serif; }
+.ba { display: block; width: 100%; max-width: 750px; height: auto; margin: 0 auto; font-family: Inter, sans-serif; }
 .ba .pane { fill: #f8fafc; stroke: #e2e8f0; }
 .ba .ph { font: 700 15px Poppins, sans-serif; text-anchor: middle; fill: #0f172a; }
 .ba .bx rect { fill: #fff; stroke: #cbd5e1; }

@@ -32,6 +32,7 @@ For agents and humans who build figures, Vue diagram components (for example `sh
 3. Prefer an SVG with one `viewBox` or a Vue component over Mermaid when layout matters; Mermaid is fine for quick flows but its layout is not under control.
 4. Respect `prefers-reduced-motion` in GSAP and CSS animation.
 5. Before review, screenshot every click state of the changed slides, not only the last.
+6. Arrows always show a line: the shaft is at least 2× the arrowhead length, and each deck uses one shared arrowhead marker (`refX="10" markerWidth="7" markerUnits="userSpaceOnUse"`). Stop the line about 2px short of the target box.
 
 ## Automated checks
 
