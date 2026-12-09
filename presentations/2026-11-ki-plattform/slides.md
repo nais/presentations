@@ -480,70 +480,83 @@ layout: default
 <p class="subtitle">Appene kjører på Nais. Agentene kjører i fleet-runtime. Registeret viser hva som finnes</p>
 
 ::default::
-<svg class="dg mod" viewBox="0 0 880 352" role="img" aria-label="Øverst Nais-apper som starter agentøkter, og utviklerverktøy som kaller verktøy. I midten nav-fleet med fire moduler: fleet-control med regler og økt-API, fleet-runtime med sandkasser på eget GKE-cluster, fleet-gateway som håndhever hvert verktøykall, og under dem fleet-radar med innsyn og revisjon. Appene starter økter i fleet-control, som sender dem til fleet-runtime. Agentene kaller verktøy gjennom fleet-gateway. Nederst registeret som er en offentlig lesekopi av fleet-control, teamets egen modell, og MCP-servere som teamene eier.">
+<svg class="dg mod" viewBox="0 0 880 380" role="img" aria-label="Øverst tre innganger: Nais-apper som starter agentøkter, med et foreslått utviklersett; teamets oppsett med selvbetjening i /fleet og Git-deploy; og utviklerverktøy som kaller verktøy. I midten nav-fleet med fleet-control, fleet-runtime og fleet-gateway, fleet-radar for innsyn og et bånd for identitet. Nederst registeret, teamets egen modell og teamenes MCP-servere.">
   <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
   <g class="a-rise" style="--d: 0.1s; --dy: -12px">
-    <rect x="0" y="2" width="300" height="48" rx="8" class="b"/>
-    <text x="150" y="22" class="t" text-anchor="middle">Nais-apper</text>
-    <text x="150" y="40" class="s" text-anchor="middle">starter agentøkter, f.eks. Aksel Studio</text>
+    <rect x="0" y="2" width="270" height="66" rx="8" class="b"/>
+    <text x="135" y="22" class="t" text-anchor="middle">Nais-apper</text>
+    <text x="135" y="39" class="s" text-anchor="middle">starter agentøkter, f.eks. Aksel Studio</text>
+    <text x="135" y="58" class="s x" text-anchor="middle">utviklersett: tynn klient, Next.js-mal, Aksel</text>
+  </g>
+  <g class="a-rise" style="--d: 0.15s; --dy: -12px">
+    <rect x="300" y="2" width="280" height="66" rx="8" class="b"/>
+    <text x="440" y="22" class="t" text-anchor="middle">Teamets oppsett</text>
+    <text x="440" y="39" class="s" text-anchor="middle">selvbetjening i /fleet</text>
+    <text x="440" y="56" class="s" text-anchor="middle">Git-deploy (.nais/fleet)</text>
   </g>
   <g class="a-rise" style="--d: 0.2s; --dy: -12px">
-    <rect x="580" y="2" width="300" height="48" rx="8" class="b"/>
-    <text x="730" y="22" class="t" text-anchor="middle">Utviklerverktøy</text>
-    <text x="730" y="40" class="s" text-anchor="middle">VS Code, Copilot CLI og OpenCode</text>
+    <rect x="610" y="2" width="270" height="66" rx="8" class="b"/>
+    <text x="745" y="22" class="t" text-anchor="middle">Utviklerverktøy</text>
+    <text x="745" y="39" class="s" text-anchor="middle">VS Code, Copilot CLI, OpenCode</text>
   </g>
-  <g class="a-fade" style="--d: 0.4s"><line x1="150" y1="50" x2="150" y2="105" class="a" marker-end="url(#ar2)"/>
-  <text x="160" y="80" class="s">økt-API</text></g>
-  <g class="a-fade" style="--d: 0.7s"><line x1="730" y1="50" x2="730" y2="105" class="a" marker-end="url(#ar2)"/>
-  <text x="740" y="80" class="s">verktøykall</text></g>
-  <rect x="0" y="64" width="880" height="214" rx="10" class="p" style="fill-opacity: .55"/>
-  <text x="440" y="86" class="h" text-anchor="middle">nav-fleet</text>
+  <g class="a-fade" style="--d: 0.4s"><line x1="135" y1="68" x2="135" y2="123" class="a" marker-end="url(#ar2)"/><text x="145" y="98" class="s">økt-API</text></g>
+  <g class="a-fade" style="--d: 0.7s"><line x1="745" y1="68" x2="745" y2="123" class="a" marker-end="url(#ar2)"/><text x="755" y="98" class="s">verktøykall</text></g>
+  <rect x="0" y="80" width="880" height="232" rx="10" class="p" style="fill-opacity: .55"/>
+  <text x="440" y="102" class="h" text-anchor="middle">nav-fleet</text>
   <g class="a-rise" style="--d: 0.4s">
-    <rect x="16" y="110" width="262" height="124" rx="8" class="b"/>
-    <text x="147" y="134" class="t" text-anchor="middle">fleet-control</text>
-    <text x="147" y="156" class="s" text-anchor="middle">servere, ruter, verktøy, agentprofiler</text>
-    <text x="147" y="176" class="s" text-anchor="middle">økt-API: start økt, hent resultat</text>
-    <text x="147" y="196" class="s" text-anchor="middle">godkjenning og budsjett</text>
+    <rect x="16" y="128" width="262" height="96" rx="8" class="b"/>
+    <text x="147" y="152" class="t" text-anchor="middle">fleet-control</text>
+    <text x="147" y="174" class="s" text-anchor="middle">MCP-servere, agentprofiler, økter</text>
+    <text x="147" y="194" class="s" text-anchor="middle">godkjenning og budsjett</text>
   </g>
   <g class="a-rise" style="--d: 0.55s">
-    <rect x="309" y="110" width="262" height="124" rx="8" class="b"/>
-    <text x="440" y="134" class="t" text-anchor="middle">fleet-runtime</text>
-    <text x="440" y="156" class="s" text-anchor="middle">sandkasse per kjøring, egen GKE</text>
-    <text x="440" y="176" class="s" text-anchor="middle">stengt for trafikk ut</text>
-    <text x="440" y="196" class="s" text-anchor="middle">nøkler legges på utenfor</text>
+    <rect x="309" y="128" width="262" height="96" rx="8" class="b"/>
+    <text x="440" y="152" class="t" text-anchor="middle">fleet-runtime</text>
+    <text x="440" y="174" class="s" text-anchor="middle">sandkasse per kjøring, eget cluster</text>
+    <text x="440" y="194" class="s" text-anchor="middle">ingen trafikk ut, ingen nøkler</text>
   </g>
   <g class="a-rise" style="--d: 0.7s">
-    <rect x="602" y="110" width="262" height="124" rx="8" class="b"/>
-    <text x="733" y="134" class="t" text-anchor="middle">fleet-gateway</text>
-    <text x="733" y="156" class="s" text-anchor="middle">inngangen for alle verktøykall</text>
-    <text x="733" y="176" class="s" text-anchor="middle">alle ruter fra fleet-control</text>
-    <text x="733" y="196" class="s" text-anchor="middle">verktøyliste, kvote og Pause</text>
+    <rect x="602" y="128" width="262" height="96" rx="8" class="b"/>
+    <text x="733" y="152" class="t" text-anchor="middle">fleet-gateway</text>
+    <text x="733" y="174" class="s" text-anchor="middle">inngangen for alle verktøykall</text>
+    <text x="733" y="194" class="s" text-anchor="middle">verktøyliste, kvote og Pause</text>
   </g>
-  <g class="a-fade" style="--d: 0.55s"><line x1="278" y1="170" x2="304" y2="170" class="a" marker-end="url(#ar2)"/></g>
-  <g class="a-fade" style="--d: 0.7s"><line x1="571" y1="170" x2="597" y2="170" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.55s"><line x1="278" y1="176" x2="304" y2="176" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.7s"><line x1="571" y1="176" x2="597" y2="176" class="a" marker-end="url(#ar2)"/></g>
   <g class="a-rise" style="--d: 0.85s">
-    <rect x="16" y="242" width="848" height="28" rx="8" class="b"/>
-    <text x="32" y="261" class="t" style="font-size: 13.5px">fleet-radar</text>
-    <text x="126" y="261" class="s">innsyn og revisjon: hver økt, hvert kall og hver endring, for teamet, eierne og revisorene</text>
+    <rect x="16" y="234" width="848" height="28" rx="8" class="b"/>
+    <text x="32" y="253" class="t" style="font-size: 13.5px">fleet-radar</text>
+    <text x="126" y="253" class="s">innsyn og revisjon: hver økt, hvert kall og hver endring</text>
   </g>
-  <g class="a-fade" style="--d: 0.4s"><line x1="147" y1="278" x2="147" y2="295" class="a" marker-end="url(#ar2)"/></g>
-  <g class="a-fade" style="--d: 0.55s"><line x1="440" y1="278" x2="440" y2="295" class="a" marker-end="url(#ar2)"/></g>
-  <g class="a-fade" style="--d: 0.7s"><line x1="733" y1="278" x2="733" y2="295" class="a" marker-end="url(#ar2)"/></g>
-  <rect x="0" y="300" width="290" height="50" rx="8" class="n"/>
-  <text x="145" y="321" class="t" text-anchor="middle">Registeret</text>
-  <text x="145" y="339" class="s" text-anchor="middle">offentlig lesekopi av fleet-control</text>
-  <rect x="300" y="300" width="280" height="50" rx="8" class="q"/>
-  <text x="440" y="321" class="t" text-anchor="middle">Teamets egen modell</text>
-  <text x="440" y="339" class="s" text-anchor="middle">Forslag: Vertex AI</text>
-  <rect x="590" y="300" width="290" height="50" rx="8" class="n"/>
-  <text x="735" y="321" class="t" text-anchor="middle">MCP-servere</text>
-  <text x="735" y="339" class="s" text-anchor="middle">teamene eier verktøy, data og risiko</text>
+  <g class="a-rise" style="--d: 0.95s">
+    <rect x="16" y="270" width="848" height="30" rx="8" class="idband"/>
+    <text x="32" y="290" class="t" style="font-size: 13.5px">Identitet</text>
+    <text x="110" y="290" class="s">personens token (OBO) · App-tilgang · agentens signerte header fra fleet-gateway</text>
+  </g>
+  <g class="a-fade" style="--d: 0.4s"><line x1="147" y1="312" x2="147" y2="323" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.55s"><line x1="440" y1="312" x2="440" y2="323" class="a" marker-end="url(#ar2)"/></g>
+  <g class="a-fade" style="--d: 0.7s"><line x1="733" y1="312" x2="733" y2="323" class="a" marker-end="url(#ar2)"/></g>
+  <rect x="0" y="328" width="290" height="50" rx="8" class="n"/>
+  <text x="145" y="349" class="t" text-anchor="middle">Registeret</text>
+  <text x="145" y="367" class="s" text-anchor="middle">offentlig lesekopi av fleet-control</text>
+  <rect x="300" y="328" width="280" height="50" rx="8" class="q"/>
+  <text x="440" y="349" class="t" text-anchor="middle">Teamets egen modell</text>
+  <text x="440" y="367" class="s" text-anchor="middle">Forslag: Vertex AI</text>
+  <rect x="590" y="328" width="290" height="50" rx="8" class="n"/>
+  <text x="735" y="349" class="t" text-anchor="middle">MCP-servere</text>
+  <text x="735" y="367" class="s" text-anchor="middle">teamene eier verktøy, data og risiko</text>
 </svg>
+<style>
+.mod .idband { fill: #fff; stroke: #2563eb; stroke-dasharray: 5 4; }
+</style>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <!--
+- Øverst er inngangene: Nais-apper med et foreslått utviklersett (tynn klient, Next.js-mal og Aksel-komponenter), teamets oppsett med selvbetjening i /fleet og Git-deploy fra .nais/fleet (bygget), og utviklerverktøyene
+- Identitetsbåndet går på tvers: personens token (OBO) og App-tilgang er bygget, det samme er den signerte headeren fra fleet-gateway. Ende til ende kommer med runtime
+- Harness i fleet-runtime: OpenAI Agents SDK for agentøkter og OpenCode for kode. Runtime kaller MCP-servere via fleet-gateway-runtime
 Overgang: «Hvorfor kjører agentene ikke på Nais?»
 
 - fleet-control er eneste kilde for servere, ruter, verktøy og agentprofiler. Appen starter en agentkjøring gjennom et asynkront økt-API og får en økt-ID. Resultatet kommer som et artefakt. fleet-runtime bare utfører
