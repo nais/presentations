@@ -9,8 +9,7 @@
       >
         <div class="plate" />
         <div class="label">
-          <b>{{ l.name }}</b
-          ><small>{{ i === 0 ? "" : l.sub }}</small>
+          <b>{{ l.name }}</b><small>{{ i === 0 ? "" : l.sub }}</small>
           <small v-if="i === 0" class="infra"
             ><span class="old">eget datasenter</span
             ><span class="new">Google Cloud</span></small

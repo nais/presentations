@@ -18,8 +18,11 @@
             background: st.tone,
           }"
         >
-          <span class="nm">{{ l.name }}</span
-          ><span v-if="i === 0" class="sub">{{ l.sub }}</span>
+          <span class="nm">{{ l.name }}</span><span
+            v-if="i === 0"
+            class="sub"
+            >{{ l.sub }}</span
+          >
           <span
             v-if="st.cracked === k"
             class="warn i-carbon-warning-alt-filled"

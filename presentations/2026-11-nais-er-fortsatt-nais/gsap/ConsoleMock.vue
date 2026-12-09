@@ -100,8 +100,8 @@
             class="tr"
             :class="{ target: a === 'min-app' }"
           >
-            <span class="mono">{{ a }}</span
-            ><span>prod</span><span class="green">● Running</span>
+            <span class="mono">{{ a }}</span><span>prod</span
+            ><span class="green">● Running</span>
           </div>
         </div>
       </section>
@@ -183,14 +183,12 @@
             <h5 v-if="!detail">CVSS severity</h5>
             <div v-if="!detail" class="tiles three">
               <div class="tile" :class="ke ? 'bad' : 'ok'">
-                <b>{{ ke }}</b
-                ><small>Critical</small>
+                <b>{{ ke }}</b><small>Critical</small>
               </div>
               <div class="tile ok"><b>0</b><small>High</small></div>
               <div class="tile ok"><b>2</b><small>Medium</small></div>
               <div class="tile" :class="ke ? 'bad' : 'ok'">
-                <b>{{ ke ? 64 : 6 }}</b
-                ><small>Risk score</small>
+                <b>{{ ke ? 64 : 6 }}</b><small>Risk score</small>
               </div>
             </div>
             <div v-if="ke" class="finding" data-finding>
