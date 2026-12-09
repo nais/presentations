@@ -862,43 +862,77 @@ layout: default
 
 ---
 layout: default
+clicks: 4
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Teamet ser sine MCP-servere først</h1>
-<p class="subtitle">Selvbetjening under /fleet. Lukket pilot i prod siden 25. november</p>
+<h1 class="text-3xl font-bold">Selvbetjening i /fleet</h1>
+<p class="subtitle">En ny versjon som gir mer tilgang, venter på team copilot <span class="chip green align-middle ml-2">lukket pilot i prod</span></p>
 
 ::default::
-<BrowserWindow url="ki-utvikling.nav.no/fleet" class="fl-win" role="img" aria-label="Teamoversikten i Fleet for mitt-team i lukket pilot i prod. Til venstre velger du team, og menyen har Oversikt, MCP-servere, Katalog og Registrer MCP-server. Et kort forklarer kort hvordan MCP-servere og agentprofiler virker. Under står en agentprofil som venter på tilgang, med knappen Gi tilgang, og en tabell med teamets to MCP-servere.">
+<BrowserWindow url="ki-utvikling.nav.no/fleet" class="fl-win sb-win" role="img" aria-label="/fleet for mitt-team. Teamet ser MCP-serverne sine, sender inn versjon 4 av kodeverk med et nytt verktøy, versjonen venter på team copilot, team copilot godkjenner med hvem og hva, og versjon 4 blir publisert.">
   <div class="fl-grid">
     <nav class="fl-side">
       <small>Team</small>
       <span class="fl-pick">mitt-team ▾</span>
-      <span class="on">Oversikt</span><span>MCP-servere</span>
-      <small>For alle team</small>
-      <span>Katalog</span><span>Registrer MCP-server</span>
+      <span :class="{ on: $clicks !== 1 && $clicks !== 3 }">MCP-servere</span>
+      <span :class="{ on: $clicks === 1 }">Send inn en ny versjon</span>
+      <small>Team copilot</small>
+      <span :class="{ on: $clicks === 3 }">Til godkjenning</span>
     </nav>
-    <main class="fl-main">
-      <div class="fl-head"><h4>mitt-team</h4><u>Registrer en MCP-server</u></div>
-      <div class="fl-kort"><b>Kort fortalt</b> Teamet registrerer en MCP-server. Gir den mer tilgang, godkjenner team copilot. Da får den en rute i fleet-gateway, <code>/mcp/team/navn</code>. En agentprofil skal bestemme hvilke verktøy en app får bruke, på vegne av en innlogget bruker. Det håndheves i neste steg.</div>
-      <div class="fl-card w"><b>Til godkjenning</b>
-        <table class="fl-tab"><tr><th>Agentprofil</th><th>MCP-server</th><th>Verktøy</th><th></th></tr>
-        <tr><td>team-saksflyt/studio</td><td>kodeverk</td><td>sok_kode</td><td class="n"><span class="fl-btn">Gi tilgang</span></td></tr></table>
-      </div>
-      <table class="fl-tab">
-        <tr><th>MCP-server</th><th>Status</th><th>Publisert versjon</th></tr>
-        <tr><td><b>kodeverk</b><i class="fl-dc">Åpne data</i></td><td><span class="fl-tag w">Ny versjon venter</span></td><td>3</td></tr>
-        <tr><td><b>oppslag</b><i class="fl-dc">Interne data</i></td><td><span class="fl-tag ok">Publisert</span></td><td>1</td></tr>
-      </table>
-      <p class="fl-note">Publiserte MCP-servere står i katalogen for alle som er logget inn. Andre team ber eierteamet om tilgang der.</p>
+    <main class="fl-main sb-main">
+      <template v-if="$clicks === 1">
+        <div class="fl-head"><h4>kodeverk · Versjon 4</h4></div>
+        <div class="fl-card"><b>Verktøy</b>
+          <table class="fl-tab"><tr><th>Verktøy</th><th>Risikonivå</th><th></th></tr>
+          <tr><td>sok_kode</td><td>Lese</td><td>Uendret</td></tr>
+          <tr><td>hent_kodeverk</td><td>Lese</td><td><b>Nytt</b></td></tr></table>
+        </div>
+        <div class="fl-btns"><u>Send inn</u></div>
+      </template>
+      <template v-else-if="$clicks === 3">
+        <div class="fl-head"><h4>MCP-servere til godkjenning</h4></div>
+        <div class="fl-card w"><b>kodeverk · Versjon 4 fra mitt-team</b>
+          <p>Sendt inn av Kari Nordmann. Nytt verktøy: <code>hent_kodeverk</code> (Lese).</p>
+          <p class="fl-why">Hvem kan godkjenne: team copilot, ikke den som sendte inn.</p>
+          <div class="fl-btns"><u>Godkjenn versjon 4</u></div>
+        </div>
+      </template>
+      <template v-else>
+        <div class="fl-head"><h4>mitt-team</h4><u>Registrer en MCP-server</u></div>
+        <table class="fl-tab">
+          <tr><th>MCP-server</th><th>Status</th><th>I bruk</th></tr>
+          <tr :class="{ sbhi: $clicks >= 2 }"><td><b>kodeverk</b> <i class="fl-dc">Åpne data</i></td>
+            <td><span v-if="$clicks === 2" class="fl-tag w">Ny versjon venter</span><span v-else class="fl-tag ok">Publisert</span></td>
+            <td>{{ $clicks >= 4 ? 'Versjon 4' : 'Versjon 3' }}</td></tr>
+          <tr><td><b>oppslag</b> <i class="fl-dc">Interne data</i></td><td><span class="fl-tag ok">Publisert</span></td><td>Versjon 1</td></tr>
+        </table>
+        <div v-if="$clicks === 2" class="fl-card w"><b>Versjon 4 venter på godkjenning</b><p>Et nytt verktøy gir mer tilgang. <span class="fl-tag w">Venter på team copilot</span></p></div>
+        <div v-if="$clicks >= 4" class="fl-card"><b>Versjon 4 er publisert</b><p>Godkjent av team copilot. fleet-gateway bruker den nye verktøylisten.</p></div>
+      </template>
     </main>
   </div>
 </BrowserWindow>
+<p class="footnote tight">Uendret eller mindre tilgang publiseres med en gang. Ingen godkjenner sin egen endring.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
+<style>
+.sb-win { height: 18rem !important; width: 920px; max-width: 100%; margin: 0 auto; }
+.sb-win .bw-body { font-size: 0.8rem !important; }
+.sb-main { gap: 0.6rem !important; padding: 0.9rem 1.1rem !important; }
+.sb-main .fl-tab td, .sb-main .fl-tab th { padding: 0.3rem 0.5rem; }
+.sbhi td { background: #fffbeb; }
+.sb-main .fl-btns { display: flex; justify-content: flex-end; }
+.sb-main .fl-btns u { text-decoration: none; background: #1e40af; color: #fff; border-radius: 6px; padding: 0.2rem 0.8rem; }
+</style>
+
 <!--
+- Klikk gjennom: 1) teamets MCP-servere, 2) send inn Versjon 4 med et nytt verktøy, 3) versjonen venter på team copilot, 4) team copilot godkjenner og ser hvem og hva, 5) Versjon 4 er publisert. Navn og data er oppdiktet; statusordene er de samme som i /fleet
+- En ny MCP-server og en versjon som utvider (nye verktøy eller høyere risiko) krever team copilots godkjenning. Uendret eller mindre tilgang publiseres med en gang
+- Ingen godkjenner sin egen endring. Unntak: en CI-innsending, der en committer i team copilot kan godkjenne sin egen, revidert som self_approved
+- Vil et annet teams agentprofil bruke MCP-serveren, er det teamet bak serveren som gir Tilgang
 - Besluttet: selvbetjeningen ligger i my-copilot under /fleet. Du velger team først, som i Nais Console, og siden husker teamet til neste gang
 - Sidene kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice). Teamene og dataene på sliden er oppdiktet
 - Oversikten viser hva som venter på teamet: agentprofiler som vil bruke en MCP-server, med «Gi tilgang»
@@ -906,57 +940,6 @@ layout: default
 - Registrering skjer i seks steg: navn, app fra teamets Nais-apper, adresse, verktøy, datakategori, se over og send inn
 - Datakategorier: Åpne data og Interne data. Fortrolige data er planlagt og krever ROS. Piloten bruker syntetiske data
 - Ikke bygget ennå: verktøyene hentes ikke automatisk, og bruksstatistikk blir en lenke til Grafana
-- Overgang: «Hva skjer når noen endrer en MCP-server?»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Mer tilgang krever godkjenning fra team copilot</h1>
-<p class="subtitle">Lukket pilot i prod siden 25. november. Alt logges</p>
-
-::default::
-<BrowserWindow url="ki-utvikling.nav.no/fleet/mcp-servere/mitt-team/kodeverk" class="fl-win fl-short" role="img" aria-label="Siden for MCP-serveren kodeverk i lukket pilot i prod. Versjon 4 legger til et verktøy og venter på godkjenning fra team copilot. Til høyre ligger kodebiten fra nais.yaml som slipper inn fleet-gateway. Nederst kan teamet fjerne tilgangen til MCP-serveren, og en boks forklarer hva teamet gjør hvis MCP-serveren har et problem.">
-  <div class="fl-grid">
-    <nav class="fl-side">
-      <small>Team</small>
-      <span class="fl-pick">mitt-team ▾</span>
-      <span>Oversikt</span><span class="on">MCP-servere</span>
-      <small>For alle team</small>
-      <span>Katalog</span><span>Registrer MCP-server</span>
-    </nav>
-    <main class="fl-main">
-      <div class="fl-head"><h4>kodeverk <span class="fl-tag ok">Publisert</span></h4></div>
-      <p class="fl-meta"><code>/mcp/mitt-team/kodeverk</code> · mitt-team · <i class="fl-dc">Åpne data</i></p>
-      <div class="fl-two">
-        <div class="fl-card w">
-          <b>Versjon 4 venter på godkjenning</b>
-          <p>Versjon 4 legger til et nytt verktøy. Det gir mer tilgang, så team copilot må godkjenne den før den gjelder.</p>
-          <div class="fl-btns"><span class="off">Venter på team copilot</span></div>
-          <p class="fl-why">Versjoner som ikke gir mer tilgang, publiseres med en gang.</p>
-        </div>
-        <div class="fl-card">
-          <b>Slipp inn fleet-gateway</b>
-          <pre class="fl-code">spec:
-  accessPolicy:
-    inbound:
-      rules:
-        - application: fleet-gateway</pre>
-          <p class="fl-why">Mangler regelen, svarer fleet-gateway med feil når agentene kaller verktøyene.</p>
-        </div>
-      </div>
-      <div class="fl-stop"><b>Har MCP-serveren et problem?</b><span>Fjern tilgang, så kan ingen bruke den. Er feilen i appen, ruller dere den tilbake i Nais. Haster det for alle, bruker plattformteamet Pause.</span><u class="red">Fjern tilgang</u></div>
-    </main>
-  </div>
-</BrowserWindow>
-<p class="footnote tight">En i teamet endrer selv. Ingen godkjenner sin egen endring.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
-
-<!--
 - Besluttet: alle team kan sende inn. En ny versjon av en MCP-server som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS) går til team copilot. Andre versjoner publiseres med en gang. Alt logges
 - «En i teamet, som Nais»: et medlem av teamet oppretter Repo-tilgang, App-tilgang og utvidelse av en agentprofil alene. Alt revideres, og teamet varsles. Team copilot godkjenner ny MCP-server, en serverversjon som utvider, ny app eller klient-ID og profiler «På vegne av team»
 - Ingen godkjenner sin egen endring, heller ikke team copilot og heller ikke i dev. Unntak: CI-innsendinger der en committer i team copilot godkjenner sin egen, revidert som self_approved
