@@ -19,8 +19,12 @@ if (!args[0] || !existsSync(join(dir, 'slides.md'))) {
 const chrome =
   process.env.CHROME ||
   [
-    ...globSync(`${homedir()}/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell`),
-    ...globSync(`${homedir()}/.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell`),
+    ...globSync(
+      `${homedir()}/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell`
+    ),
+    ...globSync(
+      `${homedir()}/.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell`
+    ),
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/usr/bin/google-chrome',
   ].find(existsSync)
@@ -62,8 +66,8 @@ kids.push(
       '--window-size=1280,720',
       'about:blank',
     ],
-    { detached: true, stdio: 'ignore' },
-  ),
+    { detached: true, stdio: 'ignore' }
+  )
 )
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -86,7 +90,7 @@ let seq = 0
 const pending = new Map()
 ws.addEventListener('message', (e) => {
   const m = JSON.parse(e.data)
-  if (pending.has(m.id)) pending.get(m.id)(m), pending.delete(m.id)
+  if (pending.has(m.id)) (pending.get(m.id)(m), pending.delete(m.id))
 })
 const send = (method, params = {}) =>
   new Promise((res, rej) => {
@@ -95,17 +99,23 @@ const send = (method, params = {}) =>
     ws.send(JSON.stringify({ id, method, params }))
   })
 const evaluate = async (expression) =>
-  (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value
+  (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result
+    .value
 
 await send('Page.enable')
-await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false })
+await send('Emulation.setDeviceMetricsOverride', {
+  width: 1280,
+  height: 720,
+  deviceScaleFactor: 1,
+  mobile: false,
+})
 
 async function open(n, clicks) {
   await send('Page.navigate', { url: `http://localhost:${port}/#/${n}?clicks=${clicks}` })
   await sleep(300)
   // Wait for fonts and for animations started by the click to settle.
   await evaluate(
-    `new Promise(async r => { for (let i = 0; i < 50 && !window.__slidev__?.nav; i++) await new Promise(s => setTimeout(s, 100)); await document.fonts.ready; setTimeout(r, Number(${process.env.SETTLE_MS || 2500})) })`,
+    `new Promise(async r => { for (let i = 0; i < 50 && !window.__slidev__?.nav; i++) await new Promise(s => setTimeout(s, 100)); await document.fonts.ready; setTimeout(r, Number(${process.env.SETTLE_MS || 2500})) })`
   )
 }
 
@@ -162,7 +172,10 @@ for (let n = 1; n <= total; n++) {
     const problems = await evaluate(inspect)
     if (out) {
       const { data } = await send('Page.captureScreenshot', { format: 'png' })
-      writeFileSync(join(out, `${deck}-${String(n).padStart(2, '0')}-c${c}.png`), Buffer.from(data, 'base64'))
+      writeFileSync(
+        join(out, `${deck}-${String(n).padStart(2, '0')}-c${c}.png`),
+        Buffer.from(data, 'base64')
+      )
     }
     for (const p of problems) {
       console.log(`${deck} slide ${n} click ${c}: ${p}`)
