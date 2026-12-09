@@ -1268,55 +1268,59 @@ jobs:
 
 ---
 layout: default
-clicks: 1
+clicks: 2
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Next.js: appen starter en agentøkt</h1>
-<p class="subtitle">En route handler bytter token og kaller fleet-control</p>
+<h1 class="text-3xl font-bold">Next.js: serveren starter agentøkten</h1>
+<p class="subtitle">En route handler bytter token og kaller fleet-control. Nettleseren ser bare resultatet</p>
 
 ::default::
-<div class="nx">
-<div v-if="$clicks === 0">
-<p class="nx-h">Med fetch <span class="chip green">virker</span></p>
+<div class="vs">
+<EditorWindow title="aksel-studio" path="app › api › agent › route.ts" :active="$clicks >= 2 ? 1 : 0" :tabs="[{ name: 'route.ts · fetch', chip: 'virker' }, { name: 'route.ts · fleet-client', chip: 'kommer', chipColor: 'amber' }]">
+<div v-if="$clicks < 2" class="code" :class="{ dim: $clicks === 1, 'hl-a': $clicks === 1 }">
 
-```ts
-// app/api/okter/route.ts  (getToken og requestOboToken fra @navikt/oasis)
-const SESSIONS = '/apis/fleet.nav.no/v1alpha1/namespaces/aksel/agentsessions'
+```ts {lines:true}
+const PROFIL = { kind: 'AgentProfile', name: 'studio-designer' }
 
 export async function POST(req: Request) {
   const { navn, text } = await req.json()
   const obo = await requestOboToken(getToken(req)!, FLEET_AUDIENCE)
   const res = await fetch(FLEET + SESSIONS, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${obo.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      kind: 'AgentSession', metadata: { name: navn },
-      spec: { agentProfile: { kind: 'AgentProfile', name: 'studio-designer' }, message: { text } },
-    }),
+    headers: {
+      Authorization: `Bearer ${obo.token}`,
+      'Idempotency-Key': req.headers.get('Idempotency-Key')!,
+    },
+    body: JSON.stringify({ kind: 'AgentSession', metadata: { name: navn },
+                           spec: { agentProfile: PROFIL, message: { text } } }),
   })
   return Response.json(await res.json(), { status: res.status })
 }
 ```
 
 </div>
-<div v-else>
-<p class="nx-h">Samme kall med tynn klient <span class="chip amber">kommer</span></p>
+<div v-else class="code dim hl-b">
 
-```ts
-import { createSession, sendMessage, events, approve }
-  from '@navikt/fleet-client'
+```ts {lines:true}
+import { createSession } from '@navikt/fleet-client'
 
-const okt = await createSession({
-  profile: 'studio-designer',
-  text: 'Lag en prototype av skjemaet',
-})
-await sendMessage(okt, 'Gjør overskriften større')
-for await (const e of events(okt)) { /* … */ }
-await approve(okt, request)
+export async function POST(req: Request) {
+  const { navn, text } = await req.json()
+  const okt = await createSession(req, { navn, profile: 'studio-designer', text })
+  return Response.json(okt)
+}
 ```
 
 </div>
+</EditorWindow>
+<BrowserWindow url="aksel-studio">
+  <div class="st-chat">
+    <p class="me">Lag en prototype av skjemaet.</p>
+    <p class="status" :class="{ insp: $clicks >= 1 }">Agenten jobber …</p>
+  </div>
+</BrowserWindow>
+<svg v-if="$clicks >= 1" class="vs-link" aria-hidden="true"><line x1="54%" :y1="$clicks >= 2 ? '42%' : '35%'" x2="64%" y2="31%" /></svg>
 </div>
 <p class="footnote tight">Vi lager ikke eget SDK. Vi gir en tynn klient, en Next.js-mal og Aksel-komponenter.</p>
 
@@ -1324,19 +1328,39 @@ await approve(okt, request)
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <style>
-.nx { max-width: 900px; margin: 0 auto; }
-.nx-h { font-weight: 600; font-size: 0.9rem; margin: 0 0 0.35rem 0 !important; }
-.nx pre { font-size: 0.7rem !important; line-height: 1.45 !important; margin: 0 !important; }
+.vs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.2rem; max-width: 1120px; margin: 0 auto; position: relative; }
+.vs .editor-window, .vs .browser-window { height: 20rem; }
+.vs pre { font-size: 0.62rem !important; line-height: 1.55 !important; padding: 0.5rem 0.8rem !important; }
+.vs :deep(.line::before) { color: #94a3b8 !important; }
+.vs .code :deep(.line) { display: inline-block; width: 100%; transition: background .3s; }
+.vs .code.dim :deep(.line) { opacity: 0.45; }
+.vs .code :deep(.line.hl) { opacity: 1; background: #fef9c3; }
+.st-chat { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.9rem; font-size: 0.8rem; height: 100%; }
+.st-chat p { margin: 0 !important; }
+.st-chat .me { align-self: flex-end; background: #e0ecff; border-radius: 10px; padding: 0.35rem 0.7rem; }
+.st-chat .bot { align-self: flex-start; background: #f1f5f9; border-radius: 10px; padding: 0.35rem 0.7rem; }
+.st-chat .status { align-self: flex-start; color: #475569; font-style: italic; padding: 0.3rem 0.6rem; }
+.st-chat .card { border: 1px solid #f59e0b; background: #fffbeb; border-radius: 10px; padding: 0.45rem 0.7rem; }
+.st-chat .card b { display: block; }
+.st-chat .ghost { visibility: hidden; }
+.insp { outline: 2px dashed #2563eb; outline-offset: 3px; }
+.vs-link { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.vs-link line { stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+<style>
+.hl-a :deep(.line:nth-child(n+5):nth-child(-n+14)) { opacity: 1; background: #fef9c3; }
+.hl-b :deep(.line:nth-child(5)) { opacity: 1; background: #fef9c3; }
 </style>
 
 <!--
 - Next.js-appen har en route handler (BFF). Nettleseren snakker aldri med fleet-control
 - 1: Designeren er logget inn i Aksel Studio. studio-api bytter designerens token (OBO) til et token for fleet-control
-- 2: studio-api sender POST med profilen og første melding, og kan sette en tittel. Idempotency-Key på denne ruten kommer. Vedlegg støttes ikke ennå
+- 2: studio-api sender POST med profilen og første melding, og kan sette en tittel. Idempotency-Key er bygget for opprettelse, meldinger og beslutninger: samme kropp med samme nøkkel gir samme svar på nytt, en annen kropp med samme nøkkel gir 409. Vedlegg støttes ikke ennå
 - 3: fleet-control sjekker App-tilgangen og at profilen er publisert. Så bytter fleet-control tokenet videre til fleet-gateway og lagrer det kryptert på kjøringen. Tokenet lever aldri lenger enn kjøringen
 - Klikk: svaret er økten med status Running (en kjøring er i kø eller går). Svaret har også createdBy (personen) og orderer (appen). Navnet er unikt i namespacet; et navn som finnes, gir 409
 - API-et for økter finnes i fleet-control. Selve kjøringen i fleet-runtime kommer: runtime venter
-- Klikk: samme kall med en tynn TypeScript-klient, @navikt/fleet-client: createSession, sendMessage, events() og approve. Den kommer (trinn 2), og navnene er et forslag
+- Til høyre: det designeren ser i Aksel Studio. Klikk 1 markerer tokenbyttet og kallet, som gir statusen «Agenten jobber …»
+- Klikk 2: samme kall med en tynn TypeScript-klient, @navikt/fleet-client: createSession, sendMessage, events() og approve. Den kommer (trinn 2), og navnene er et forslag
 - Vi lager ikke eget SDK eller agentrammeverk. Vi gir en tynn klient, en Next.js-mal og Aksel-komponenter
 - Kotlin og Ktor: samme kall, med strømmen som Flow<FleetEvent> (forslag)
 - Det enkle tilfellet: en app med et standard MCP-SDK kaller verktøy rett gjennom fleet-gateway, uten agentøkt
@@ -1345,54 +1369,82 @@ await approve(okt, request)
 
 ---
 layout: default
-clicks: 1
+clicks: 3
 ---
 
 ::header::
 <h1 class="text-3xl font-bold">Next.js: chatten leser strømmen</h1>
-<p class="subtitle">Nettleseren går via route handleren, aldri rett til fleet-control <span class="chip green align-middle ml-2">strøm bygget</span></p>
+<p class="subtitle">Nettleseren går via route handleren, aldri rett til fleet-control</p>
 
 ::default::
-<div class="nx2">
-<div>
+<div class="vs">
+<EditorWindow title="aksel-studio" path="app › studio › chat.tsx" :tabs="[{ name: 'chat.tsx', chip: 'strøm bygget' }]">
+<div class="code" :class="{ dim: $clicks > 0, ['h' + $clicks]: true }">
 
-```tsx
+```tsx {lines:true}
 'use client'
-const src = new EventSource(`/api/okter/${navn}/events`)
-src.onmessage = (m) => {
-  const e = JSON.parse(m.data)
-  if (e.type === 'message.completed') addMessage(e.data)
-  if (e.type === 'session.closed') setClosed(e.data.reason)
+export function Chat({ navn }: { navn: string }) {
+  useEffect(() => {
+    const src = new EventSource(`/api/agent/${navn}/events`)
+    src.onmessage = (m) => {
+      const e = JSON.parse(m.data)
+      if (e.type === 'message.completed') addMessage(e.data)
+      if (e.type === 'input.requested') setRequest(e.data)
+      if (e.type === 'session.closed') setClosed(e.data.reason)
+    }
+    return () => src.close()
+  }, [navn])
+  return <AgentChat messages={messages} onSend={send}>
+    {request && <ApprovalCard request={request} />}
+  </AgentChat>
 }
 ```
 
 </div>
-<div v-click>
-
-```tsx
-<AgentChat messages={messages} onSend={send}>
-  {request && (
-    <ApprovalCard request={request}
-                  onApprove={approve} />
-  )}
-</AgentChat>
-```
-
-<p class="nx-note"><span class="chip amber">foreslått</span> Aksel-komponenter</p>
+</EditorWindow>
+<BrowserWindow url="aksel-studio">
+  <div class="st-chat">
+    <p class="me">Lag en prototype av skjemaet.</p>
+    <p class="bot" :class="{ insp: $clicks === 1 }">Jeg bygger prototypen med Aksel-komponenter …</p>
+    <div class="card" :class="{ insp: $clicks === 2, ghost: $clicks < 2 }"><b>Agenten vil lagre <span class="chip amber">kommer</span></b><span>lagre_prototype · Godkjenn / Avvis</span></div>
+    <p class="bot" :class="{ insp: $clicks === 3, ghost: $clicks < 3 }">Prototypen er klar: tre sider.</p>
+  </div>
+</BrowserWindow>
+<svg v-if="$clicks >= 1" class="vs-link" aria-hidden="true"><line x1="54%" :y1="['', '33%', '47%', '40%'][$clicks]" x2="63%" :y2="['', '31%', '48%', '64%'][$clicks]" /></svg>
 </div>
-</div>
-<p class="footnote tight">Bygget nå: message.completed og session.closed. De andre hendelsestypene kommer.</p>
+<p class="footnote tight">Bygget: message.completed og session.closed. AgentChat og ApprovalCard er foreslåtte Aksel-komponenter.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <style>
-.nx2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.5rem; max-width: 1080px; margin: 0 auto; align-items: start; }
-.nx2 pre { font-size: 0.72rem !important; line-height: 1.5 !important; margin: 0 !important; }
-.nx-note { margin-top: 0.8rem !important; font-size: 0.9rem; }
+.vs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.2rem; max-width: 1120px; margin: 0 auto; position: relative; }
+.vs .editor-window, .vs .browser-window { height: 20rem; }
+.vs pre { font-size: 0.62rem !important; line-height: 1.55 !important; padding: 0.5rem 0.8rem !important; }
+.vs :deep(.line::before) { color: #94a3b8 !important; }
+.vs .code :deep(.line) { display: inline-block; width: 100%; transition: background .3s; }
+.vs .code.dim :deep(.line) { opacity: 0.45; }
+.vs .code :deep(.line.hl) { opacity: 1; background: #fef9c3; }
+.st-chat { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.9rem; font-size: 0.8rem; height: 100%; }
+.st-chat p { margin: 0 !important; }
+.st-chat .me { align-self: flex-end; background: #e0ecff; border-radius: 10px; padding: 0.35rem 0.7rem; }
+.st-chat .bot { align-self: flex-start; background: #f1f5f9; border-radius: 10px; padding: 0.35rem 0.7rem; }
+.st-chat .status { align-self: flex-start; color: #475569; font-style: italic; padding: 0.3rem 0.6rem; }
+.st-chat .card { border: 1px solid #f59e0b; background: #fffbeb; border-radius: 10px; padding: 0.45rem 0.7rem; }
+.st-chat .card b { display: block; }
+.st-chat .ghost { visibility: hidden; }
+.insp { outline: 2px dashed #2563eb; outline-offset: 3px; }
+.vs-link { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.vs-link line { stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+<style>
+.h1 :deep(.line:nth-child(n+4):nth-child(-n+6)) { opacity: 1; background: #fef9c3; }
+.h2 :deep(.line:nth-child(8)) { opacity: 1; background: #fef9c3; }
+.h3 :deep(.line:nth-child(7)) { opacity: 1; background: #fef9c3; }
 </style>
 
 <!--
+- Klikk 1: strømmen gir ny tekst i chatten. Klikk 2: input.requested gir godkjenningskortet (kommer). Klikk 3: message.completed gir det ferdige svaret
 - Nettleseren leser strømmen gjennom route handleren, som videresender SSE fra fleet-control med brukerens token. EventSource sender Last-Event-ID selv ved gjenoppkobling
 - AgentChat og ApprovalCard er foreslåtte Aksel-komponenter
 - En ny melding mens en kjøring går eller en godkjenning venter, gir 409
