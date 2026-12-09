@@ -1,7 +1,5 @@
 # Graphics, diagrams and animation
 
-> **Forslag – eieren avgjør før merge.** Nothing here replaces an existing rule.
-
 For agents and humans who build figures, Vue diagram components (for example `shared/components/FleetRuntimeDemo.vue`), SVG, Mermaid and click animations. Use it with [deck-checklist.md](deck-checklist.md).
 
 ## Keep (patterns that worked)
@@ -23,7 +21,7 @@ For agents and humans who build figures, Vue diagram components (for example `sh
 | Low contrast or tiny labels on a projector | 376ec11 | Labels at least body size (0.85rem); check both themes; no meaning carried by colour alone. |
 | Elements in a figure do not line up | 64c27e4, b11fbd4 | Shared grid or one SVG `viewBox`; measure, do not eyeball. |
 | Height jumps between animation steps | 4dba43e, c798377 | Reserve `min-height` for the tallest step, measured with the real fonts. |
-| Wrong terms (`klynge`, `AI` in Norwegian) | 64b15e8; deck-checklist «Language» | Vocabulary lint (below). |
+| Wrong terms (`klynge`, `AI` in Norwegian) | 64b15e8; deck-checklist «Language» | `pnpm lint:words`, run in CI. |
 | Pushed before `pnpm check` passed | transcript 6271dcbb (2026-11-14) | Run `pnpm check` and read the result before every push. |
 
 ## Rules for new graphics
@@ -34,8 +32,7 @@ For agents and humans who build figures, Vue diagram components (for example `sh
 4. Respect `prefers-reduced-motion` in GSAP and CSS animation.
 5. Before review, screenshot every click state of the changed slides, not only the last.
 
-## Checks to automate (proposals, not built)
+## Automated checks
 
-- **Overflow detector**: extend `scripts/shot.sh` (or a Playwright script) to fail when any element in `.slidev-layout` has a bounding box outside the 980×552 slide, or the footer is hidden. Run as `pnpm shot:check <deck>`.
-- **Click-state shots**: `pnpm shot <deck> 12 --clicks` to capture every click of a slide.
-- **Vocabulary lint**: a `grep` over `presentations/*/slides.md` and `shared/components/*.vue` for banned Norwegian terms (`klynge`, standalone `AI`), as `pnpm lint:words`. No new dependency.
+- **Vocabulary lint**: `pnpm lint:words` flags «klynge» and standalone «AI» in `presentations/*/slides.md` and `shared/components/*.vue`, printing `file:line`. Proper names such as «Vertex AI» are on a short allowlist in `scripts/lint-words.sh`. Runs in CI; its test is `pnpm test:scripts`.
+- **Overflow and footer detector, click-state screenshots**: planned on top of `pnpm shot`; see the follow-up PR.
