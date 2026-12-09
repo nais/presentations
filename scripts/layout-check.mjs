@@ -234,8 +234,16 @@ const timed = (p, label) =>
     ),
   ]);
 if (out) mkdirSync(out, { recursive: true });
-await open(1, 0);
-const total = await evaluate("window.__slidev__.nav.total");
+let total;
+try {
+  where = "slide 1 klikk 0";
+  await timed(open(1, 0), where);
+  total = await timed(evaluate("window.__slidev__.nav.total"), where);
+} catch (e) {
+  if (!e.timeout) throw e;
+  console.log(`${deck} slide 1 klikk 0: tidsavbrudd etter ${stepMs / 1000}s`);
+  process.exit(1);
+}
 let failures = 0;
 let timeouts = 0;
 const timeoutFinding = (n, c) => {

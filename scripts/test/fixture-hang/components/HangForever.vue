@@ -1,10 +1,9 @@
 <script setup>
-  // Test fixture: blocks the page's main thread so the layout check must time out.
+  // Test fixture: blocks the page's main thread for good, so the layout check must time out.
   import { onMounted } from 'vue'
 
   onMounted(() => {
-    const end = Date.now() + 60000
-    while (Date.now() < end) {}
+    for (;;);
   })
 </script>
 
