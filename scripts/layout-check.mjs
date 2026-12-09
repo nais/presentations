@@ -158,7 +158,7 @@ async function open(n, clicks) {
   await sleep(300);
   // Wait for fonts and for animations started by the click to settle.
   await evaluate(
-    `new Promise(async r => { for (let i = 0; i < 50 && !window.__slidev__?.nav; i++) await new Promise(s => setTimeout(s, 100)); await document.fonts.ready; setTimeout(r, Number(${process.env.SETTLE_MS || 2500})) })`,
+    `new Promise(async r => { for (let i = 0; i < 50 && !window.__slidev__?.nav; i++) await new Promise(s => setTimeout(s, 100)); await document.fonts.ready; await new Promise(s => setTimeout(s, Number(${process.env.SETTLE_MS || 2500}))); await document.fonts.ready; r() })`,
   );
 }
 
