@@ -1275,7 +1275,7 @@ data: {"type": "run.finished",
 - Strømmen lukkes etter session.closed, når personens token går ut, og når tilgangen forsvinner. Appen kobler til med nytt token og siste ID. Ukjente typer ignoreres
 - Hendelsestyper i designet: message.started/delta/completed, tool.call.started/completed, session.status, run.started/finished, input.requested/resolved, artifact.created, usage, error og session.closed. Bygget nå: message.completed og session.closed. Resten kommer, også input.requested
 - source sier hvem som melder: Harness (bare visning) eller Fleet. Det som teller for revisjon, kostnad og godkjenning, kommer fra Fleet
-- Designet sier 410 EventsExpired når appen ber om en ID som er slettet. Det er ikke bygget ennå
+- Bygget: ber appen om en hendelses-ID som er slettet, får den 410 EventsExpired og henter økten på nytt
 - Resultat (kommer): tekst, filer (artefakter) og MCP-kall, som en lagret prototype. En PR er én type. Ruter for å liste og hente artefakter er ikke bygget ennå
 - Stopp-årsaker for kjøringen: Interrupted, DeadlineExceeded, BudgetExceeded, KillSwitch, SandboxRejected, HarnessError, TokenUnavailable. En kjøring prøves aldri på nytt; brukeren sender en ny melding
 - Pause lukker ikke økten; den blir Idle, og nye meldinger gir 503 til Pause er av. Økten lukkes med årsak: Completed, Cancelled, Killed, KillSwitch, IdleExpired, LifetimeExpired, BudgetExceeded, ProfileRevoked, ProfileChanged. Avbryt (interruption) og avslutt (termination) finnes i fleet-control i dag
