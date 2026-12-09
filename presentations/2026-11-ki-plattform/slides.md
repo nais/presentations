@@ -73,7 +73,7 @@ Overgang: «La oss se på fire agenter.»
 
 - Dette er en plan med gjeldende retning. Den er ikke låst, og eieren har sagt at ingenting er hugget i stein
 - Statusordene vi bruker: «finnes» og «kjører» er i drift, «under arbeid» bygges nå, «neste» er planlagt steg, «eksempel» viser en tenkt bruk, og «visjon» er retningen uten ferdig løsning
-- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, samspillet med Nais og Nada, fire moduler, fleet-runtime og flyten fra app til MCP-servere, med notater om registrering og første kall. 3) Tillit og praksis: revisjon, Aksel Studio før og etter Fleet, ansvar, selvbetjening i /fleet, identiteter i et verktøykall, agentprofilen og menneskelige beslutninger. 4) Fra utviklerens stol i Aksel Studio: oppsett i Git, start av en agentøkt, strømmen og godkjenning i appen. 5) Veien videre: status og veikart, seks spørsmål og avslutning.
+- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, samspillet med Nais og Nada, fire moduler, fleet-runtime og flyten fra app til MCP-servere, med notater om registrering og første kall. 3) Tillit og praksis: revisjon, Aksel Studio før og etter Fleet, ansvar, selvbetjening i /fleet, hvem agenten handler for, agentprofilen og menneskelige beslutninger. 4) Fra utviklerens stol i Aksel Studio: oppsett i Git, start av en agentøkt, strømmen og godkjenning i appen. 5) Veien videre: status og veikart, seks spørsmål og avslutning.
 - Status: lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - Navnet: nav-fleet, til daglig Fleet, på linje med Nais, Nada og Aksel. nav-pilot var én pilot. Fleet er en flåte i produksjon, og plattformen er flåtestyringen
 - Modulene er fire: fleet-gateway, fleet-control, fleet-runtime og fleet-radar for innsyn og revisjon. I tillegg kommer et offentlig register og MCP-servere som teamene eier
@@ -879,54 +879,42 @@ clicks: 4
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Selvbetjening i /fleet</h1>
-<p class="subtitle">En ny versjon som gir mer tilgang, venter på team copilot <span class="chip green align-middle ml-2">lukket pilot i prod</span></p>
+<h1 class="text-3xl font-bold">Teamet bestemmer hvem som får tilgang</h1>
+<p class="subtitle">Som accessPolicy i Nais: teamet bak serveren gir agentprofiler Tilgang</p>
 
 ::default::
-<BrowserWindow url="ki-utvikling.nav.no/fleet" class="fl-win sb-win" role="img" aria-label="/fleet for mitt-team. Teamet ser MCP-serverne sine, sender inn versjon 4 av kodeverk med et nytt verktøy, versjonen venter på team copilot, team copilot godkjenner med hvem og hva, og versjon 4 blir publisert.">
+<BrowserWindow url="ki-utvikling.nav.no/fleet" class="fl-win sb-win" role="img" aria-label="/fleet for aksel. MCP-serveren aksel-mcp har innstillingen Godkjenn skriving. Godkjenn alle er standard i dag. En agentprofil fra team skjema får lesetilgang med en gang. En annen profil ber om et skrivende verktøy, aksel godkjenner, og profilen får tilgang bare til de verktøyene.">
   <div class="fl-grid">
     <nav class="fl-side">
       <small>Team</small>
-      <span class="fl-pick">mitt-team ▾</span>
-      <span :class="{ on: $clicks !== 1 && $clicks !== 3 }">MCP-servere</span>
-      <span :class="{ on: $clicks === 1 }">Send inn en ny versjon</span>
-      <small>Team copilot</small>
+      <span class="fl-pick">aksel ▾</span>
+      <span :class="{ on: $clicks !== 3 }">MCP-servere</span>
       <span :class="{ on: $clicks === 3 }">Til godkjenning</span>
     </nav>
     <main class="fl-main sb-main">
-      <template v-if="$clicks === 1">
-        <div class="fl-head"><h4>kodeverk · Versjon 4</h4></div>
-        <div class="fl-card"><b>Verktøy</b>
-          <table class="fl-tab"><tr><th>Verktøy</th><th>Risikonivå</th><th></th></tr>
-          <tr><td>sok_kode</td><td>Lese</td><td>Uendret</td></tr>
-          <tr><td>hent_kodeverk</td><td>Lese</td><td><b>Nytt</b></td></tr></table>
-        </div>
-        <div class="fl-btns"><u>Send inn</u></div>
-      </template>
-      <template v-else-if="$clicks === 3">
-        <div class="fl-head"><h4>MCP-servere til godkjenning</h4></div>
-        <div class="fl-card w"><b>kodeverk · Versjon 4 fra mitt-team</b>
-          <p>Sendt inn av Kari Nordmann. Nytt verktøy: <code>hent_kodeverk</code> (Lese).</p>
-          <p class="fl-why">Hvem kan godkjenne: team copilot, ikke den som sendte inn.</p>
-          <div class="fl-btns"><u>Godkjenn versjon 4</u></div>
+      <template v-if="$clicks === 3">
+        <div class="fl-head"><h4>Agentprofiler som venter på tilgang</h4></div>
+        <div class="fl-card w"><b>skjema-utkast fra team skjema</b>
+          <p>Sendt inn av Ola Nordmann. Ber om <code>lagre_prototype</code> (Skrive).</p>
+          <p class="fl-why">Hvem kan godkjenne: aksel, teamet bak aksel-mcp.</p>
+          <div class="fl-btns"><u>Godkjenn</u></div>
         </div>
       </template>
       <template v-else>
-        <div class="fl-head"><h4>mitt-team</h4><u>Registrer en MCP-server</u></div>
-        <table class="fl-tab">
-          <tr><th>MCP-server</th><th>Status</th><th>I bruk</th></tr>
-          <tr :class="{ sbhi: $clicks >= 2 }"><td><b>kodeverk</b> <i class="fl-dc">Åpne data</i></td>
-            <td><span v-if="$clicks === 2" class="fl-tag w">Ny versjon venter</span><span v-else class="fl-tag ok">Publisert</span></td>
-            <td>{{ $clicks >= 4 ? 'Versjon 4' : 'Versjon 3' }}</td></tr>
-          <tr><td><b>oppslag</b> <i class="fl-dc">Interne data</i></td><td><span class="fl-tag ok">Publisert</span></td><td>Versjon 1</td></tr>
+        <div class="fl-head"><h4>aksel-mcp</h4><span class="chip amber">forslag</span></div>
+        <div class="seg"><i>Åpen</i><i class="on">Godkjenn skriving</i><i>Godkjenn alle <small>(standard i dag)</small></i></div>
+        <table class="fl-tab" aria-label="Agentprofiler med tilgang">
+          <tr><th>Agentprofiler med tilgang</th><th>Verktøy</th><th>Status</th></tr>
+          <tr><td><b>studio-designer</b> · aksel</td><td>hent_komponent, sok_ikoner</td><td><span class="fl-tag ok">Tilgang godkjent</span></td></tr>
+          <tr :class="{ ghost: $clicks < 1, sbhi: $clicks === 1 }"><td><b>skjema-leser</b> · skjema</td><td>hent_komponent</td><td><span class="fl-tag ok">Lesing er åpen</span></td></tr>
+          <tr :class="{ ghost: $clicks < 2, sbhi: $clicks >= 2 }"><td><b>skjema-utkast</b> · skjema</td><td>lagre_prototype</td><td><span v-if="$clicks === 2" class="fl-tag w">Venter på tilgang</span><span v-else class="fl-tag ok">Tilgang godkjent</span></td></tr>
         </table>
-        <div v-if="$clicks === 2" class="fl-card w"><b>Versjon 4 venter på godkjenning</b><p>Et nytt verktøy gir mer tilgang. <span class="fl-tag w">Venter på team copilot</span></p></div>
-        <div v-if="$clicks >= 4" class="fl-card"><b>Versjon 4 er publisert</b><p>Godkjent av team copilot. fleet-gateway bruker den nye verktøylisten.</p></div>
+        <p class="fl-why" :class="{ ghost: $clicks < 4 }">fleet-gateway slipper gjennom kall bare til verktøyene profilen har fått.</p>
       </template>
     </main>
   </div>
 </BrowserWindow>
-<p class="footnote tight">Uendret eller mindre tilgang publiseres med en gang. Ingen godkjenner sin egen endring.</p>
+<p class="footnote tight">På alle nivåer: team copilot godkjenner ny eller utvidet MCP-server · agenten får aldri mer enn personen · «På vegne av team» får ikke MCP ennå · alle kall logges.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
@@ -937,15 +925,21 @@ clicks: 4
 .sb-main { gap: 0.6rem !important; padding: 0.9rem 1.1rem !important; }
 .sb-main .fl-tab td, .sb-main .fl-tab th { padding: 0.3rem 0.5rem; }
 .sbhi td { background: #fffbeb; }
+.ghost { visibility: hidden; }
+.seg { display: flex; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; width: fit-content; font-size: 0.72rem; }
+.seg i { font-style: normal; padding: 0.2rem 0.6rem; color: #475569; border-right: 1px solid #cbd5e1; }
+.seg i:last-child { border-right: 0; }
+.seg i.on { background: #1e40af; color: #fff; }
+.seg small { opacity: .75; }
 .sb-main .fl-btns { display: flex; justify-content: flex-end; }
 .sb-main .fl-btns u { text-decoration: none; background: #1e40af; color: #fff; border-radius: 6px; padding: 0.2rem 0.8rem; }
 </style>
 
 <!--
-- Klikk gjennom: 1) teamets MCP-servere, 2) send inn Versjon 4 med et nytt verktøy, 3) versjonen venter på team copilot, 4) team copilot godkjenner og ser hvem og hva, 5) Versjon 4 er publisert. Navn og data er oppdiktet; statusordene er de samme som i /fleet
-- En ny MCP-server og en versjon som utvider (nye verktøy eller høyere risiko) krever team copilots godkjenning. Uendret eller mindre tilgang publiseres med en gang
+- Klikk gjennom: 1) aksel-mcp med agentprofilene som har Tilgang, 2) en leseprofil fra team skjema kommer rett på listen fordi lesing er åpen, 3) en profil ber om et skrivende verktøy og venter på tilgang, 4) aksel godkjenner og ser hvem som spør og om hvilke verktøy, 5) profilen står på listen, og fleet-gateway slipper gjennom kall bare til de verktøyene. Navn og data er oppdiktet. Statusordene er hentet fra /fleet
+- Besluttet i dag: teamet bak serveren godkjenner hver agentprofil («Godkjenn alle»). Forslag, ikke besluttet: tre nivåer på serveren. Åpen: alle agentprofiler kan bruke den, teamet ser hvem. Godkjenn skriving: lesing er åpen, verktøy som skriver eller håndterer sensitive data krever godkjenning per agentprofil. Godkjenn alle: dagens regel og foreslått standard
+- En ny MCP-server og en versjon som utvider (nye verktøy eller høyere risiko) krever i tillegg team copilots godkjenning. Uendret eller mindre tilgang publiseres med en gang
 - Ingen godkjenner sin egen endring. Unntak: en CI-innsending, der en committer i team copilot kan godkjenne sin egen, revidert som self_approved
-- Vil et annet teams agentprofil bruke MCP-serveren, er det teamet bak serveren som gir Tilgang
 - Besluttet: selvbetjeningen ligger i my-copilot under /fleet. Du velger team først, som i Nais Console, og siden husker teamet til neste gang
 - Sidene kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice). Teamene og dataene på sliden er oppdiktet
 - Oversikten viser hva som venter på teamet: agentprofiler som vil bruke en MCP-server, med «Gi tilgang»
@@ -955,7 +949,6 @@ clicks: 4
 - Ikke bygget ennå: verktøyene hentes ikke automatisk, og bruksstatistikk blir en lenke til Grafana
 - Besluttet: alle team kan sende inn. En ny versjon av en MCP-server som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS) går til team copilot. Andre versjoner publiseres med en gang. Alt logges
 - «En i teamet, som Nais»: et medlem av teamet oppretter Repo-tilgang, App-tilgang og utvidelse av en agentprofil alene. Alt revideres, og teamet varsles. Team copilot godkjenner ny MCP-server, en serverversjon som utvider, ny app eller klient-ID og profiler «På vegne av team»
-- Ingen godkjenner sin egen endring, heller ikke team copilot og heller ikke i dev. Unntak: CI-innsendinger der en committer i team copilot godkjenner sin egen, revidert som self_approved
 - På tvers av team: vil et annet teams profil bruke en MCP-server, må teamet som eier serveren gi tilgang
 - Git-deploy: teamet legger .nais/fleet/*.yaml i repoet og legger til uses: navikt/copilot/.github/workflows/fleet-deploy.yaml@v1 med cluster: dev-gcp. En PR gir prøvekjøring, main publiserer. Prod er stengt til vi åpner det (status 8.12)
 - Skills og MCP Apps blokkeres til de er godkjent
@@ -964,57 +957,60 @@ clicks: 4
 - Skills og MCP Apps: gatewayen blokkerer Skills og MCP Apps til de er godkjent. MCP Apps låses på digest, mens Skills alltid henter nyeste godkjente versjon
 - Innsyn og revisjon: i dag logger fleet-gateway hvert verktøykall med bruker, klient, verktøy og utfall. Neste steg er fleet-radar med fullt innsyn per agentøkt (hvem som spurte, fra hvilken app, hvilken agent og profil, hvert modell- og verktøykall, hvilke regler som ble sjekket, hvem som godkjente, én trace-ID gjennom hele økten). Teamet, eierne og revisorene ser det samme. Om innholdet i prompter og svar skal lagres, er ikke bestemt
 - Eierteamet kan fjerne tilgangen til en MCP-server uten godkjenning fra andre. Er feilen i koden, ruller teamet tilbake appen i Nais. Plattformteamet har Pause i fleet-gateway
-- Overgang: «Men hvem er egentlig hvem når agenten kaller et verktøy?»
+- Overgang: «Men hvem handler agenten egentlig for?»
 -->
 
 ---
 layout: default
-clicks: 5
+clicks: 2
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Hvem er hvem i et verktøykall</h1>
-<p class="subtitle">Hvert ledd viser hvem det er, og personens token blir i Fleet</p>
+<h1 class="text-3xl font-bold">Hvem handler agenten for?</h1>
+<p class="subtitle">Hver agentøkt kjører på vegne av en person eller et team</p>
 
 ::default::
-<ol class="idc" aria-label="Kjeden fra person til MCP-server">
-  <li :class="{ on: $clicks >= 1 }"><span class="i-carbon-user idc-ic" /><b>Person</b><p>OBO-token fra appen ved hver handling</p><span class="chip green">bygget</span></li>
-  <li :class="{ on: $clicks >= 2 }"><span class="i-carbon-application-web idc-ic" /><b>Appen som bestiller</b><p>Entra klient-ID med App-tilgang</p><span class="chip green">bygget</span></li>
-  <li :class="{ on: $clicks >= 3 }"><span class="i-carbon-container-software idc-ic" /><b>Kjøring</b><p>Egen identitet mot Fleets proxyer, aldri mot GitHub</p><span class="chip amber">kommer</span></li>
-  <li :class="{ on: $clicks >= 4 }"><span class="i-carbon-gateway idc-ic" /><b>fleet-gateway</b><p>Sjekker Tilgang og risiko ved hvert kall, feiler lukket</p><span class="chip green">bygget</span></li>
-  <li :class="{ on: $clicks >= 5 }"><span class="i-carbon-tool-kit idc-ic" /><b>Appen bak MCP-serveren</b><p>Ser personen og en signert header om at en agent kaller</p><span class="chip green">bygget</span></li>
-</ol>
-<div class="idc-foot">
-  <p><span class="chip amber">neste</span> «På vegne av team» med apptoken uten person. Ingen MCP før agentidentiteten er løst</p>
-  <p><span class="chip red">forslag</span> Én Entra-identitet per agentprofil</p>
+<div class="lanes">
+  <section :class="{ on: $clicks >= 1 }">
+    <h3><span class="i-carbon-user" /> På vegne av person <span class="chip green">bygget i koden</span></h3>
+    <ul>
+      <li>Appen sender personens OBO-token ved hver handling</li>
+      <li>Agenten får personens tilgang ∩ profilens Tilgang, aldri mer</li>
+      <li>MCP-serveren ser personen og agentheaderen fra fleet-gateway</li>
+      <li>Bare innenfor tokenets levetid. Tokenet når aldri sandkassen</li>
+    </ul>
+  </section>
+  <section :class="{ on: $clicks >= 2 }">
+    <h3><span class="i-carbon-group" /> På vegne av team <span class="chip amber">avklares</span></h3>
+    <ul>
+      <li>Appens token uten person. Teamet står ansvarlig</li>
+      <li>Bare lesing i piloten</li>
+      <li>Ingen MCP før agentidentiteten er på plass</li>
+      <li>Egen agentidentitet (Entra Agent ID) <span class="chip red">forslag</span></li>
+    </ul>
+  </section>
 </div>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <style>
-.idc { list-style: none; margin: 0.6rem auto 0 !important; padding: 0 !important; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem; max-width: 1080px; }
-.idc li { position: relative; margin: 0 !important; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.35rem; padding: 0.9rem 0.6rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; opacity: 0.35; transition: opacity .4s, border-color .4s, box-shadow .4s; }
-.idc li.on { opacity: 1; border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.12); }
-.idc li:not(:last-child)::after { content: '→'; position: absolute; right: -0.85rem; top: 2.1rem; color: #94a3b8; font-size: 1.1rem; }
-.idc-ic { font-size: 1.8rem; color: #2563eb; }
-.idc .chip { margin-top: auto; }
-.idc b { font-size: 0.95rem; line-height: 1.25; }
-.idc p { margin: 0 !important; font-size: 0.8rem; line-height: 1.35; color: #334155; min-height: 3.3em; }
-.idc-foot { max-width: 1080px; margin: 1.3rem auto 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.idc-foot p { margin: 0 !important; font-size: 0.88rem; color: #334155; display: flex; align-items: center; gap: 0.6rem; }
+.lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1040px; margin: 0.8rem auto 0; }
+.lanes section { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; padding: 1.1rem 1.4rem; opacity: 0.3; transition: opacity .5s, border-color .5s; }
+.lanes section.on { opacity: 1; border-color: #2563eb; }
+.lanes h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0 0 0.7rem !important; }
+.lanes h3 .chip { margin-left: auto; }
+.lanes ul { margin: 0 !important; padding-left: 1.1rem !important; display: flex; flex-direction: column; gap: 0.55rem; }
+.lanes li { font-size: 0.9rem; line-height: 1.4; margin: 0 !important; }
 </style>
 
 <!--
-- Klikk gjennom kjeden ett ledd om gangen
-- Person: appen sender et ferskt OBO-token ved hver brukerhandling. Bare for «På vegne av person». Tilgangen er profilens Tilgang snittet med personens egen
-- Appen som bestiller: Entra klient-ID, koblet til profilen med App-tilgang. «På vegne av team» bruker apptokenet uten person, og teamet står ansvarlig. Det er neste steg, og i piloten bare lesing
-- Kjøring: sandkassen har sin egen runtime-identitet mot Fleets proxyer, aldri mot GitHub. Ingenting kjører ende til ende før runtime finnes
+- Klikk 1: «På vegne av person». Klikk 2: «På vegne av team»
+- Person: appen sender et ferskt OBO-token ved hver brukerhandling. Personens token forlater aldri fleet-control og fleet-gateway. I fase 1 finnes ikke lagret refresh-token
+- Team: apptokenet uten person, koblet til profilen med App-tilgang. Besluttet: ingen MCP før agentidentiteten er løst, og bare lesing i piloten. Én Entra-identitet per profil (Entra Agent ID) er et forslag, ikke besluttet
+- Detaljer i kjeden: kjøringen har sin egen runtime-identitet mot Fleets proxyer, aldri mot GitHub. Mot MCP-serveren sender fleet-gateway headeren Fleet-Agent-Assertion, en kortlivet JWT (60 sekunder, med profil, profiltype og team). Agenten har ingen egen Entra-app. For skriveverktøy godtas hver assertion bare én gang (jti)
 - fleet-gateway sjekker profilens Tilgang og risiko ved hvert kall og feiler lukket
-- Mot MCP-serveren: headeren Fleet-Agent-Assertion, en kortlivet JWT signert av fleet-gateway (60 sekunder, med profil, profiltype og team). Agenten har ingen egen Entra-app. MCP-serveren ser både personen (OBO) og at det er et agentkall. For skriveverktøy godtas hver assertion bare én gang
-- Personens token forlater aldri fleet-control og fleet-gateway. Sandkassen ser det aldri. I fase 1 bare innenfor tokenets levetid, uten lagret refresh-token
-- Trafikklys: OBO, assertion, feiler lukket og agentinngangen er bygget i koden. Apptoken uten person og sertifikatbinding er neste. Én Entra-identitet per profil (Entra Agent ID) er et forslag, ikke besluttet
-- Besluttet: «På vegne av team» får ingen MCP før agentidentiteten er løst, og er bare lesing i piloten
+- Ingenting kjører ende til ende før runtime finnes
 - Overgang: «Hva agenten får gjøre, står i agentprofilen.»
 -->
 
