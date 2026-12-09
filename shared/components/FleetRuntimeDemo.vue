@@ -95,7 +95,7 @@
 
   function sub(w) {
     if (w.state === 'resuming') return 'våkner · ' + w.latency + ' ms'
-    if (w.state === 'suspending') return 'pauses'
+    if (w.state === 'suspending') return 'venter'
     return 'i sandkasse'
   }
 
@@ -176,7 +176,7 @@
       <span class="frd-meta"
         >{{ DOTS }} kjøringer · <b class="fl-num r">{{ count('running') }}</b> kjører ·
         <b class="fl-num w">{{ count('resuming') }}</b> våkner ·
-        <b class="fl-num s">{{ count('suspending') }}</b> pauses</span
+        <b class="fl-num s">{{ count('suspending') }}</b> venter</span
       >
     </div>
     <div class="frd-dots">
@@ -198,7 +198,7 @@
     </div>
     <div class="frd-head">
       <span class="fl-label">KLARE ARBEIDERE</span
-      ><span class="frd-meta">{{ workers.length }} poder · én jobb hver</span>
+      ><span class="frd-meta">{{ workers.length }} arbeidere · én kjøring hver</span>
     </div>
     <div class="frd-pods">
       <div
