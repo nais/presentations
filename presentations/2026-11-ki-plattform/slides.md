@@ -768,61 +768,47 @@ layout: default
 <p class="subtitle">Studio beholder domenet. Fleet tar fellesdelene</p>
 
 ::default::
-<svg class="dg fleet-overview" viewBox="0 0 880 332" role="img" aria-label="Før går nettleseren via studio-api, som håndterer verktøy, forslag, kvote og tokenlagring, til studio-ki og videre til modellen. Med Fleet beholder studio-api forslagsflyten og tilbyr verktøyene som MCP-server. Studio-api starter økten via fleet-control, og fleet-runtime kjører den i en egen sandkasse. Økten bruker teamets modell og kaller MCP-serveren via fleet-gateway. Gatewayen sjekker reglene, logger kallet og bruker innloggingen til brukeren.">
-  <defs><marker id="ar-studio-fleet" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
-  <rect x="1" y="1" width="418" height="330" rx="10" class="n"/>
-  <rect x="461" y="1" width="418" height="330" rx="10" class="fleet-bg"/>
-  <g text-anchor="middle">
-    <text x="210" y="24" class="h">Før</text>
-    <rect x="83" y="38" width="254" height="26" rx="8" class="b"/>
-    <text x="210" y="56" class="t">nettleser</text>
-    <rect x="83" y="77" width="254" height="50" rx="8" class="b"/>
-    <text x="210" y="98" class="t">studio-api</text>
-    <text x="210" y="116" class="s">verktøy, forslag, kvote og tokenlagring</text>
-    <rect x="83" y="166" width="254" height="39" rx="8" class="b"/>
-    <text x="210" y="191" class="t">studio-ki</text>
-    <rect x="83" y="244" width="254" height="39" rx="8" class="b"/>
-    <text x="210" y="269" class="t">modell</text>
+<svg class="ba" viewBox="0 0 880 330" role="img" aria-label="Før: nettleser, studio-api med verktøy, forslag, kvote og tokenlagring, studio-ki og modell. Etter: nettleser, studio-api med forslagsflyten og verktøyene som MCP-server, deretter Fleet med fleet-control, fleet-runtime og fleet-gateway, teamets modell ved siden av fleet-runtime, og MCP-serveren nederst.">
+  <defs><marker id="ba-ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+  <rect x="1" y="1" width="418" height="328" rx="12" class="pane"/>
+  <rect x="461" y="1" width="418" height="328" rx="12" class="pane"/>
+  <text x="210" y="28" class="ph">Før</text>
+  <text x="670" y="28" class="ph">Etter</text>
+  <g class="bx">
+    <rect x="85" y="44" width="250" height="30" rx="8"/><text x="210" y="64">nettleser</text>
+    <rect x="85" y="92" width="250" height="52" rx="8"/><text x="210" y="114" class="b">studio-api</text><text x="210" y="132" class="sm">verktøy, forslag, kvote, tokenlagring</text>
+    <rect x="85" y="168" width="250" height="36" rx="8"/><text x="210" y="191" class="b">studio-ki</text>
+    <rect x="85" y="232" width="250" height="36" rx="8"/><text x="210" y="255">modell</text>
+    <rect x="495" y="44" width="230" height="30" rx="8"/><text x="610" y="64">nettleser</text>
+    <rect x="495" y="88" width="230" height="46" rx="8"/><text x="610" y="107" class="b">studio-api</text><text x="610" y="124" class="sm">forslag, verktøy som MCP-server</text>
+    <rect x="483" y="146" width="254" height="140" rx="12" class="fb"/>
+    <text x="745" y="166" class="fl" text-anchor="start">Fleet</text>
+    <rect x="495" y="156" width="230" height="30" rx="8" class="f"/><text x="610" y="176" class="b">fleet-control</text>
+    <rect x="495" y="198" width="230" height="30" rx="8" class="f"/><text x="610" y="218" class="b">fleet-runtime</text>
+    <rect x="495" y="240" width="230" height="36" rx="8" class="f"/><text x="610" y="263" class="b">fleet-gateway</text>
+    <rect x="760" y="198" width="104" height="30" rx="8"/><text x="812" y="218" class="sm">teamets modell</text>
+    <rect x="495" y="296" width="230" height="26" rx="8"/><text x="610" y="314" class="sm">MCP-server</text>
   </g>
-  <g class="fleet-stack" text-anchor="middle">
-    <text x="670" y="24" class="fleet-name">Etter</text>
-    <rect x="481" y="38" width="235" height="26" rx="8" class="fleet-module"/>
-    <text x="599" y="56" class="fleet-name">nettleser</text>
-    <rect x="481" y="77" width="235" height="50" rx="8" class="fleet-module"/>
-    <text x="599" y="92" class="fleet-name">studio-api</text>
-    <text x="599" y="107">forslagsflyten,</text>
-    <text x="599" y="121">verktøyene som MCP-server</text>
-    <rect x="481" y="140" width="235" height="26" rx="8" class="fleet-module"/>
-    <text x="599" y="158" class="fleet-name">fleet-control</text>
-    <rect x="481" y="179" width="235" height="38" rx="8" class="fleet-module"/>
-    <text x="599" y="195" class="fleet-name">fleet-runtime</text>
-    <text x="599" y="210">sandkasse per kjøring</text>
-    <rect x="739" y="181" width="120" height="34" rx="8" class="fleet-module"/>
-    <text x="799" y="202">teamets modell</text>
-    <rect x="481" y="230" width="235" height="50" rx="8" class="fleet-module"/>
-    <text x="599" y="245" class="fleet-name">fleet-gateway</text>
-    <text x="599" y="260">regler, logging,</text>
-    <text x="599" y="274">brukerens innlogging</text>
-    <rect x="481" y="293" width="235" height="26" rx="8" class="fleet-module"/>
-    <text x="599" y="311" class="fleet-name">MCP-server</text>
-  </g>
-  <g class="a" marker-end="url(#ar-studio-fleet)">
-    <path d="M210 64V77"/>
-    <path d="M210 127V166"/>
-    <path d="M210 205V244"/>
-    <path d="M599 64V77"/>
-    <path d="M599 127V140"/>
-    <path d="M599 166V179"/>
-    <path d="M716 198H739"/>
-    <path d="M599 217V230"/>
-    <path d="M599 280V293"/>
+  <g class="ar" marker-end="url(#ba-ar)">
+    <path d="M210 74V92"/><path d="M210 144V168"/><path d="M210 204V232"/>
+    <path d="M610 74V88"/><path d="M610 134V156"/><path d="M610 186V198"/><path d="M610 228V240"/><path d="M725 213H760"/><path d="M610 276V296"/>
   </g>
 </svg>
-<div class="grid grid-cols-3 gap-4 mt-2 text-center text-sm">
-  <span>Studio slipper egen kjøretid, tokenlagring og kvote</span>
-  <span>Forslag som brukeren godtar, som før</span>
-  <span>Samme byggeklosser for neste team</span>
-</div>
+<p class="footnote tight">Studio slipper egen kjøretid, tokenlagring og kvote. Forslagene virker som før, og neste team får de samme byggeklossene.</p>
+
+<style>
+.ba { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; font-family: Inter, sans-serif; }
+.ba .pane { fill: #f8fafc; stroke: #e2e8f0; }
+.ba .ph { font: 700 15px Poppins, sans-serif; text-anchor: middle; fill: #0f172a; }
+.ba .bx rect { fill: #fff; stroke: #cbd5e1; }
+.ba .bx rect.f { fill: #e0ecff; stroke: #2563eb; }
+.ba .bx rect.fb { fill: none; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.ba .bx text { font-size: 13px; text-anchor: middle; fill: #0f172a; }
+.ba .bx text.b { font-weight: 600; }
+.ba .bx text.sm { font-size: 11.5px; fill: #475569; }
+.ba .bx text.fl { font: 700 13px Poppins, sans-serif; fill: #2563eb; }
+.ba .ar path { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+</style>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
@@ -987,6 +973,7 @@ layout: default
 
 ---
 layout: default
+clicks: 5
 ---
 
 ::header::
@@ -994,35 +981,86 @@ layout: default
 <p class="subtitle">Agenten kan ikke gi seg selv tilgang <span class="chip amber align-middle ml-2">under arbeid</span></p>
 
 ::default::
-<div class="ap">
-  <div class="ap-core">
-    <span class="i-carbon-bot" aria-hidden="true" />
-    <b>Agentprofil</b>
-    <small>studio-designer</small>
+<div class="pf">
+  <div class="pf-card" aria-hidden="true">
+    <div class="pf-top"><span class="i-carbon-bot" /> <b>studio-designer</b><small>Agentprofil</small></div>
+    <ul>
+      <li :class="{ on: $clicks === 1 }"><span class="i-carbon-user" /> på vegne av</li>
+      <li :class="{ on: $clicks === 2 }"><span class="i-carbon-tool-kit" /> verktøy</li>
+      <li :class="{ on: $clicks === 3 }"><span class="i-carbon-warning-alt" /> risiko</li>
+      <li :class="{ on: $clicks === 4 }"><span class="i-carbon-meter" /> kvote</li>
+      <li :class="{ on: $clicks === 5 }"><span class="i-carbon-checkmark-outline" /> godkjenning</li>
+    </ul>
   </div>
-  <div class="ap-card" style="grid-area: a"><b>På vegne av hvem</b><p>En person: personens tilgang snittet med profilen.<br>Et team: bare lesing, ingen MCP ennå.</p></div>
-  <div class="ap-card" style="grid-area: b"><b>Verktøy</b><p>Hvilke MCP-servere og hvilke verktøy.</p></div>
-  <div class="ap-card" style="grid-area: c"><b>Risiko</b><p>Høyeste risiko: lese, foreslå eller skrive.</p></div>
-  <div class="ap-card" style="grid-area: d"><b>Kvote</b><p>Kall per minutt og samtidige kall.</p></div>
-  <div class="ap-card" style="grid-area: e"><b>Hvem godkjenner</b><p>En i teamet endrer selv. Team copilot godkjenner ny eller utvidet MCP-server, ny app og «På vegne av team». Andre teams MCP-server: det teamet. Ingen godkjenner egen endring.</p></div>
+  <div class="pf-rows">
+    <div class="pf-row" :class="{ on: $clicks === 1, dim: $clicks > 0 && $clicks !== 1 }">
+      <span class="i-carbon-user pf-ic" /><div><b>På vegne av</b><p>en person, med personens egen tilgang</p></div>
+      <div class="pf-tog"><span class="sel">person</span><span>team</span></div>
+    </div>
+    <div class="pf-row" :class="{ on: $clicks === 2, dim: $clicks > 0 && $clicks !== 2 }">
+      <span class="i-carbon-tool-kit pf-ic" /><div><b>Verktøy</b><p><code>hent_komponent</code>, <code>sok_ikoner</code></p></div>
+      <div class="pf-tag">aksel-mcp</div>
+    </div>
+    <div class="pf-row" :class="{ on: $clicks === 3, dim: $clicks > 0 && $clicks !== 3 }">
+      <span class="i-carbon-warning-alt pf-ic" /><div><b>Risiko</b><p>høyst lese</p></div>
+      <div class="pf-scale"><span class="sel">lese</span><span>foreslå</span><span>skrive</span></div>
+    </div>
+    <div class="pf-row" :class="{ on: $clicks === 4, dim: $clicks > 0 && $clicks !== 4 }">
+      <span class="i-carbon-meter pf-ic" /><div><b>Kvote</b><p>30 kall per minutt, 4 samtidige</p></div>
+      <div class="pf-meter"><i style="width: 30%" /></div>
+    </div>
+    <div class="pf-row tall" :class="{ on: $clicks === 5, dim: $clicks > 0 && $clicks !== 5 }">
+      <span class="i-carbon-checkmark-outline pf-ic" /><div><b>Hvem godkjenner</b>
+        <ul class="pf-who">
+          <li>Ny eller utvidet MCP-server, ny app, «På vegne av team»: <b>team copilot</b></li>
+          <li>Et annet teams MCP-server: <b>det teamet</b></li>
+          <li>Resten: en i teamet selv. Ingen godkjenner egen endring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
-<p class="footnote tight">fleet-gateway sjekker profilen ved hvert verktøykall, og bare gatewayen slipper inn til MCP-serverne.</p>
+<p class="footnote tight">fleet-gateway sjekker profilen ved hvert verktøykall.</p>
 
 <style>
-.ap { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "a core b" "c core d" "e e e"; gap: 0.8rem 1.2rem; max-width: 980px; margin: 0.5rem auto 0; align-items: stretch; }
-.ap-core { grid-area: core; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; border-radius: 14px; background: #eff6ff; border: 2px solid #2563eb; padding: 1rem; }
-.ap-core span { font-size: 2.4rem; color: #2563eb; }
-.ap-core b { font-size: 1.25rem; }
-.ap-core small { font-family: 'JetBrains Mono', monospace; color: #475569; }
-.ap-card { border: 1px solid var(--nais-border, #e2e8f0); border-radius: 10px; background: #fff; padding: 0.7rem 0.9rem; }
-.ap-card b { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
-.ap-card p { font-size: 0.85rem; line-height: 1.4; margin: 0; color: #334155; }
+.pf { display: grid; grid-template-columns: 250px 1fr; gap: 1.5rem; max-width: 1000px; margin: 0 auto; align-items: center; }
+.footnote { margin-top: 0.4rem !important; }
+.pf-card { border-radius: 14px; border: 2px solid #2563eb; background: #eff6ff; padding: 1rem 1.1rem; }
+.pf-top { display: grid; grid-template-columns: auto 1fr; column-gap: 0.5rem; align-items: center; margin-bottom: 0.7rem; }
+.pf-top > span { font-size: 1.8rem; color: #2563eb; grid-row: span 2; }
+.pf-top b { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: #0f172a; }
+.pf-top small { font-family: Inter, sans-serif; font-size: 0.75rem; color: #475569; }
+.pf-card ul { list-style: none; margin: 0 !important; padding: 0 !important; }
+.pf-card li { display: flex; gap: 0.5rem; align-items: center; font-size: 0.85rem; padding: 0.3rem 0.4rem; margin: 0 !important; border-radius: 6px; color: #1e3a8a; transition: background .3s; }
+.pf-card li.on { background: #fff; box-shadow: inset 3px 0 0 #2563eb; }
+.pf-rows { display: flex; flex-direction: column; gap: 0.3rem; }
+.pf-row { display: grid; grid-template-columns: 2rem 1fr 13rem; align-items: center; gap: 0.75rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 0.2rem 0.8rem; transition: opacity .3s, border-color .3s, box-shadow .3s; }
+.pf-row.tall { grid-template-columns: 2rem 1fr; }
+.pf-row.on { border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15); }
+.pf-row.dim { opacity: 0.4; }
+.pf-ic { font-size: 1.35rem; color: #2563eb; }
+.pf-row b { font-size: 0.88rem; line-height: 1.3; }
+.pf-row p { margin: 0 !important; font-size: 0.8rem; line-height: 1.3; color: #334155; }
+.pf-row code { font-size: 0.75rem; }
+.pf-tog, .pf-scale { display: flex; border: 1px solid #cbd5e1; border-radius: 999px; overflow: hidden; font-size: 0.75rem; }
+.pf-tog span, .pf-scale span { flex: 1; text-align: center; padding: 0.15rem 0; color: #64748b; }
+.pf-tog .sel, .pf-scale .sel { background: #2563eb; color: #fff; font-weight: 600; }
+.pf-tag { justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.1rem 0.5rem; }
+.pf-meter { height: 0.6rem; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.pf-meter i { display: block; height: 100%; background: #2563eb; }
+.pf-who { margin: 0.15rem 0 0 0 !important; padding-left: 1rem !important; font-size: 0.8rem; color: #334155; }
+.pf-who li { margin: 0 !important; line-height: 1.3; }
+.pf-who b { font-size: 0.8rem; }
 </style>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <!--
+- Klikk gjennom egenskapene. Verdiene er fra eksempelprofilen studio-designer i utviklerdelen
+- På vegne av: «På vegne av person» gir personens tilgang snittet med profilen. «På vegne av team» kan foreløpig bare lese og bruker ikke MCP
+- Risiko: profilen setter høyeste risiko, lese, foreslå eller skrive. En profil på vegne av person får i dag høyst lese; skriving kommer
+- Hvem godkjenner: team copilot godkjenner ny MCP-server, en serverversjon som utvider, ny app og «På vegne av team». Vil profilen bruke et annet teams MCP-server, må det teamet gi tilgang. Resten gjør en i teamet alene, med revisjon og varsel. Ingen godkjenner sin egen endring
 - Spørsmålet vi får: hva hindrer agenten i å bare gjøre kallet selv, før eierteamet har gitt tilgang?
 - Bare en person på eierteamet kan registrere eller endre MCP-servere. fleet-control krever et personlig token med medlemskap i teamet. Apptokener får 401, og agenter og apper blir avvist. Agentprofiler er ikke i bruk i produksjon ennå
 - Ingen omvei: MCP-serverne godtar bare kall fra fleet-gateway, med et token for den innloggede personen. accessPolicy.inbound slipper bare inn fleet-gateway. Begge deler kjører i produksjon
