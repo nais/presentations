@@ -709,7 +709,7 @@ Overgang: «Kan vi i ettertid vise hva agenten gjorde?»
 Fra registrering til første kall i lukket pilot i prod siden 25. november. /fleet krever Nav-innlogging, og fleet-gateway krever naisdevice.
 
 1. Teamet registrerer en MCP-server i /fleet med navn, app, adresse, verktøy og datakategori.
-2. fleet-control vurderer endringen. Team copilot godkjenner endringer som gir mer tilgang. Andre endringer publiseres med en gang.
+2. fleet-control vurderer endringen. Team copilot godkjenner ny MCP-server, en serverversjon som utvider, ny app eller klient-ID og «På vegne av team». Resten gjør en i teamet alene, med revisjon og varsel.
 3. fleet-gateway henter godkjente ruter (`/mcp/<team>/<navn>`) fra fleet-control.
 4. Teamet legger inn fleet-gateway i `accessPolicy.inbound` i `nais.yaml` for appen sin.
 5. Klienten kaller gatewayen med brukerens innlogging. Gatewayen sjekker verktøylisten og logger hvert kall.
@@ -874,7 +874,7 @@ layout: default
 - Eierteamet til MCP-serveren har ROS for serveren og bestemmer datakategorien: Åpne data og Interne data. Fortrolige data er planlagt og krever ROS. Piloten bruker syntetiske data, og ingen innbygger- eller saksdata går inn i Copilot
 - Fleet, det vil si team copilot, drifter plattformen og eier rekkverkene. Fleet tar ikke juridiske beslutninger og har ikke ansvaret for det agenten gjør
 - Nav er behandlingsansvarlig. Vi skriver derfor «teamet har ansvaret for tjenesten», ikke «behandlingsansvar». Ordlyden bør sjekkes med en jurist
-- Styring (besluttet): endringer som gir mer tilgang, godkjennes av team copilot. Andre endringer publiseres med en gang og logges. Eierteamet bestemmer hvilke konsumenter (agentprofiler) som får tilgang, som accessPolicy.inbound i Nais. Eierteamet eller plattformteamet kan stoppe en MCP-server. Fjern tilgang og Pause som også stopper kjørende økter er under arbeid. Eiere og revisorer (ledelsen, sikkerhet og internrevisjonen) ser revisjon og rapporter for sine team
+- Styring (besluttet): Team copilot godkjenner ny MCP-server, en serverversjon som utvider, ny app eller klient-ID og «På vegne av team». Resten gjør en i teamet alene, med revisjon og varsel. Eierteamet bestemmer hvilke konsumenter (agentprofiler) som får tilgang, som accessPolicy.inbound i Nais. Eierteamet eller plattformteamet kan stoppe en MCP-server. Fjern tilgang og Pause som også stopper kjørende økter er under arbeid. Eiere og revisorer (ledelsen, sikkerhet og internrevisjonen) ser revisjon og rapporter for sine team
 - Samme tanke som i Nais: teamene eier sine egne objekter og godkjenner selv. Plattformteamet godkjenner ikke hver endring
 - Risikoen styres per verktøy: lesing, skriving, eksterne kall og kjøring på vertsmaskinen. Det avgjør hvem som godkjenner, og oppdatering av ROS
 - Et endret verktøy fjernes automatisk til det er godkjent på nytt
@@ -1033,7 +1033,7 @@ layout: default
 - Ingen omvei: MCP-serverne godtar bare kall fra fleet-gateway, med et token for den innloggede personen. accessPolicy.inbound slipper bare inn fleet-gateway. Begge deler kjører i produksjon
 - I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i VS Code, Copilot CLI eller OpenCode har derfor brukerens egne rettigheter, ikke flere. MCP-serveren ser brukerens identitet og håndhever rettighetene selv
 - Bare mennesker godkjenner. Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går i prod til godkjenning hos team copilot (plattformteamet). Det kjører i lukket pilot i prod siden 25. november. /fleet krever Nav-innlogging, og fleet-gateway krever naisdevice
-- Under arbeid: Fjern tilgang og Pause for kjørende økter
+- Pause per kjøring venter på runtime
 - Neste: Bare personer på eierteamet skal kunne opprette agentprofiler og gi tilgang. Agenten får en identitet atskilt fra brukeren, og fleet-gateway sjekker agentprofilen for hvert verktøykall. I produksjon skal fleet-runtime stenge all trafikk ut unntatt til fleet-gateway. Dette er ikke bygget ennå
 - Overgang: «Hva når agenten forbereder noe viktig, som et etterlevelsesvar eller en PR?»
 -->
@@ -1105,7 +1105,7 @@ layout: default
       <div class="mb-2 h-4 w-full bg-slate-200" aria-hidden="true"><div class="h-full w-2/3 bg-amber-500"></div></div>
       <h3 class="!m-0 !text-base">fleet-control</h3>
       <span class="chip green">kjører</span>
-      <span class="text-xs opacity-80">Git-deploy i dev</span>
+      <span class="text-xs opacity-80">Git-deploy satt opp i dev</span>
     </li>
     <li class="flex flex-col items-center gap-2 !m-0 !leading-normal">
       <div class="mb-2 h-4 w-full bg-slate-200" aria-hidden="true"><div class="h-full w-1/3 bg-amber-500"></div></div>
@@ -1132,7 +1132,7 @@ layout: default
 
 <!--
 - Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
-- Agentøkter: kontrollplanet og Git-deploy kjører i dev. Runtime er på pause. Runtime, klynge og MCP-piloten venter til kontrollplanet og deploy er ferdige. Agentinngangen til MCP svarer McpUnavailable til hentingen av token er merget. Intern pilot kjører i dev, prod-pilot først når klarkriteriene er oppfylt
+- Agentøkter: kontrollplanet kjører i dev. Git-deploy er satt opp i dev. Første ende-til-ende-test gjenstår. Runtime er på pause. Runtime, klynge og MCP-piloten venter til kontrollplanet og deploy er ferdige. Agentinngangen til MCP svarer McpUnavailable til hentingen av token er merget. Intern pilot skal gå i dev, prod-pilot først når klarkriteriene er oppfylt
 - Kjører: MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret
 - Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner og hele Nav. Vi går videre først når vi har sett verdien i steget før
 - Fem faser, hver med krav før neste. Fasene kan overlappe. Fargene viser status; fyllgraden er ikke en måling, og vi har ingen datoer:
@@ -1141,7 +1141,7 @@ layout: default
   - Fase 2: fleet-control med selvbetjening og godkjenning kjører; regler per kall og fleet-radar med innsyn for eiere og revisorer er neste
     - Selvbetjening <span class="chip green">kjører</span>
     - Regler per kall <span class="chip amber">neste</span>
-    - Pause og Fjern tilgang for agentøkter <span class="chip amber">under arbeid</span>
+    - Pause per kjøring venter på runtime
   - Fase 3 (neste): målbilde for identitet med Nais, to–tre pilotteam (f.eks. Aksel Studio) og første agentprofil (f.eks. studio-api mot Dolly)
     - Agentprofiler <span class="chip amber">neste</span>
   - Fase 4 (visjon): fleet-runtime på eget GKE-cluster er ikke bygget. Målet er en sandkasse per kjøring for alle produktteam. Migrering av eldre systemer er et eksempel under fase 4, ikke en egen fase
