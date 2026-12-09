@@ -295,3 +295,5 @@ layout: [layout-name]
 ## Before pushing a deck
 
 Follow [docs/deck-checklist.md](docs/deck-checklist.md). Take screenshots with `pnpm shot <deck> <slide>...`.
+
+For figures, diagrams and animation, also follow [docs/graphics-guide.md](docs/graphics-guide.md) (proposal).
