@@ -721,13 +721,13 @@ layout: default
 
 ::default::
 <div class="flex flex-col items-center gap-10 w-full">
-  <div class="anim-item tenant-logos" style="gap: 1.8rem">
-    <img src="./assets/logos/nav.svg" alt="Nav" class="h-9" />
-    <img src="./assets/logos/ssb.svg" alt="SSB" class="h-9" />
-    <img src="./assets/logos/ldir.svg" alt="Landbruksdirektoratet" class="h-10" />
-    <img src="./assets/logos/atil.svg" alt="Arbeidstilsynet" class="h-9" />
-    <img src="./assets/logos/ksdigital.png" alt="KS Digital" class="h-7" />
-    <img src="./assets/logos/novari.svg" alt="Novari" class="h-6" />
+  <div class="anim-item tenant-logos" style="gap: 1.2rem">
+    <img src="./assets/logos/nav.svg" alt="Nav" class="h-8" />
+    <img src="./assets/logos/ssb.svg" alt="SSB" class="h-8" />
+    <img src="./assets/logos/ldir.svg" alt="Landbruksdirektoratet" class="h-9" />
+    <img src="./assets/logos/atil.svg" alt="Arbeidstilsynet" class="h-8" />
+    <img src="./assets/logos/ksdigital.png" alt="KS Digital" class="h-6" />
+    <img src="./assets/logos/novari.svg" alt="Novari" class="h-5" />
   </div>
   <p class="anim-item text-center">Seks virksomheter i produksjon. Det som bygges for én, får alle.</p>
 </div>

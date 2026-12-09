@@ -7,14 +7,14 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege: PR jobs read only; deploy alone may write to Pages.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# PR runs get one group per ref and replace each other; only deploy shares «pages».
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -46,8 +46,45 @@ jobs:
       - name: Test check scripts
         run: pnpm test:scripts
 
+  layout:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 'lts/*'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      # Uses the Chrome preinstalled on ubuntu-latest; no extra download.
+      - name: Test the layout check
+        run: CHROME=/usr/bin/google-chrome pnpm test:layout-check
+
+      - name: Layout check of changed decks
+        run: CHROME=/usr/bin/google-chrome BASE_REF=origin/${{ github.base_ref }} pnpm layout:check -o shots
+
+      - name: Upload click-state screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: click-state-shots
+          path: shots
+          if-no-files-found: ignore
+
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -85,11 +122,17 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request'
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     needs: [check, build]
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     name: Deploy
     steps:
       - name: Deploy to GitHub Pages
