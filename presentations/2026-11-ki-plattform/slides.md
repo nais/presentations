@@ -953,7 +953,7 @@ clicks: 4
       <template v-if="$clicks === 3">
         <div class="fl-head"><h4>Agentprofiler som venter på tilgang</h4></div>
         <div class="fl-card w"><b>skjema-utkast fra team skjema</b>
-          <p>Sendt inn av Ola Nordmann. Ber om <code>lagre_prototype</code> (Skrive).</p>
+          <p>Sendt inn av team skjema. Ber om <code>lagre_prototype</code> (Skrive).</p>
           <p class="fl-why">Hvem kan godkjenne: aksel, teamet bak aksel-mcp.</p>
           <div class="fl-btns"><u>Godkjenn</u></div>
         </div>
