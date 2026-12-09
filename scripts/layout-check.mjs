@@ -151,7 +151,18 @@ const hash = /^routerMode:\s*hash/m.test(
   ? "#/"
   : "";
 
-async function open(n, clicks) {
+async function open(n, clicks, tries = 3) {
+  try {
+    await openOnce(n, clicks);
+  } catch (e) {
+    // Vite can reload the page while it optimises deps on first load.
+    if (tries > 1 && /navigated or closed/.test(e.message))
+      return open(n, clicks, tries - 1);
+    throw e;
+  }
+}
+
+async function openOnce(n, clicks) {
   await send("Page.navigate", {
     url: `http://localhost:${port}/${hash}${n}?clicks=${clicks}`,
   });
