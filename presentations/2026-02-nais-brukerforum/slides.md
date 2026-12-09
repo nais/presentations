@@ -312,48 +312,48 @@ layout: default
 
 ::default::
 <div class="flex justify-center mt-2">
-  <div class="flex flex-col items-center gap-5" style="max-width: 900px; width: 100%;">
+  <div class="flex flex-col items-center gap-3" style="max-width: 900px; width: 100%;">
     <div class="flex items-center gap-4 w-full">
-      <div class="nais-card flex items-center gap-4 px-5 py-4 flex-1" style="border-left: 4px solid var(--nais-accent);">
+      <div class="nais-card flex items-center gap-4 px-5 py-3 flex-1" style="border-left: 4px solid var(--nais-accent);">
         <div class="icon-badge accent" style="width: 2.5rem; height: 2.5rem; flex-shrink: 0;">
           <span class="i-carbon-data-base text-lg"></span>
         </div>
         <div>
-          <h3 class="text-sm font-bold">Team-prosjekt</h3>
+          <h3 class="text-sm font-bold" style="font-size: 1.05rem;">Team-prosjekt</h3>
           <p class="text-xs" style="color: var(--nais-text-secondary);">pgaudit-logger lagres i teamets GCP-prosjekt med 30 dagers default-retensjon</p>
         </div>
       </div>
       <div class="i-carbon-arrow-right text-2xl" style="color: var(--nais-accent); flex-shrink: 0;"></div>
-      <div class="nais-card flex items-center gap-4 px-5 py-4 flex-1" style="border-left: 4px solid #3b82f6;">
+      <div class="nais-card flex items-center gap-4 px-5 py-3 flex-1" style="border-left: 4px solid #3b82f6;">
         <div class="icon-badge blue" style="width: 2.5rem; height: 2.5rem; flex-shrink: 0;">
           <span class="i-carbon-cloud-logging text-lg"></span>
         </div>
         <div>
-          <h3 class="text-sm font-bold">Nais Audit Logs</h3>
+          <h3 class="text-sm font-bold" style="font-size: 1.05rem;">Nais Audit Logs</h3>
           <p class="text-xs" style="color: var(--nais-text-secondary);">Overføres til sentralt audit-prosjekt — én bucket per team med 365 dagers retensjon</p>
         </div>
       </div>
     </div>
     <div class="grid grid-cols-3 gap-4 w-full">
-      <div class="nais-card flex flex-col items-center text-center gap-2 px-4 py-4">
+      <div class="nais-card flex flex-col items-center text-center gap-1 px-4 py-3">
         <div class="icon-badge green" style="width: 2.25rem; height: 2.25rem;">
           <span class="i-carbon-settings-adjust text-lg"></span>
         </div>
-        <h3 class="text-sm font-bold">1. Aktiver database-flagg</h3>
+        <h3 class="text-sm font-bold" style="font-size: 1.05rem;">1. Aktiver database-flagg</h3>
         <p class="text-xs" style="color: var(--nais-text-secondary);">Sett <code>cloudsql.enable_pgaudit</code> og <code>pgaudit.log</code> i nais-spec</p>
       </div>
-      <div class="nais-card flex flex-col items-center text-center gap-2 px-4 py-4">
+      <div class="nais-card flex flex-col items-center text-center gap-1 px-4 py-3">
         <div class="icon-badge purple" style="width: 2.25rem; height: 2.25rem;">
           <span class="i-carbon-terminal text-lg"></span>
         </div>
-        <h3 class="text-sm font-bold">2. Kjør nais CLI</h3>
+        <h3 class="text-sm font-bold" style="font-size: 1.05rem;">2. Kjør nais CLI</h3>
         <p class="text-xs" style="color: var(--nais-text-secondary);"><code>nais postgres enable-audit</code> oppretter pgaudit-extension og konfigurerer databasen</p>
       </div>
-      <div class="nais-card flex flex-col items-center text-center gap-2 px-4 py-4">
+      <div class="nais-card flex flex-col items-center text-center gap-1 px-4 py-3">
         <div class="icon-badge amber" style="width: 2.25rem; height: 2.25rem;">
           <span class="i-carbon-locked text-lg"></span>
         </div>
-        <h3 class="text-sm font-bold">Tilgang til logger</h3>
+        <h3 class="text-sm font-bold" style="font-size: 1.05rem;">Tilgang til logger</h3>
         <p class="text-xs" style="color: var(--nais-text-secondary);">Hvert team har tilgang til sine audit-logger — retensjon kan tilpasses</p>
       </div>
     </div>
@@ -362,6 +362,13 @@ layout: default
     </div>
   </div>
 </div>
+
+<style>
+.nais-card p {
+  line-height: 1.35;
+  margin: 0;
+}
+</style>
 
 ---
 layout: default
@@ -563,7 +570,7 @@ layout: default
     </div>
     <div class="flex flex-col gap-4">
       <div style="border-radius: 8px; overflow: hidden; border: 1px solid var(--nais-border);">
-        <img src="/images/26-02-nais-cli.png" alt="Nais CLI i aksjon" style="width: 100%; display: block;" />
+        <img src="/images/26-02-nais-cli.png" alt="Nais CLI i aksjon" style="width: 100%; max-height: 21rem; object-fit: contain; display: block;" />
       </div>
     </div>
   </div>

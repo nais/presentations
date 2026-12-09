@@ -31,3 +31,20 @@ layout: default
 
 ::default::
 <div style="position: relative; left: -400px; width: 200px; height: 40px; background: #f99">Off the edge</div>
+
+---
+layout: default
+---
+
+::header::
+<h1>Box covers the footer</h1>
+
+::default::
+<div style="position: fixed; left: 0; right: 0; bottom: 0; height: 4rem; background: #fff; z-index: 5">Cover</div>
+
+<style>
+/* Content stacked above the footer, as when a figure overlaps it. */
+:global(.default-content) {
+  z-index: 3;
+}
+</style>
