@@ -220,7 +220,7 @@ layout: default
       <strong>Aksel Studio</strong>
       <span class="on">Søknadsskjema</span>
       <span>Konsepter</span>
-      <span class="km-login">Ola N. <b class="pin a-fade" style="--d: 0.9s">1</b></span>
+      <span class="km-login">Designer <b class="pin a-fade" style="--d: 0.9s">1</b></span>
     </div>
     <div class="ch">
       <div class="ch-case">
@@ -244,10 +244,10 @@ layout: default
     <div class="tip-fleet a-rise" style="--d: 0.9s">
       <div class="tip-fleet-head"><img src="/icons/fleet/nav-fleet.svg?v=8" alt="" /><strong>nav-fleet</strong><em>felles for alle team</em></div>
       <ol>
-        <li class="a-rise" style="--d: 0.9s"><b class="pin">1</b><span>Handler på vegne av Ola</span><code>fleet-gateway</code></li>
+        <li class="a-rise" style="--d: 0.9s"><b class="pin">1</b><span>Handler på vegne av designeren</span><code>fleet-gateway</code></li>
         <li class="a-rise" style="--d: 1.2s"><b class="pin">2</b><span>Bare verktøy agenten har lov til</span><code>fleet-control</code></li>
         <li class="a-rise" style="--d: 1.5s"><b class="pin">3</b><span>Bygger isolert, uten nøkler</span><code>fleet-runtime</code></li>
-        <li class="a-rise" style="--d: 1.8s"><b class="pin">4</b><span>Ingen bestilling uten ja fra Ola</span><code>appen</code></li>
+        <li class="a-rise" style="--d: 1.8s"><b class="pin">4</b><span>Ingen bestilling uten ja fra designeren</span><code>appen</code></li>
         <li class="a-rise" style="--d: 2.1s"><b class="pin">5</b><span>Revisjon og kostnad per steg</span><code>fleet-radar</code></li>
       </ol>
     </div>
@@ -261,7 +261,7 @@ layout: default
 
 <!--
 - Svar på spørsmålet «er ikke dette bare en chat på en side?». Chatvinduet er enkelt. Det som gjør det trygt å sette i produksjon, ligger under vannlinjen
-- Eksemplet er Aksel Studio, der designere lager prototyper med KI. Navnet Ola og konseptet er oppdiktet. Flyttingen til Fleet er et forslag
+- Eksemplet er Aksel Studio, der designere lager prototyper med KI. Konseptet er oppdiktet. Flyttingen til Fleet er et forslag
 - Gå gjennom punktene i rekkefølge. Hvert nummer i chatten svarer til en byggekloss
 - Punkt 1: fleet-gateway vet hvem brukeren er og hvilken agent som spør, og bytter til et token per verktøy
 - Punkt 2: fleet-control har agentprofilen. Den sier hvilke verktøy agenten får bruke. Rettighetene er snittet av det brukeren, MCP-serveren og agenten har lov til
@@ -270,7 +270,7 @@ layout: default
 - Ja/Nei i chatten bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
 - Punkt 5: fleet-radar viser revisjonen av hvert kall med bruker og agent, og bruken per team og agent
 - Data: bare åpne og interne data og syntetiske testdata. Data om Navs brukere er aldri tillatt i Fleet
-- Overgang: «Hva skjer egentlig under vannlinjen når Ola trykker enter?»
+- Overgang: «Hva skjer egentlig under vannlinjen når designeren trykker enter?»
 -->
 
 ---
@@ -282,14 +282,14 @@ layout: default
 <p class="subtitle">Ett spørsmål, fem steg under vannlinjen</p>
 
 ::default::
-<svg class="dg seq" viewBox="0 0 880 340" role="img" aria-label="Sekvensdiagram i fem steg. 1: Ola spør i Aksel Studio, og appen starter en økt i fleet-runtime. 2: Agenten spør teamets egen modell, og nøkkelen legges på utenfor sandkassen. 3: Agenten søker etter testpersoner i Dolly gjennom fleet-gateway, og fleet-control sjekker at agenten har lov. 4: Agenten foreslår å bestille en testperson, og Ola sier ja i appen. 5: Agenten bestiller gjennom fleet-gateway, som sjekker godkjenningen, og økten avsluttes med et artefakt. Nederst viser fleet-radar én revisjonslinje per steg.">
+<svg class="dg seq" viewBox="0 0 880 340" role="img" aria-label="Sekvensdiagram i fem steg. 1: Designeren spør i Aksel Studio, og appen starter en økt i fleet-runtime. 2: Agenten spør teamets egen modell, og nøkkelen legges på utenfor sandkassen. 3: Agenten søker etter testpersoner i Dolly gjennom fleet-gateway, og fleet-control sjekker at agenten har lov. 4: Agenten foreslår å bestille en testperson, og designeren sier ja i appen. 5: Agenten bestiller gjennom fleet-gateway, som sjekker godkjenningen, og økten avsluttes med et artefakt. Nederst viser fleet-radar én revisjonslinje per steg.">
   <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
-  <rect x="15.0" y="0" width="110" height="44" rx="8" class="b"/><text x="70" y="19" class="t" text-anchor="middle">Ola i appen</text><text x="70" y="36" class="s" text-anchor="middle">Aksel Studio</text><line x1="70" y1="44" x2="70" y2="284" class="life"/><rect x="215.0" y="0" width="150" height="44" rx="8" class="p"/><text x="290" y="19" class="t" text-anchor="middle">Agent</text><text x="290" y="36" class="s" text-anchor="middle">fleet-runtime</text><line x1="290" y1="44" x2="290" y2="284" class="life"/><rect x="425.0" y="0" width="150" height="44" rx="8" class="p"/><text x="500" y="19" class="t" text-anchor="middle">fleet-gateway</text><text x="500" y="36" class="s" text-anchor="middle">sjekker verktøykall</text><line x1="500" y1="44" x2="500" y2="284" class="life"/><rect x="635.0" y="0" width="110" height="44" rx="8" class="b"/><text x="690" y="19" class="t" text-anchor="middle">Modell</text><text x="690" y="36" class="s" text-anchor="middle">teamets egen</text><line x1="690" y1="44" x2="690" y2="284" class="life"/><rect x="760.0" y="0" width="110" height="44" rx="8" class="b"/><text x="815" y="19" class="t" text-anchor="middle">Verktøy</text><text x="815" y="36" class="s" text-anchor="middle">Dolly</text><line x1="815" y1="44" x2="815" y2="284" class="life"/>
+  <rect x="15.0" y="0" width="110" height="44" rx="8" class="b"/><text x="70" y="19" class="t" text-anchor="middle">Designer</text><text x="70" y="36" class="s" text-anchor="middle">Aksel Studio</text><line x1="70" y1="44" x2="70" y2="284" class="life"/><rect x="215.0" y="0" width="150" height="44" rx="8" class="p"/><text x="290" y="19" class="t" text-anchor="middle">Agent</text><text x="290" y="36" class="s" text-anchor="middle">fleet-runtime</text><line x1="290" y1="44" x2="290" y2="284" class="life"/><rect x="425.0" y="0" width="150" height="44" rx="8" class="p"/><text x="500" y="19" class="t" text-anchor="middle">fleet-gateway</text><text x="500" y="36" class="s" text-anchor="middle">sjekker verktøykall</text><line x1="500" y1="44" x2="500" y2="284" class="life"/><rect x="635.0" y="0" width="110" height="44" rx="8" class="b"/><text x="690" y="19" class="t" text-anchor="middle">Modell</text><text x="690" y="36" class="s" text-anchor="middle">teamets egen</text><line x1="690" y1="44" x2="690" y2="284" class="life"/><rect x="760.0" y="0" width="110" height="44" rx="8" class="b"/><text x="815" y="19" class="t" text-anchor="middle">Verktøy</text><text x="815" y="36" class="s" text-anchor="middle">Dolly</text><line x1="815" y1="44" x2="815" y2="284" class="life"/>
   <rect x="0" y="292" width="880" height="46" rx="8" class="n"/><text x="10" y="302" class="s rad">revisjon i fleet-radar</text>
-  <g v-click><line x1="70" y1="74" x2="282" y2="74" class="a" marker-end="url(#ar9)"/><text x="190" y="68" class="s" text-anchor="middle">Start økt (økt-API)</text><rect x="47" y="59" width="18" height="18" rx="4" class="pn"/><text x="56" y="71.5" class="pnt" text-anchor="middle">1</text><rect x="282" y="64" width="16" height="200" rx="3" class="sbx"/><text x="276" y="100" class="s sbt" text-anchor="end">sandkasse for økten</text><g><g class="lg"><rect x="18" y="306" width="132" height="24" rx="5"/><text x="84" y="322" text-anchor="middle">1 · Ola · start</text></g></g></g>
+  <g v-click><line x1="70" y1="74" x2="282" y2="74" class="a" marker-end="url(#ar9)"/><text x="190" y="68" class="s" text-anchor="middle">Start økt (økt-API)</text><rect x="47" y="59" width="18" height="18" rx="4" class="pn"/><text x="56" y="71.5" class="pnt" text-anchor="middle">1</text><rect x="282" y="64" width="16" height="200" rx="3" class="sbx"/><text x="276" y="100" class="s sbt" text-anchor="end">sandkasse for økten</text><g><g class="lg"><rect x="18" y="306" width="132" height="24" rx="5"/><text x="84" y="322" text-anchor="middle">1 · start</text></g></g></g>
   <g v-click><line x1="298" y1="112" x2="690" y2="112" class="a" marker-end="url(#ar9)"/><text x="400" y="106" class="s" text-anchor="middle">Lag skjemaet</text><rect x="307" y="87" width="18" height="18" rx="4" class="pn"/><text x="316" y="99.5" class="pnt" text-anchor="middle">2</text><text x="560" y="126" class="s gwt" text-anchor="middle">nøkkelen legges på utenfor sandkassen</text><line x1="690" y1="140" x2="300" y2="140" class="a ret" marker-end="url(#ar9)"/><g class="lg"><rect x="162" y="306" width="132" height="24" rx="5"/><text x="228" y="322" text-anchor="middle">2 · modell · ok</text></g></g>
   <g v-click><line x1="298" y1="168" x2="815" y2="168" class="a" marker-end="url(#ar9)"/><circle cx="500" cy="168" r="4.5" class="gwd"/><text x="400" y="162" class="s" text-anchor="middle">Finn testpersoner</text><rect x="307" y="143" width="18" height="18" rx="4" class="pn"/><text x="316" y="155.5" class="pnt" text-anchor="middle">3</text><g class="chk"><rect x="410" y="174" width="180" height="20" rx="10"/><text x="500" y="188" text-anchor="middle">fleet-control: agenten har lov ✓</text></g><line x1="815" y1="206" x2="300" y2="206" class="a ret" marker-end="url(#ar9)"/><text x="720" y="200" class="s" text-anchor="middle">ingen passer</text><g class="lg"><rect x="306" y="306" width="132" height="24" rx="5"/><text x="372" y="322" text-anchor="middle">3 · lesing · ok</text></g></g>
-  <g v-click><line x1="282" y1="232" x2="70" y2="232" class="a ret" marker-end="url(#ar9)"/><text x="180" y="226" class="s" text-anchor="middle">Bestille testperson?</text><rect x="77" y="207" width="18" height="18" rx="4" class="pn"/><text x="86" y="219.5" class="pnt" text-anchor="middle">4</text><g class="chk"><rect x="20" y="240" width="200" height="20" rx="10"/><text x="120" y="254" text-anchor="middle">Ola sier ja i appen ✓</text></g><g class="lg"><rect x="450" y="306" width="132" height="24" rx="5"/><text x="516" y="322" text-anchor="middle">4 · godkjent</text></g></g>
+  <g v-click><line x1="282" y1="232" x2="70" y2="232" class="a ret" marker-end="url(#ar9)"/><text x="180" y="226" class="s" text-anchor="middle">Bestille testperson?</text><rect x="77" y="207" width="18" height="18" rx="4" class="pn"/><text x="86" y="219.5" class="pnt" text-anchor="middle">4</text><g class="chk"><rect x="20" y="240" width="200" height="20" rx="10"/><text x="120" y="254" text-anchor="middle">designeren sier ja i appen ✓</text></g><g class="lg"><rect x="450" y="306" width="132" height="24" rx="5"/><text x="516" y="322" text-anchor="middle">4 · godkjent</text></g></g>
   <g v-click><line x1="298" y1="258" x2="815" y2="258" class="a" marker-end="url(#ar9)"/><circle cx="500" cy="258" r="4.5" class="gwd"/><text x="580" y="252" class="s" text-anchor="middle">Bestill testperson</text><rect x="307" y="233" width="18" height="18" rx="4" class="pn"/><text x="316" y="245.5" class="pnt" text-anchor="middle">5</text><text x="290" y="280" class="s" text-anchor="middle">økten avsluttes, resultat som artefakt</text><g class="chk"><rect x="420" y="264" width="160" height="20" rx="10"/><text x="500" y="278" text-anchor="middle">fleet-gateway: godkjent ✓</text></g><g class="lg"><rect x="594" y="306" width="132" height="24" rx="5"/><text x="660" y="322" text-anchor="middle">5 · skriving · ok</text></g></g>
 </svg>
 
@@ -301,7 +301,7 @@ layout: default
 - 1: Aksel Studio starter en agentøkt gjennom økt-API-et i fleet-control og får en økt-ID. Økten kjører i en egen sandkasse i fleet-runtime
 - 2: Agenten spør teamets egen modell. Forslaget er å starte med Vertex AI i teamets eget GCP-prosjekt. Modelltilgangen legges på utenfor sandkassen, så agenten ser aldri nøkkelen hvis modellen krever en
 - 3: Agenten søker i Dolly gjennom fleet-gateway. fleet-control sier hva agentprofilen har lov til. Dolly lager bare syntetiske testpersoner
-- 4: Å bestille er skriving. Appen spør Ola, og økten venter. At økten kan pause og spørre via appen, er utenfor fase 1
+- 4: Å bestille er skriving. Appen spør designeren, og økten venter. At økten kan pause og spørre via appen, er utenfor fase 1
 - Ja/Nei i appen bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
 - 5: Bestillingen går gjennom fleet-gateway, som sjekker godkjenningen. Økten avsluttes, og resultatet kommer som et artefakt
 - Nederst: fleet-radar viser én revisjonslinje per steg, med bruker, agent, verktøy, utfall og trace-ID
@@ -566,7 +566,7 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">fleet-runtime kjører i vårt eget GKE-cluster</h1>
-<p class="subtitle">Agentene kjører for seg selv, adskilt fra Navs apper <span class="chip amber align-middle ml-2">på pause</span></p>
+<p class="subtitle">Agentene kjører for seg selv, adskilt fra Navs apper <span class="chip amber align-middle ml-2">senere</span></p>
 
 ::default::
 <div class="rt4">
@@ -611,7 +611,7 @@ layout: default
 - Nettverket: fleet-control kjører på Nais. Trafikk mellom fleet-control og fleet-runtime går gjennom en offentlig ingress som bare tar imot maskin-til-maskin-kall. fleet-runtime henter kommandoer fra fleet-control, så fleet-control trenger ikke å nå inn i clusteret
 - Dokumenterte alternativer, ikke valgt: Pub/Sub som kø mellom dem, et WireGuard-mesh (bare hvis vi drifter det selv) og peering via et nettverkshub
 - Vi eier hele clusteret: oppgradering, hendelser og kapasitet. Det står under åpne spørsmål
-- Status: runtime er på pause. Runtime, cluster og MCP-piloten venter til kontrollplanet og deploy er ferdige. Valg av sandkasseløsning venter på utprøvingen, så sier produkteieren ja eller nei
+- Status: runtime, cluster og MCP-piloten venter til kontrollplanet og deploy er ferdige. Valg av sandkasseløsning venter på utprøvingen, så sier produkteieren ja eller nei
 - Harness er programmet som styrer agenten i sandkassen. Vi bruker to: OpenAI Agents SDK for agentøkter fra apper og OpenCode for kodearbeid. Begge kobles til på samme måte, så Fleet behandler dem likt. Forhåndsvalg nå; teamets egen harness senere, når den består konformitetstestene. Reglene ligger utenfor harnessen
 - Sandkasse: ett felles image som tilpasses automatisk fra byggefilene. Registre: Nais-appene i Nais GAR, imagene for clusteret i et privat Artifact Registry
 - Overgang: «Hvordan går et verktøykall fra agenten til MCP-serveren?»
@@ -1004,7 +1004,7 @@ layout: default
   <div class="ap-card" style="grid-area: b"><b>Verktøy</b><p>Hvilke MCP-servere og hvilke verktøy.</p></div>
   <div class="ap-card" style="grid-area: c"><b>Risiko</b><p>Høyeste risiko: lese, foreslå eller skrive.</p></div>
   <div class="ap-card" style="grid-area: d"><b>Kvote</b><p>Kall per minutt og samtidige kall.</p></div>
-  <div class="ap-card" style="grid-area: e"><b>Hvem godkjenner</b><p>En i teamet endrer selv. Team copilot for «På vegne av team». Andre teams MCP-server: det teamet.</p></div>
+  <div class="ap-card" style="grid-area: e"><b>Hvem godkjenner</b><p>En i teamet endrer selv. Team copilot godkjenner ny eller utvidet MCP-server, ny app og «På vegne av team». Andre teams MCP-server: det teamet. Ingen godkjenner egen endring.</p></div>
 </div>
 <p class="footnote tight">fleet-gateway sjekker profilen ved hvert verktøykall, og bare gatewayen slipper inn til MCP-serverne.</p>
 
@@ -1187,7 +1187,7 @@ clicks: 1
 
 ```http
 POST /apis/fleet.nav.no/v1alpha1/namespaces/aksel/agentsessions
-Authorization: Bearer <OBO-token for Ola, aud fleet-control>
+Authorization: Bearer <OBO-token for designeren, aud fleet-control>
 
 {"kind": "AgentSession",
  "metadata": {"name": "designokt-7"},
@@ -1216,11 +1216,11 @@ Authorization: Bearer <OBO-token for Ola, aud fleet-control>
 </style>
 
 <!--
-- 1: Ola er logget inn i Aksel Studio. studio-api bytter Olas token (OBO) til et token for fleet-control
+- 1: Designeren er logget inn i Aksel Studio. studio-api bytter designerens token (OBO) til et token for fleet-control
 - 2: studio-api sender POST med profilen og første melding, og kan sette en tittel. Idempotency-Key på denne ruten kommer. Vedlegg støttes ikke ennå
 - 3: fleet-control sjekker App-tilgangen og at profilen er publisert. Så bytter fleet-control tokenet videre til fleet-gateway og lagrer det kryptert på kjøringen. Tokenet lever aldri lenger enn kjøringen
 - Klikk: svaret er økten med status Running (en kjøring er i kø eller går). Svaret har også createdBy (personen) og orderer (appen). Navnet er unikt i namespacet; et navn som finnes, gir 409
-- API-et for økter finnes i fleet-control. Selve kjøringen i fleet-runtime kommer: runtime er satt på pause
+- API-et for økter finnes i fleet-control. Selve kjøringen i fleet-runtime kommer: runtime venter
 - Overgang: «Appen åpner så strømmen til chatten.»
 -->
 
@@ -1280,7 +1280,7 @@ data: {"type": "run.finished",
 - Stopp-årsaker for kjøringen: Interrupted, DeadlineExceeded, BudgetExceeded, KillSwitch, SandboxRejected, HarnessError, TokenUnavailable. En kjøring prøves aldri på nytt; brukeren sender en ny melding
 - Pause lukker ikke økten; den blir Idle, og nye meldinger gir 503 til Pause er av. Økten lukkes med årsak: Completed, Cancelled, Killed, KillSwitch, IdleExpired, LifetimeExpired, BudgetExceeded, ProfileRevoked, ProfileChanged. Avbryt (interruption) og avslutt (termination) finnes i fleet-control i dag
 - Tekst og verktøykall fra agenten kommer når runtime tas opp igjen
-- Overgang: «Hva skjer når Ola svarer, eller agenten vil skrive?»
+- Overgang: «Hva skjer når designeren svarer, eller agenten vil skrive?»
 -->
 
 ---
@@ -1290,7 +1290,7 @@ clicks: 4
 
 ::header::
 <h1 class="text-3xl font-bold">Godkjenning skjer i appen</h1>
-<p class="subtitle">Agenten spør, Ola svarer i Aksel Studio <span class="chip amber align-middle ml-2">godkjenning kommer</span></p>
+<p class="subtitle">Agenten spør, designeren svarer i Aksel Studio <span class="chip amber align-middle ml-2">godkjenning kommer</span></p>
 
 ::default::
 <div class="ga">
@@ -1309,8 +1309,8 @@ clicks: 4
 <ol class="ga-flow">
   <li :class="{ on: $clicks >= 0 }"><b>1</b><span>Agenten kaller et verktøy som skriver. fleet-gateway stopper kallet.</span></li>
   <li :class="{ on: $clicks >= 1 }"><b>2</b><span>Forespørselen kommer i strømmen. Studio viser den i chatten.</span></li>
-  <li :class="{ on: $clicks >= 2 }"><b>3</b><span>Ola trykker Godkjenn i Studio, aldri i /fleet.</span></li>
-  <li :class="{ on: $clicks >= 3 }"><b>4</b><span>Studio sender svaret med Olas ferske token og hashen av det som ble vist.</span></li>
+  <li :class="{ on: $clicks >= 2 }"><b>3</b><span>designeren trykker Godkjenn i Studio, aldri i /fleet.</span></li>
+  <li :class="{ on: $clicks >= 3 }"><b>4</b><span>Studio sender svaret med designerens ferske token og hashen av det som ble vist.</span></li>
   <li :class="{ on: $clicks >= 4 }"><b>5</b><span>En ny kjøring sender nøyaktig samme kall, én gang.</span></li>
 </ol>
 </div>
@@ -1346,7 +1346,7 @@ clicks: 4
 - Skrivekall (kommer): agenten kaller lagre_prototype. fleet-gateway stopper kallet og lager en forespørsel. Kjøringen avsluttes, og økten går til InputRequired. Ingen gateway lager forespørsler ennå
 - Studio viser verktøy, argumenter og hvem som spør i sitt eget grensesnitt. Argumentene hentes fra lista over inputrequests
 - Kallet er POST inputrequests/{id}/decision med decision og argumentsHash
-- Klikk: Ola godkjenner. studio-api sender beslutningen med Olas eget ferske token og hashen av argumentene, så Ola godkjenner nøyaktig det som ble vist
+- Klikk: Designeren godkjenner. studio-api sender beslutningen med designerens eget ferske token og hashen av argumentene, så designeren godkjenner nøyaktig det som ble vist
 - En ny kjøring sender det lagrede kallet, ikke modellen. Gatewayen slipper det gjennom én gang
 - «På vegne av person»: personen bak økten godkjenner. «På vegne av team»: et medlem av teamet, med eget token
 - Beslutnings-API-et finnes i fleet-control. At gatewayen stopper MCP-kall fra en kjøring, kommer
@@ -1383,7 +1383,7 @@ layout: default
     <li class="flex flex-col items-center gap-2 !m-0 !leading-normal">
       <div class="mb-2 h-4 w-full bg-slate-200" aria-hidden="true"></div>
       <h3 class="!m-0 !text-base">fleet-runtime</h3>
-      <span class="chip amber">på pause</span>
+      <span class="chip amber">senere</span>
     </li>
     <li class="flex flex-col items-center gap-2 !m-0 !leading-normal">
       <div class="mb-2 h-4 w-full rounded-r-full bg-slate-200" aria-hidden="true"></div>
@@ -1399,7 +1399,7 @@ layout: default
 
 <!--
 - Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
-- Agentøkter: kontrollplanet kjører i dev. Git-deploy er satt opp i dev. Første ende-til-ende-test gjenstår. Runtime er på pause. Runtime, cluster og MCP-piloten venter til kontrollplanet og deploy er ferdige. Agentinngangen til MCP svarer McpUnavailable til hentingen av token er merget. Intern pilot skal gå i dev, prod-pilot først når klarkriteriene er oppfylt
+- Agentøkter: kontrollplanet kjører i dev. Git-deploy er satt opp i dev. Første ende-til-ende-test gjenstår. Runtime, cluster og MCP-piloten venter til kontrollplanet og deploy er ferdige. Agentinngangen til MCP svarer McpUnavailable til hentingen av token er merget. Intern pilot skal gå i dev, prod-pilot først når klarkriteriene er oppfylt
 - Kjører: MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret
 - Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner og hele Nav. Vi går videre først når vi har sett verdien i steget før
 - Fem faser, hver med krav før neste. Fasene kan overlappe. Fargene viser status; fyllgraden er ikke en måling, og vi har ingen datoer:
