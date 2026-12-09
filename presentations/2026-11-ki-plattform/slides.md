@@ -1128,20 +1128,20 @@ clicks: 2
   <div class="fl-grid repo-grid">
     <nav class="fl-side repo-tree">
       <small>aksel-studio</small>
-      <span class="dim">src/</span>
-      <span class="dim">package.json</span>
-      <span class="dim">.nais/app.yaml</span>
-      <small>.nais/fleet/</small>
-      <span :class="{ on: $clicks === 0 }">studio-designer.yaml</span>
-      <span :class="{ on: $clicks === 1 }">studio-api.yaml</span>
-      <small>.github/workflows/</small>
-      <span :class="{ on: $clicks >= 2 }">fleet.yaml</span>
+      <span class="dim"><i class="i-carbon-folder" /> src</span>
+      <span class="dim"><i class="i-carbon-document" /> package.json</span>
+      <span class="dim"><i class="i-carbon-document" /> .nais/app.yaml</span>
+      <span class="dir"><i class="i-carbon-folder-open" /> .nais/fleet</span>
+      <span class="f" :class="{ on: $clicks === 0 }"><i class="i-carbon-document" /> studio-designer.yaml</span>
+      <span class="f" :class="{ on: $clicks === 1 }"><i class="i-carbon-document" /> studio-api.yaml</span>
+      <span class="dir"><i class="i-carbon-folder-open" /> .github/workflows</span>
+      <span class="f" :class="{ on: $clicks >= 2 }"><i class="i-carbon-document" /> fleet.yaml</span>
     </nav>
     <main class="repo-file">
 <div v-if="$clicks === 0">
-<p class="repo-cap">Agentprofil: hva agenten får gjøre, på vegne av personen</p>
+<div class="gh-head"><b>studio-designer.yaml</b><small>YAML · 11 linjer</small></div>
 
-```yaml
+```yaml {lines:true}
 apiVersion: fleet.nav.no/v1alpha1
 kind: AgentProfile
 metadata: {name: studio-designer, namespace: aksel}
@@ -1157,9 +1157,9 @@ spec:
 
 </div>
 <div v-else-if="$clicks === 1">
-<p class="repo-cap">App-tilgang: appen studio-api får bruke profilen</p>
+<div class="gh-head"><b>studio-api.yaml</b><small>YAML · 7 linjer</small></div>
 
-```yaml
+```yaml {lines:true}
 apiVersion: fleet.nav.no/v1alpha1
 kind: WorkloadBinding
 metadata: {name: studio-api, namespace: aksel}
@@ -1171,9 +1171,9 @@ spec:
 
 </div>
 <div v-else>
-<p class="repo-cap">Deploy: én jobb, som nais/deploy</p>
+<div class="gh-head"><b>fleet.yaml</b><small>YAML · 5 linjer</small></div>
 
-```yaml
+```yaml {lines:true}
 jobs:
   fleet:
     uses: navikt/copilot/.github/workflows/fleet-deploy.yaml@v1
@@ -1185,7 +1185,7 @@ jobs:
     </main>
   </div>
 </BrowserWindow>
-<p class="footnote tight">PR gir prøvekjøring · main publiserer</p>
+<p class="footnote tight">PR: plan (hva endres) · main: apply</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
@@ -1197,15 +1197,23 @@ jobs:
 .repo-tree { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; gap: 0.2rem !important; }
 .repo-tree .dim { color: #94a3b8; }
 .repo-file { padding: 0.9rem 1.1rem; }
-.repo-cap { font-size: 0.85rem !important; font-weight: 600; margin: 0 0 0.5rem 0 !important; color: #0f172a; }
-.repo-file pre { font-size: 0.78rem !important; line-height: 1.45 !important; margin: 0 !important; }
+.repo-tree span { display: flex; align-items: center; gap: 0.35rem; }
+.repo-tree .f { padding-left: 1.2rem; }
+.repo-tree .dir { color: #334155; }
+.repo-file { padding: 0 !important; }
+.gh-head { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 1rem; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+.gh-head b { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+.gh-head small { font-size: 0.72rem; color: #64748b; }
+.repo-file :deep(.slidev-code-wrapper), .repo-file :deep(pre), .repo-file pre { background: transparent !important; border-radius: 0 !important; margin: 0 !important; }
+.repo-file pre { font-size: 0.78rem !important; line-height: 1.5 !important; padding: 0.6rem 1rem !important; }
+.repo-file :deep(.line::before) { color: #94a3b8 !important; }
 </style>
 
 <!--
 - Nå går vi fra brukeren til utvikleren i Aksel Studio. Klikk gjennom de tre filene. Navnene (aksel, studio-api, aksel-mcp og verktøyene) er oppdiktet
 - Agentprofilen: «På vegne av person» (Delegated), hvilke MCP-servere og verktøy, høyeste risiko og kvote. Agenten kan aldri mer enn personen. En profil «På vegne av person» kan i dag bare få maxRisk: Read. Skriveverktøy som lagre_prototype kommer
 - App-tilgang knytter appen studio-api i Nais til profilen. fleet-control slår opp klient-ID-en selv; teamet skriver den ikke
-- Workflowen er én jobb med cluster: dev-gcp. En PR gir prøvekjøring med svaret i sjekken, main publiserer. Prod er stengt til vi åpner det
+- Workflowen er én jobb med cluster: dev-gcp. En PR viser planen, altså hva som endres, i sjekken. Main gjør apply. Prod er stengt til vi åpner det
 - En i teamet publiserer endringene alene, som i Nais. En ny app krever team copilot, og et annet teams MCP-server krever samtykke fra det teamet. Ingen godkjenner sin egen endring
 - Modell og budsjett per profil står ikke i profilen ennå. Budsjettet for en økt settes av Fleet
 - Overgang: «Når profilen er publisert, kan appen starte en agentøkt.»
@@ -1217,48 +1225,74 @@ clicks: 1
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Appen starter en agentøkt</h1>
-<p class="subtitle">Personens ferske token og én POST <span class="chip green align-middle ml-2">API bygget</span> <span class="chip amber align-middle">kjøring kommer</span></p>
+<h1 class="text-3xl font-bold">Next.js: appen starter en agentøkt</h1>
+<p class="subtitle">En route handler bytter token og kaller fleet-control</p>
 
 ::default::
-<div class="dev-one">
+<div class="nx">
+<div v-if="$clicks === 0">
+<p class="nx-h">Med fetch <span class="chip green">virker</span></p>
 
-```http
-POST /apis/fleet.nav.no/v1alpha1/namespaces/aksel/agentsessions
-Authorization: Bearer <OBO-token for designeren, aud fleet-control>
+```ts
+// app/api/okter/route.ts  (getToken og requestOboToken fra @navikt/oasis)
+const SESSIONS = '/apis/fleet.nav.no/v1alpha1/namespaces/aksel/agentsessions'
 
-{"kind": "AgentSession",
- "metadata": {"name": "designokt-7"},
- "spec": {"agentProfile": {"kind": "AgentProfile", "name": "studio-designer"},
-          "message": {"text": "Lag en prototype av skjemaet"}}}
+export async function POST(req: Request) {
+  const { navn, text } = await req.json()
+  const obo = await requestOboToken(getToken(req)!, FLEET_AUDIENCE)
+  const res = await fetch(FLEET + SESSIONS, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${obo.token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      kind: 'AgentSession', metadata: { name: navn },
+      spec: { agentProfile: { kind: 'AgentProfile', name: 'studio-designer' }, message: { text } },
+    }),
+  })
+  return Response.json(await res.json(), { status: res.status })
+}
 ```
 
-<div v-click>
+</div>
+<div v-else>
+<p class="nx-h">Samme kall med tynn klient <span class="chip amber">kommer</span></p>
 
-```http
-201 Created
-{"status": {"conditions": [{"type": "Running", "status": "True"}],
-            "runs": 1, "lastEventID": "1", "traceID": "…"}}
+```ts
+import { createSession, sendMessage, events, approve }
+  from '@navikt/fleet-client'
+
+const okt = await createSession({
+  profile: 'studio-designer',
+  text: 'Lag en prototype av skjemaet',
+})
+await sendMessage(okt, 'Gjør overskriften større')
+for await (const e of events(okt)) { /* … */ }
+await approve(okt, request)
 ```
 
 </div>
 </div>
-<p class="footnote tight">Nytt token ved hver handling. Fleet lagrer ingen refresh-token.</p>
+<p class="footnote tight">Vi lager ikke eget SDK. Vi gir en tynn klient, en Next.js-mal og Aksel-komponenter.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <style>
-.dev-one { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.8rem; }
-.dev-one pre { font-size: 0.8rem !important; line-height: 1.45 !important; margin: 0 !important; }
+.nx { max-width: 900px; margin: 0 auto; }
+.nx-h { font-weight: 600; font-size: 0.9rem; margin: 0 0 0.35rem 0 !important; }
+.nx pre { font-size: 0.7rem !important; line-height: 1.45 !important; margin: 0 !important; }
 </style>
 
 <!--
+- Next.js-appen har en route handler (BFF). Nettleseren snakker aldri med fleet-control
 - 1: Designeren er logget inn i Aksel Studio. studio-api bytter designerens token (OBO) til et token for fleet-control
 - 2: studio-api sender POST med profilen og første melding, og kan sette en tittel. Idempotency-Key på denne ruten kommer. Vedlegg støttes ikke ennå
 - 3: fleet-control sjekker App-tilgangen og at profilen er publisert. Så bytter fleet-control tokenet videre til fleet-gateway og lagrer det kryptert på kjøringen. Tokenet lever aldri lenger enn kjøringen
 - Klikk: svaret er økten med status Running (en kjøring er i kø eller går). Svaret har også createdBy (personen) og orderer (appen). Navnet er unikt i namespacet; et navn som finnes, gir 409
 - API-et for økter finnes i fleet-control. Selve kjøringen i fleet-runtime kommer: runtime venter
+- Klikk: samme kall med en tynn TypeScript-klient, @navikt/fleet-client: createSession, sendMessage, events() og approve. Den kommer (trinn 2), og navnene er et forslag
+- Vi lager ikke eget SDK eller agentrammeverk. Vi gir en tynn klient, en Next.js-mal og Aksel-komponenter
+- Kotlin og Ktor: samme kall, med strømmen som Flow<FleetEvent> (forslag)
+- Det enkle tilfellet: en app med et standard MCP-SDK kaller verktøy rett gjennom fleet-gateway, uten agentøkt
 - Overgang: «Appen åpner så strømmen til chatten.»
 -->
 
@@ -1268,46 +1302,53 @@ clicks: 1
 ---
 
 ::header::
-<h1 class="text-3xl font-bold">Strømmen tilbake til chatten</h1>
-<p class="subtitle">SSE med Last-Event-ID, så appen kan koble til igjen <span class="chip green align-middle ml-2">strøm bygget</span> <span class="chip amber align-middle">de fleste typer kommer</span></p>
+<h1 class="text-3xl font-bold">Next.js: chatten leser strømmen</h1>
+<p class="subtitle">Nettleseren går via route handleren, aldri rett til fleet-control <span class="chip green align-middle ml-2">strøm bygget</span></p>
 
 ::default::
-<div class="dev-two">
+<div class="nx2">
 <div>
 
-```http
-GET …/agentsessions/designokt-7/events
-Accept: text/event-stream
-Last-Event-ID: 41
-
-id: 42
-data: {"type": "message.completed", …}
-
-id: 43
-data: {"type": "run.finished",
-       "data": {"reason": "BudgetExceeded"}}
+```tsx
+'use client'
+const src = new EventSource(`/api/okter/${navn}/events`)
+src.onmessage = (m) => {
+  const e = JSON.parse(m.data)
+  if (e.type === 'message.completed') addMessage(e.data)
+  if (e.type === 'session.closed') setClosed(e.data.reason)
+}
 ```
 
 </div>
-<div v-click class="ev">
-  <p><b>Tekst</b> til chatten</p>
-  <p><b>Status:</b> Running (går), InputRequired (venter på svar), Idle (i ro)</p>
-  <p><b>Stopp:</b> vis årsaken fra hendelsen, ikke fra teksten agenten skriver</p>
-  <p class="ev-note">Bygget nå: message.completed og session.closed. Resten kommer.</p>
+<div v-click>
+
+```tsx
+<AgentChat messages={messages} onSend={send}>
+  {request && (
+    <ApprovalCard request={request}
+                  onApprove={approve} />
+  )}
+</AgentChat>
+```
+
+<p class="nx-note"><span class="chip amber">foreslått</span> Aksel-komponenter</p>
 </div>
 </div>
+<p class="footnote tight">Bygget nå: message.completed og session.closed. De andre hendelsestypene kommer.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <style>
-.dev-two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.75rem; max-width: 1050px; margin: 0 auto; align-items: center; }
-.dev-two pre { font-size: 0.8rem !important; line-height: 1.45 !important; margin: 0 !important; }
-.ev p { font-size: 1rem; margin: 0 0 0.9rem 0; line-height: 1.4; }
-.ev-note { color: #b45309; font-size: 0.85rem !important; }
+.nx2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.5rem; max-width: 1080px; margin: 0 auto; align-items: start; }
+.nx2 pre { font-size: 0.72rem !important; line-height: 1.5 !important; margin: 0 !important; }
+.nx-note { margin-top: 0.8rem !important; font-size: 0.9rem; }
 </style>
 
 <!--
+- Nettleseren leser strømmen gjennom route handleren, som videresender SSE fra fleet-control med brukerens token. EventSource sender Last-Event-ID selv ved gjenoppkobling
+- AgentChat og ApprovalCard er foreslåtte Aksel-komponenter
+- En ny melding mens en kjøring går eller en godkjenning venter, gir 409
 - Uten Accept: text/event-stream gir samme sti en JSON-side for apper som poller
 - Hver hendelse har en ID som bare vokser per økt. Hendelsene lagres før de sendes. Appen sender Last-Event-ID (eller ?after=) og får alt etter. Rammene er id: og data:, og typen står i JSON-en
 - Strømmen lukkes etter session.closed, når personens token går ut, og når tilgangen forsvinner. Appen kobler til med nytt token og siste ID. Ukjente typer ignoreres
