@@ -73,7 +73,7 @@ Overgang: «La oss se på fire agenter.»
 
 - Dette er en plan med gjeldende retning. Den er ikke låst, og eieren har sagt at ingenting er hugget i stein
 - Statusordene vi bruker: «finnes» og «kjører» er i drift, «under arbeid» bygges nå, «neste» er planlagt steg, «eksempel» viser en tenkt bruk, og «visjon» er retningen uten ferdig løsning
-- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, samspillet med Nais og Nada, fire moduler, fleet-runtime og flyten fra app til MCP-servere, med notater om registrering og første kall. 3) Tillit og praksis: revisjon, Aksel Studio før og etter Fleet, ansvar, selvbetjening i /fleet, godkjenning, tilgang og menneskelige beslutninger. 4) Fra utviklerens stol i Aksel Studio: oppsett i Git, start av en agentøkt, strømmen og godkjenning i appen. 5) Veien videre: status og veikart, seks spørsmål og avslutning.
+- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, samspillet med Nais og Nada, fire moduler, fleet-runtime og flyten fra app til MCP-servere, med notater om registrering og første kall. 3) Tillit og praksis: revisjon, Aksel Studio før og etter Fleet, ansvar, selvbetjening i /fleet, identiteter i et verktøykall, agentprofilen og menneskelige beslutninger. 4) Fra utviklerens stol i Aksel Studio: oppsett i Git, start av en agentøkt, strømmen og godkjenning i appen. 5) Veien videre: status og veikart, seks spørsmål og avslutning.
 - Status: lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - Navnet: nav-fleet, til daglig Fleet, på linje med Nais, Nada og Aksel. nav-pilot var én pilot. Fleet er en flåte i produksjon, og plattformen er flåtestyringen
 - Modulene er fire: fleet-gateway, fleet-control, fleet-runtime og fleet-radar for innsyn og revisjon. I tillegg kommer et offentlig register og MCP-servere som teamene eier
@@ -951,7 +951,58 @@ clicks: 4
 - Skills og MCP Apps: gatewayen blokkerer Skills og MCP Apps til de er godkjent. MCP Apps låses på digest, mens Skills alltid henter nyeste godkjente versjon
 - Innsyn og revisjon: i dag logger fleet-gateway hvert verktøykall med bruker, klient, verktøy og utfall. Neste steg er fleet-radar med fullt innsyn per agentøkt (hvem som spurte, fra hvilken app, hvilken agent og profil, hvert modell- og verktøykall, hvilke regler som ble sjekket, hvem som godkjente, én trace-ID gjennom hele økten). Teamet, eierne og revisorene ser det samme. Om innholdet i prompter og svar skal lagres, er ikke bestemt
 - Eierteamet kan fjerne tilgangen til en MCP-server uten godkjenning fra andre. Er feilen i koden, ruller teamet tilbake appen i Nais. Plattformteamet har Pause i fleet-gateway
-- Overgang: «Hva hindrer agenten i å bare gi seg selv tilgang?»
+- Overgang: «Men hvem er egentlig hvem når agenten kaller et verktøy?»
+-->
+
+---
+layout: default
+clicks: 5
+---
+
+::header::
+<h1 class="text-3xl font-bold">Hvem er hvem i et verktøykall</h1>
+<p class="subtitle">Hvert ledd viser hvem det er, og personens token blir i Fleet</p>
+
+::default::
+<ol class="idc" aria-label="Kjeden fra person til MCP-server">
+  <li :class="{ on: $clicks >= 1 }"><span class="i-carbon-user idc-ic" /><b>Person</b><p>OBO-token fra appen ved hver handling</p><span class="chip green">bygget</span></li>
+  <li :class="{ on: $clicks >= 2 }"><span class="i-carbon-application-web idc-ic" /><b>Appen som bestiller</b><p>Entra klient-ID med App-tilgang</p><span class="chip green">bygget</span></li>
+  <li :class="{ on: $clicks >= 3 }"><span class="i-carbon-container-software idc-ic" /><b>Kjøring</b><p>Egen identitet mot Fleets proxyer, aldri mot GitHub</p><span class="chip amber">kommer</span></li>
+  <li :class="{ on: $clicks >= 4 }"><span class="i-carbon-gateway idc-ic" /><b>fleet-gateway</b><p>Sjekker Tilgang og risiko ved hvert kall, feiler lukket</p><span class="chip green">bygget</span></li>
+  <li :class="{ on: $clicks >= 5 }"><span class="i-carbon-tool-kit idc-ic" /><b>Appen bak MCP-serveren</b><p>Ser personen og en signert header om at en agent kaller</p><span class="chip green">bygget</span></li>
+</ol>
+<div class="idc-foot">
+  <p><span class="chip amber">neste</span> «På vegne av team» med apptoken uten person. Ingen MCP før agentidentiteten er løst</p>
+  <p><span class="chip red">forslag</span> Én Entra-identitet per agentprofil</p>
+</div>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
+
+<style>
+.idc { list-style: none; margin: 0.6rem auto 0 !important; padding: 0 !important; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem; max-width: 1080px; }
+.idc li { position: relative; margin: 0 !important; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.35rem; padding: 0.9rem 0.6rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; opacity: 0.35; transition: opacity .4s, border-color .4s, box-shadow .4s; }
+.idc li.on { opacity: 1; border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.12); }
+.idc li:not(:last-child)::after { content: '→'; position: absolute; right: -0.85rem; top: 2.1rem; color: #94a3b8; font-size: 1.1rem; }
+.idc-ic { font-size: 1.8rem; color: #2563eb; }
+.idc .chip { margin-top: auto; }
+.idc b { font-size: 0.95rem; line-height: 1.25; }
+.idc p { margin: 0 !important; font-size: 0.8rem; line-height: 1.35; color: #334155; min-height: 3.3em; }
+.idc-foot { max-width: 1080px; margin: 1.3rem auto 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.idc-foot p { margin: 0 !important; font-size: 0.88rem; color: #334155; display: flex; align-items: center; gap: 0.6rem; }
+</style>
+
+<!--
+- Klikk gjennom kjeden ett ledd om gangen
+- Person: appen sender et ferskt OBO-token ved hver brukerhandling. Bare for «På vegne av person». Tilgangen er profilens Tilgang snittet med personens egen
+- Appen som bestiller: Entra klient-ID, koblet til profilen med App-tilgang. «På vegne av team» bruker apptokenet uten person, og teamet står ansvarlig. Det er neste steg, og i piloten bare lesing
+- Kjøring: sandkassen har sin egen runtime-identitet mot Fleets proxyer, aldri mot GitHub. Ingenting kjører ende til ende før runtime finnes
+- fleet-gateway sjekker profilens Tilgang og risiko ved hvert kall og feiler lukket
+- Mot MCP-serveren: headeren Fleet-Agent-Assertion, en kortlivet JWT signert av fleet-gateway (60 sekunder, med profil, profiltype og team). Agenten har ingen egen Entra-app. MCP-serveren ser både personen (OBO) og at det er et agentkall. For skriveverktøy godtas hver assertion bare én gang
+- Personens token forlater aldri fleet-control og fleet-gateway. Sandkassen ser det aldri. I fase 1 bare innenfor tokenets levetid, uten lagret refresh-token
+- Trafikklys: OBO, assertion, feiler lukket og agentinngangen er bygget i koden. Apptoken uten person og sertifikatbinding er neste. Én Entra-identitet per profil (Entra Agent ID) er et forslag, ikke besluttet
+- Besluttet: «På vegne av team» får ingen MCP før agentidentiteten er løst, og er bare lesing i piloten
+- Overgang: «Hva agenten får gjøre, står i agentprofilen.»
 -->
 
 ---
