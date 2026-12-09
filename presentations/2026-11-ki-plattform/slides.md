@@ -330,9 +330,9 @@ spec:
   principal: Delegated   # På vegne av person
   grants:
     - serverRef: {group: fleet.nav.no, kind: MCPServer,
-                  namespace: dolly, name: dolly}
-      allowedTools: [sok_person, bestill_person]
-      maxRisk: Write
+                  namespace: aksel, name: aksel-mcp}
+      allowedTools: [hent_komponent, sok_ikoner]
+      maxRisk: Read   # skriving kommer
   quota: {maxInFlight: 4, requestsPerMinute: 30}
 ```
 
@@ -372,7 +372,8 @@ jobs:
 </style>
 
 <!--
-- Nå går vi fra brukeren til utvikleren i Aksel Studio. Navnene (aksel, studio-api, dolly og verktøyene) er oppdiktet
+- Nå går vi fra brukeren til utvikleren i Aksel Studio. Navnene (aksel, studio-api, aksel-mcp og verktøyene) er oppdiktet
+- En profil «På vegne av person» kan i dag bare få maxRisk: Read. Skriveverktøy som lagre_prototype kommer
 - Agentprofilen sier hva agenten får gjøre: «På vegne av person» (Delegated), hvilke MCP-servere og verktøy, høyeste risiko og kvote. Agenten kan aldri mer enn personen
 - App-tilgang knytter appen studio-api i Nais til profilen. fleet-control slår opp klient-ID-en selv; teamet skriver den ikke
 - Workflowen er én jobb med cluster: dev-gcp. Prod er stengt til vi åpner det
@@ -396,7 +397,6 @@ layout: default
 ```http
 POST /apis/fleet.nav.no/v1alpha1/namespaces/aksel/agentsessions
 Authorization: Bearer <OBO-token for Ola, aud fleet-control>
-Idempotency-Key: 4b1d0c2e-…
 Content-Type: application/json
 
 {"apiVersion": "fleet.nav.no/v1alpha1",
@@ -442,9 +442,9 @@ HTTP/1.1 201 Created
 
 <!--
 - 1: Ola er logget inn i Aksel Studio. studio-api bytter Olas token (OBO) til et token for fleet-control
-- 2: studio-api sender POST med profilen og første melding. Idempotency-Key gjør at et nytt forsøk ikke lager to økter
+- 2: studio-api sender POST med profilen og første melding. Idempotency-Key på denne ruten kommer
 - 3: fleet-control sjekker App-tilgangen og at profilen er publisert. Så bytter fleet-control tokenet videre til fleet-gateway og lagrer det kryptert på kjøringen. Tokenet lever aldri lenger enn kjøringen
-- Svaret er økten med status «Jobber» (Running). Navnet er unikt i namespacet; et navn som finnes, gir 409
+- Svaret er økten med status Running (en kjøring er i kø eller går). Navnet er unikt i namespacet; et navn som finnes, gir 409
 - Vedlegg i meldingen støttes ikke ennå
 - API-et for økter finnes i fleet-control. Selve kjøringen i fleet-runtime kommer: runtime er satt på pause
 - Overgang: «Appen åpner så strømmen.»
@@ -456,7 +456,7 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Strømmen tilbake til chatten</h1>
-<p class="subtitle">SSE med Last-Event-ID. Appen kobler til igjen uten å miste noe <span class="chip green align-middle ml-2">strøm bygget</span> <span class="chip amber align-middle">innhold fra agenten kommer</span></p>
+<p class="subtitle">SSE med Last-Event-ID. Appen kobler til igjen uten å miste noe <span class="chip green align-middle ml-2">strøm bygget</span> <span class="chip amber align-middle">de fleste typer kommer</span></p>
 
 ::default::
 <div class="dev-grid">
@@ -472,11 +472,11 @@ data: {"type":"message.delta","source":"Harness",…}
 
 id: 43
 data: {"type":"tool.call.started","source":"Fleet",
-       "data":{"tool":"sok_person",…}}
+       "data":{"tool":"hent_komponent",…}}
 
 id: 44
 data: {"type":"input.requested",
-       "data":{"tool":"bestill_person",
+       "data":{"tool":"lagre_prototype",
                "argumentsHash":"9f2c…"}}
 ```
 
@@ -484,9 +484,10 @@ data: {"type":"input.requested",
 <div class="ev">
   <p><code>message.started</code> · <code>delta</code> · <code>completed</code><br>tekst til chatten</p>
   <p><code>tool.call.started</code> · <code>completed</code><br>verktøykall, fasit fra gatewayen</p>
-  <p><code>session.status</code> · <code>run.started</code> · <code>run.finished</code><br>Jobber, Venter på deg, I ro</p>
+  <p><code>session.status</code> · <code>run.started</code> · <code>run.finished</code><br>Running (går), InputRequired (venter på svar), Idle (i ro)</p>
   <p><code>input.requested</code> · <code>input.resolved</code><br>godkjenning av skrivekall</p>
   <p><code>artifact.created</code> · <code>usage</code> · <code>error</code> · <code>session.closed</code></p>
+  <p class="ev-note">Bygget nå: <code>message.completed</code> og <code>session.closed</code>. Resten kommer.</p>
 </div>
 </div>
 <p class="footnote tight">Ukjente typer ignoreres. Strømmen lukkes når tokenet går ut; appen kobler til med nytt token og siste ID.</p>
@@ -499,6 +500,7 @@ data: {"type":"input.requested",
 .dev-grid :deep(pre), .dev-grid pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 !important; }
 .ev p { font-size: 0.8rem; margin: 0 0 0.55rem 0; line-height: 1.35; }
 .ev code { font-size: 0.72rem; }
+.ev-note { color: #b45309; }
 </style>
 
 <!--
@@ -518,13 +520,13 @@ layout: default
 
 ::header::
 <h1 class="text-3xl font-bold">Ny melding og godkjenning i appen</h1>
-<p class="subtitle">Hver brukerhandling starter en ny kjøring i samme agentøkt <span class="chip green align-middle ml-2">API bygget</span> <span class="chip amber align-middle">MCP-kall kommer</span></p>
+<p class="subtitle">Hver brukerhandling starter en ny kjøring i samme agentøkt <span class="chip amber align-middle ml-2">godkjenning kommer</span></p>
 
 ::default::
 <div class="dev-grid">
 <div>
-<svg class="dg sq" viewBox="0 0 470 300" role="img" aria-label="Sekvens: Ola godkjenner i Aksel Studio. Agenten kaller bestill_person, fleet-gateway stopper kallet og lager en forespørsel. Studio viser den, Ola godkjenner, studio-api sender beslutningen med Olas ferske token, og en ny kjøring sender kallet til Dolly.">
-  <g class="lbl"><text x="40" y="16">Ola</text><text x="135" y="16">studio-api</text><text x="250" y="16">fleet-control</text><text x="345" y="16">gateway</text><text x="430" y="16">Dolly</text></g>
+<svg class="dg sq" viewBox="0 0 470 300" role="img" aria-label="Sekvens: Ola godkjenner i Aksel Studio. Agenten vil kalle lagre_prototype (kommer). fleet-gateway stopper kallet og lager en forespørsel. Studio viser den, Ola godkjenner, studio-api sender beslutningen med Olas ferske token, og en ny kjøring sender kallet til aksel-mcp.">
+  <g class="lbl"><text x="40" y="16">Ola</text><text x="135" y="16">studio-api</text><text x="250" y="16">fleet-control</text><text x="345" y="16">gateway</text><text x="430" y="16">aksel-mcp</text></g>
   <g class="life"><line x1="40" y1="24" x2="40" y2="295"/><line x1="135" y1="24" x2="135" y2="295"/><line x1="250" y1="24" x2="250" y2="295"/><line x1="345" y1="24" x2="345" y2="295"/><line x1="430" y1="24" x2="430" y2="295"/></g>
   <g class="m">
     <line x1="345" y1="48" x2="430" y2="48" class="x"/><text x="388" y="42">skrivekall</text>
@@ -546,7 +548,7 @@ POST …/designokt-7/messages
 {"text": "Gjør overskriften større"}
 
 → 202 Accepted  {"kind": "AgentRun", …}
-→ 409 RunInProgress  mens en kjøring går
+→ 409  mens en kjøring går eller en godkjenning venter
 ```
 
 ```http
@@ -575,9 +577,9 @@ Authorization: Bearer <ferskt OBO-token for Ola>
 </style>
 
 <!--
-- Mellom kjøringene kjører ingenting, og det finnes ikke noe token lagret. Økten er «I ro»
-- Ny melding: POST messages med ferskt token gir 202 og en ny kjøring. Mens en kjøring går, gir den 409
-- Skrivekall: agenten kaller bestill_person. fleet-gateway stopper kallet og lager en forespørsel. Kjøringen avsluttes, og økten går til «Venter på deg»
+- Mellom kjøringene kjører ingenting, og det finnes ikke noe token lagret. Økten er Idle
+- Ny melding: POST messages med ferskt token gir 202 og en ny kjøring. Mens en kjøring går (RunInProgress) eller en godkjenning venter (Conflict), gir den 409
+- Skrivekall (kommer): agenten kaller lagre_prototype. fleet-gateway stopper kallet og lager en forespørsel. Kjøringen avsluttes, og økten går til InputRequired. Ingen gateway lager forespørsler ennå
 - Studio viser verktøy, argumenter og hvem som spør i sitt eget grensesnitt. Hele argumentene hentes fra inputrequests
 - Ola godkjenner. studio-api sender beslutningen med Olas eget ferske token og hashen av argumentene, så Ola godkjenner nøyaktig det som ble vist
 - En ny kjøring sender det lagrede kallet, ikke modellen. Gatewayen slipper det gjennom én gang
@@ -616,8 +618,8 @@ data: {"type":"session.closed",
 
 </div>
 <div class="ev">
-  <p><b>Resultat:</b> tekst, filer (artefakter) og MCP-kall, som bestillingen i Dolly. En PR er én type.</p>
-  <p><b>Pause:</b> kjøringen stopper, og økten blir «I ro». Vis «Satt på pause» og prøv igjen senere.</p>
+  <p><b>Resultat:</b> tekst, filer (artefakter) og MCP-kall, som en lagret prototype. En PR er én type.</p>
+  <p><b>Pause:</b> kjøringen stopper, og økten blir Idle. Vis «Satt på pause» og prøv igjen senere.</p>
   <p><b>Budsjett eller frist:</b> kjøringen stopper med årsak. Vis årsaken og la brukeren sende en ny melding.</p>
   <p><b>Avsluttet:</b> økten er lukket for godt. Vis årsaken og tilby en ny økt.</p>
 </div>
