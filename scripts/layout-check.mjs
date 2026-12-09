@@ -226,22 +226,32 @@ setTimeout(() => {
   console.log(`${deck} ${where}: tidsavbrudd for hele dekket etter ${deckMs / 1000}s`);
   process.exit(1);
 }, deckMs).unref();
-const timed = (p, label) =>
+const timed = (p, label, ms = stepMs) =>
   Promise.race([
     p,
     new Promise((_, rej) =>
-      setTimeout(() => rej(Object.assign(new Error(label), { timeout: true })), stepMs),
+      setTimeout(() => rej(Object.assign(new Error(label), { timeout: true })), ms),
     ),
   ]);
+// The first load of a fresh server waits for Vite to optimise deps, and Vite can reload
+// the page meanwhile, which leaves an in-flight evaluate hanging. Give it more time and one retry.
+const firstMs = Number(process.env.FIRST_LOAD_TIMEOUT_MS || 60000);
 if (out) mkdirSync(out, { recursive: true });
 let total;
 try {
   where = "slide 1 klikk 0";
-  await timed(open(1, 0), where);
-  total = await timed(evaluate("window.__slidev__.nav.total"), where);
+  for (let tries = 2; ; tries--) {
+    try {
+      await timed(open(1, 0), where, firstMs);
+      total = await timed(evaluate("window.__slidev__.nav.total"), where);
+      break;
+    } catch (e) {
+      if (!e.timeout || tries <= 1) throw e;
+    }
+  }
 } catch (e) {
   if (!e.timeout) throw e;
-  console.log(`${deck} slide 1 klikk 0: tidsavbrudd etter ${stepMs / 1000}s`);
+  console.log(`${deck} slide 1 klikk 0: tidsavbrudd etter ${firstMs / 1000}s`);
   process.exit(1);
 }
 let failures = 0;

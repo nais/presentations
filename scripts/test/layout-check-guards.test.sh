@@ -8,7 +8,7 @@ export PATH="$PWD/$bin:$PATH"
 fail=0
 
 # 1) Timeout is a finding with deck, slide and click, and a non-zero exit.
-out=$(PORT=${PORT:-4995} SETTLE_MS=300 STEP_TIMEOUT_MS=5000 DECK_TIMEOUT_MS=60000 node scripts/layout-check.mjs scripts/test/fixture-hang) &&
+out=$(PORT=${PORT:-4995} SETTLE_MS=300 STEP_TIMEOUT_MS=5000 FIRST_LOAD_TIMEOUT_MS=5000 DECK_TIMEOUT_MS=60000 node scripts/layout-check.mjs scripts/test/fixture-hang) &&
   { echo "FAIL: check passed a slide that never settles"; fail=1; }
 echo "$out"
 echo "$out" | grep -q 'fixture-hang slide 1 klikk 0: tidsavbrudd etter 5s' ||
