@@ -266,7 +266,7 @@ layout: default
 - Punkt 1: fleet-gateway vet hvem brukeren er og hvilken agent som spør, og bytter til et token per verktøy
 - Punkt 2: fleet-control har agentprofilen. Den sier hvilke verktøy agenten får bruke. Rettighetene er snittet av det brukeren, MCP-serveren og agenten har lov til
 - Punkt 3: bygget kjører i fleet-runtime. Sandkassen er stengt for trafikk ut, og modellnøkler legges på utenfor sandkassen
-- Punkt 4: å bestille i Dolly er skriving. Appen spør brukeren, og jobben venter på svaret. At jobben kan pause og spørre, kommer etter fase 1
+- Punkt 4: å bestille i Dolly er skriving. Appen spør brukeren, og økten venter på svaret. At økten kan pause og spørre, kommer etter fase 1
 - Ja/Nei i chatten bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
 - Punkt 5: fleet-radar viser revisjonen av hvert kall med bruker og agent, og bruken per team og agent
 - Data: bare åpne og interne data og syntetiske testdata. Data om Navs brukere er aldri tillatt i Fleet
@@ -282,15 +282,15 @@ layout: default
 <p class="subtitle">Ett spørsmål, fem steg under vannlinjen <span class="chip amber align-middle ml-2">Eksempel · forslag</span></p>
 
 ::default::
-<svg class="dg seq" viewBox="0 0 880 340" role="img" aria-label="Sekvensdiagram i fem steg. 1: Ola spør i Aksel Studio, og appen starter en jobb i fleet-runtime. 2: Agenten spør teamets egen modell, og nøkkelen legges på utenfor sandkassen. 3: Agenten søker etter testpersoner i Dolly gjennom fleet-gateway, og fleet-control sjekker at agenten har lov. 4: Agenten foreslår å bestille en testperson, og Ola sier ja i appen. 5: Agenten bestiller gjennom fleet-gateway, som sjekker godkjenningen, og jobben avsluttes med et artefakt. Nederst viser fleet-radar én revisjonslinje per steg.">
+<svg class="dg seq" viewBox="0 0 880 340" role="img" aria-label="Sekvensdiagram i fem steg. 1: Ola spør i Aksel Studio, og appen starter en økt i fleet-runtime. 2: Agenten spør teamets egen modell, og nøkkelen legges på utenfor sandkassen. 3: Agenten søker etter testpersoner i Dolly gjennom fleet-gateway, og fleet-control sjekker at agenten har lov. 4: Agenten foreslår å bestille en testperson, og Ola sier ja i appen. 5: Agenten bestiller gjennom fleet-gateway, som sjekker godkjenningen, og økten avsluttes med et artefakt. Nederst viser fleet-radar én revisjonslinje per steg.">
   <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
   <rect x="15.0" y="0" width="110" height="44" rx="8" class="b"/><text x="70" y="19" class="t" text-anchor="middle">Ola i appen</text><text x="70" y="36" class="s" text-anchor="middle">Aksel Studio</text><line x1="70" y1="44" x2="70" y2="284" class="life"/><rect x="215.0" y="0" width="150" height="44" rx="8" class="p"/><text x="290" y="19" class="t" text-anchor="middle">Agent</text><text x="290" y="36" class="s" text-anchor="middle">fleet-runtime</text><line x1="290" y1="44" x2="290" y2="284" class="life"/><rect x="425.0" y="0" width="150" height="44" rx="8" class="p"/><text x="500" y="19" class="t" text-anchor="middle">fleet-gateway</text><text x="500" y="36" class="s" text-anchor="middle">sjekker verktøykall</text><line x1="500" y1="44" x2="500" y2="284" class="life"/><rect x="635.0" y="0" width="110" height="44" rx="8" class="b"/><text x="690" y="19" class="t" text-anchor="middle">Modell</text><text x="690" y="36" class="s" text-anchor="middle">teamets egen</text><line x1="690" y1="44" x2="690" y2="284" class="life"/><rect x="760.0" y="0" width="110" height="44" rx="8" class="b"/><text x="815" y="19" class="t" text-anchor="middle">Verktøy</text><text x="815" y="36" class="s" text-anchor="middle">Dolly</text><line x1="815" y1="44" x2="815" y2="284" class="life"/>
   <rect x="0" y="292" width="880" height="46" rx="8" class="n"/><text x="10" y="302" class="s rad">revisjon i fleet-radar</text>
-  <g v-click><line x1="70" y1="74" x2="282" y2="74" class="a" marker-end="url(#ar9)"/><text x="190" y="68" class="s" text-anchor="middle">Start jobb (jobb-API)</text><rect x="47" y="59" width="18" height="18" rx="4" class="pn"/><text x="56" y="71.5" class="pnt" text-anchor="middle">1</text><rect x="282" y="64" width="16" height="200" rx="3" class="sbx"/><text x="276" y="100" class="s sbt" text-anchor="end">sandkasse for jobben</text><g><g class="lg"><rect x="18" y="306" width="132" height="24" rx="5"/><text x="84" y="322" text-anchor="middle">1 · Ola · start</text></g></g></g>
+  <g v-click><line x1="70" y1="74" x2="282" y2="74" class="a" marker-end="url(#ar9)"/><text x="190" y="68" class="s" text-anchor="middle">Start økt (økt-API)</text><rect x="47" y="59" width="18" height="18" rx="4" class="pn"/><text x="56" y="71.5" class="pnt" text-anchor="middle">1</text><rect x="282" y="64" width="16" height="200" rx="3" class="sbx"/><text x="276" y="100" class="s sbt" text-anchor="end">sandkasse for økten</text><g><g class="lg"><rect x="18" y="306" width="132" height="24" rx="5"/><text x="84" y="322" text-anchor="middle">1 · Ola · start</text></g></g></g>
   <g v-click><line x1="298" y1="112" x2="690" y2="112" class="a" marker-end="url(#ar9)"/><text x="400" y="106" class="s" text-anchor="middle">Lag skjemaet</text><rect x="307" y="87" width="18" height="18" rx="4" class="pn"/><text x="316" y="99.5" class="pnt" text-anchor="middle">2</text><text x="560" y="126" class="s gwt" text-anchor="middle">nøkkelen legges på utenfor sandkassen</text><line x1="690" y1="140" x2="300" y2="140" class="a ret" marker-end="url(#ar9)"/><g class="lg"><rect x="162" y="306" width="132" height="24" rx="5"/><text x="228" y="322" text-anchor="middle">2 · modell · ok</text></g></g>
   <g v-click><line x1="298" y1="168" x2="815" y2="168" class="a" marker-end="url(#ar9)"/><circle cx="500" cy="168" r="4.5" class="gwd"/><text x="400" y="162" class="s" text-anchor="middle">Finn testpersoner</text><rect x="307" y="143" width="18" height="18" rx="4" class="pn"/><text x="316" y="155.5" class="pnt" text-anchor="middle">3</text><g class="chk"><rect x="410" y="174" width="180" height="20" rx="10"/><text x="500" y="188" text-anchor="middle">fleet-control: agenten har lov ✓</text></g><line x1="815" y1="206" x2="300" y2="206" class="a ret" marker-end="url(#ar9)"/><text x="720" y="200" class="s" text-anchor="middle">ingen passer</text><g class="lg"><rect x="306" y="306" width="132" height="24" rx="5"/><text x="372" y="322" text-anchor="middle">3 · lesing · ok</text></g></g>
   <g v-click><line x1="282" y1="232" x2="70" y2="232" class="a ret" marker-end="url(#ar9)"/><text x="180" y="226" class="s" text-anchor="middle">Bestille testperson?</text><rect x="77" y="207" width="18" height="18" rx="4" class="pn"/><text x="86" y="219.5" class="pnt" text-anchor="middle">4</text><g class="chk"><rect x="20" y="240" width="200" height="20" rx="10"/><text x="120" y="254" text-anchor="middle">Ola sier ja i appen ✓</text></g><g class="lg"><rect x="450" y="306" width="132" height="24" rx="5"/><text x="516" y="322" text-anchor="middle">4 · godkjent</text></g></g>
-  <g v-click><line x1="298" y1="258" x2="815" y2="258" class="a" marker-end="url(#ar9)"/><circle cx="500" cy="258" r="4.5" class="gwd"/><text x="580" y="252" class="s" text-anchor="middle">Bestill testperson</text><rect x="307" y="233" width="18" height="18" rx="4" class="pn"/><text x="316" y="245.5" class="pnt" text-anchor="middle">5</text><text x="290" y="280" class="s" text-anchor="middle">jobben avsluttes, resultat som artefakt</text><g class="chk"><rect x="420" y="264" width="160" height="20" rx="10"/><text x="500" y="278" text-anchor="middle">fleet-gateway: godkjent ✓</text></g><g class="lg"><rect x="594" y="306" width="132" height="24" rx="5"/><text x="660" y="322" text-anchor="middle">5 · skriving · ok</text></g></g>
+  <g v-click><line x1="298" y1="258" x2="815" y2="258" class="a" marker-end="url(#ar9)"/><circle cx="500" cy="258" r="4.5" class="gwd"/><text x="580" y="252" class="s" text-anchor="middle">Bestill testperson</text><rect x="307" y="233" width="18" height="18" rx="4" class="pn"/><text x="316" y="245.5" class="pnt" text-anchor="middle">5</text><text x="290" y="280" class="s" text-anchor="middle">økten avsluttes, resultat som artefakt</text><g class="chk"><rect x="420" y="264" width="160" height="20" rx="10"/><text x="500" y="278" text-anchor="middle">fleet-gateway: godkjent ✓</text></g><g class="lg"><rect x="594" y="306" width="132" height="24" rx="5"/><text x="660" y="322" text-anchor="middle">5 · skriving · ok</text></g></g>
 </svg>
 
 ::footer::
@@ -298,12 +298,12 @@ layout: default
 
 <!--
 - Samme eksempel som forrige lysbilde. Klikk gjennom stegene
-- 1: Aksel Studio starter en agentjobb gjennom jobb-API-et i fleet-control og får en jobb-ID. Jobben kjører i en egen sandkasse i fleet-runtime
+- 1: Aksel Studio starter en agentøkt gjennom økt-API-et i fleet-control og får en økt-ID. Økten kjører i en egen sandkasse i fleet-runtime
 - 2: Agenten spør teamets egen modell. Forslaget er å starte med Vertex AI i teamets eget GCP-prosjekt. Modelltilgangen legges på utenfor sandkassen, så agenten ser aldri nøkkelen hvis modellen krever en
 - 3: Agenten søker i Dolly gjennom fleet-gateway. fleet-control sier hva agentprofilen har lov til. Dolly lager bare syntetiske testpersoner
-- 4: Å bestille er skriving. Appen spør Ola, og jobben venter. At jobben kan pause og spørre via appen, er utenfor fase 1
+- 4: Å bestille er skriving. Appen spør Ola, og økten venter. At økten kan pause og spørre via appen, er utenfor fase 1
 - Ja/Nei i appen bekrefter bare ett enkelt verktøykall. Viktigere godkjenninger, som et etterlevelsesvar eller en PR, tas i løsningen med brukerens egen innlogging (se «Agenten foreslår, mennesket bestemmer»)
-- 5: Bestillingen går gjennom fleet-gateway, som sjekker godkjenningen. Jobben avsluttes, og resultatet kommer som et artefakt
+- 5: Bestillingen går gjennom fleet-gateway, som sjekker godkjenningen. Økten avsluttes, og resultatet kommer som et artefakt
 - Nederst: fleet-radar viser én revisjonslinje per steg, med bruker, agent, verktøy, utfall og trace-ID
 - Teamet har skrevet appen, chatten og agenten. Resten er Fleet
 - Overgang: «Hvorfor skal ikke hvert team bygge alt dette selv?»
@@ -377,7 +377,7 @@ layout: default
 <div class="goals">
   <div>
     <h3>Formål og plassering</h3>
-    <p class="goal-big">Felles byggeklosser for agenter i interne Nais-apper og utviklerverktøy. Fleet bruker Nais der det passer og henter kontekst fra Nada.</p>
+    <p class="goal-big">Felles byggeklosser for alt agentarbeid som leser og skriver gjennom MCP, på vegne av en person eller et team. Agentøkter kan vare lenge. En PR er én type resultat.</p>
     <h3>Visjon: fire egenskaper</h3>
     <div class="goal-chips"><span>Selvbetjent</span><span>Automatiske rekkverk</span><span>Egen modelltilgang</span><span>Fullt innsyn</span></div>
   </div>
@@ -396,6 +396,9 @@ layout: default
 
 <!--
 - Formål, suksessmål og ikke-mål er eierens retning. Den er ikke låst
+- Besluttet: Fleet kjører alle typer agentarbeid som leser og skriver gjennom MCP. En agentøkt kan leve lenge, med strømming og samspill underveis, og består av én eller flere kjøringer. Resultatet er JSON, filer og MCP-kall; en PR er én type. Første pilotteam er Aksel Studio
+- To profiltyper: «På vegne av person» bruker personens tilgang snittet med profilen (OBO). «På vegne av team» bruker apptoken uten person, foreløpig bare lesing og ingen MCP
+- Fleet bruker Nais der det passer og henter kontekst fra Nada
 - Målgruppen er team som vil sette en KI-agent i produksjon i interne Nais-apper og utviklerverktøy (VS Code, Copilot CLI, OpenCode, senere fleet-runtime)
 - Laget mellom apper og modeller: tre plattformer som jobber sammen. Nais kjører apper, identitet og nettverk. Nada har data og domenekunnskap. nav-fleet fyller laget imellom. Rollene er vår beskrivelse og ikke avklart med Nais eller Nada
 - Visjonen i fire egenskaper: selvbetjent (teamet endrer selv, alt logges), automatiske rekkverk (kvote, nødstopp og revisjon), egen modelltilgang (teamet tar med egen modell, med Vertex AI som forslag til første modelltilgang) og fullt innsyn (for teamet, eierne og revisorene)
@@ -466,7 +469,7 @@ Overgang: «Hvordan fordeler de fire Fleet-modulene oppgavene, og hva leverer te
 - Fleet bruker Nais til apper, nettverk og innlogging gjennom Texas. Planen er å kjøre agentsandkassene i et eget GKE-cluster som team copilot drifter
 - Hvert team tar med sin egen modelltilgang. Vi foreslår å starte med Vertex AI i teamets eget GCP-prosjekt. Vi drifter ikke språkmodeller
 - Vi ser for oss at Fleet kan hente data og kontekst fra Nada med tilgangsstyring
-- Fleet er vårt forslag til deler av kjøreplanet for agenter som kjører som tjenester. Modellgatewayen ligger utenfor Fleet. Teamet tar med egen modelltilgang, og nøklene legges på i fleet-runtime. Appen eier oppdrag og arbeidsflyter og starter jobber gjennom fleet-control. Ressurseieren avgjør tilgangen
+- Fleet er vårt forslag til deler av kjøreplanet for agenter som kjører som tjenester. Modellgatewayen ligger utenfor Fleet. Teamet tar med egen modelltilgang, og nøklene legges på i fleet-runtime. Appen eier oppdrag og arbeidsflyter og starter økter gjennom fleet-control. Ressurseieren avgjør tilgangen
 - Saksbehandling og innbyggerdialog er utenfor piloten. Selvbetjeningen har vært i lukket pilot i prod siden 25. november
 -->
 
@@ -479,12 +482,12 @@ layout: default
 <p class="subtitle">Appene kjører på Nais. Agentene kjører i fleet-runtime. Registeret viser hva som finnes</p>
 
 ::default::
-<svg class="dg mod" viewBox="0 0 880 352" role="img" aria-label="Øverst Nais-apper som starter agentjobber, og utviklerverktøy som kaller verktøy. I midten nav-fleet med fire moduler: fleet-control med regler og jobb-API, fleet-runtime med sandkasser på eget GKE-cluster, fleet-gateway som håndhever hvert verktøykall, og under dem fleet-radar med innsyn og revisjon. Appene starter jobber i fleet-control, som sender dem til fleet-runtime. Agentene kaller verktøy gjennom fleet-gateway. Nederst registeret som er en offentlig lesekopi av fleet-control, teamets egen modell, og MCP-servere som teamene eier.">
+<svg class="dg mod" viewBox="0 0 880 352" role="img" aria-label="Øverst Nais-apper som starter agentøkter, og utviklerverktøy som kaller verktøy. I midten nav-fleet med fire moduler: fleet-control med regler og økt-API, fleet-runtime med sandkasser på eget GKE-cluster, fleet-gateway som håndhever hvert verktøykall, og under dem fleet-radar med innsyn og revisjon. Appene starter økter i fleet-control, som sender dem til fleet-runtime. Agentene kaller verktøy gjennom fleet-gateway. Nederst registeret som er en offentlig lesekopi av fleet-control, teamets egen modell, og MCP-servere som teamene eier.">
   <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
   <g class="a-rise" style="--d: 0.1s; --dy: -12px">
     <rect x="0" y="2" width="300" height="48" rx="8" class="b"/>
     <text x="150" y="22" class="t" text-anchor="middle">Nais-apper</text>
-    <text x="150" y="40" class="s" text-anchor="middle">starter agentjobber, f.eks. Aksel Studio</text>
+    <text x="150" y="40" class="s" text-anchor="middle">starter agentøkter, f.eks. Aksel Studio</text>
   </g>
   <g class="a-rise" style="--d: 0.2s; --dy: -12px">
     <rect x="580" y="2" width="300" height="48" rx="8" class="b"/>
@@ -492,7 +495,7 @@ layout: default
     <text x="730" y="40" class="s" text-anchor="middle">VS Code, Copilot CLI og OpenCode</text>
   </g>
   <g class="a-fade" style="--d: 0.4s"><line x1="150" y1="50" x2="150" y2="105" class="a" marker-end="url(#ar2)"/>
-  <text x="160" y="80" class="s">jobb-API</text></g>
+  <text x="160" y="80" class="s">økt-API</text></g>
   <g class="a-fade" style="--d: 0.7s"><line x1="730" y1="50" x2="730" y2="105" class="a" marker-end="url(#ar2)"/>
   <text x="740" y="80" class="s">verktøykall</text></g>
   <rect x="0" y="64" width="880" height="214" rx="10" class="p" style="fill-opacity: .55"/>
@@ -501,13 +504,13 @@ layout: default
     <rect x="16" y="110" width="262" height="124" rx="8" class="b"/>
     <text x="147" y="134" class="t" text-anchor="middle">fleet-control</text>
     <text x="147" y="156" class="s" text-anchor="middle">servere, ruter, verktøy, agentprofiler</text>
-    <text x="147" y="176" class="s" text-anchor="middle">jobb-API: start jobb, hent resultat</text>
+    <text x="147" y="176" class="s" text-anchor="middle">økt-API: start økt, hent resultat</text>
     <text x="147" y="196" class="s" text-anchor="middle">godkjenning og budsjett</text>
   </g>
   <g class="a-rise" style="--d: 0.55s">
     <rect x="309" y="110" width="262" height="124" rx="8" class="b"/>
     <text x="440" y="134" class="t" text-anchor="middle">fleet-runtime</text>
-    <text x="440" y="156" class="s" text-anchor="middle">sandkasse per jobb, egen GKE</text>
+    <text x="440" y="156" class="s" text-anchor="middle">sandkasse per kjøring, egen GKE</text>
     <text x="440" y="176" class="s" text-anchor="middle">stengt for trafikk ut</text>
     <text x="440" y="196" class="s" text-anchor="middle">nøkler legges på utenfor</text>
   </g>
@@ -523,7 +526,7 @@ layout: default
   <g class="a-rise" style="--d: 0.85s">
     <rect x="16" y="242" width="848" height="28" rx="8" class="b"/>
     <text x="32" y="261" class="t" style="font-size: 13.5px">fleet-radar</text>
-    <text x="126" y="261" class="s">innsyn og revisjon: hver jobb, hvert kall og hver endring, for teamet, eierne og revisorene</text>
+    <text x="126" y="261" class="s">innsyn og revisjon: hver økt, hvert kall og hver endring, for teamet, eierne og revisorene</text>
   </g>
   <g class="a-fade" style="--d: 0.4s"><line x1="147" y1="278" x2="147" y2="295" class="a" marker-end="url(#ar2)"/></g>
   <g class="a-fade" style="--d: 0.55s"><line x1="440" y1="278" x2="440" y2="295" class="a" marker-end="url(#ar2)"/></g>
@@ -545,10 +548,10 @@ layout: default
 <!--
 Overgang: «Hvorfor kjører agentene ikke på Nais?»
 
-- fleet-control er eneste kilde for servere, ruter, verktøy og agentprofiler. Appen starter en agentkjøring gjennom et asynkront jobb-API og får en jobb-ID. Resultatet kommer som et artefakt. fleet-runtime bare utfører
+- fleet-control er eneste kilde for servere, ruter, verktøy og agentprofiler. Appen starter en agentkjøring gjennom et asynkront økt-API og får en økt-ID. Resultatet kommer som et artefakt. fleet-runtime bare utfører
 - fleet-runtime er en sandkasse for agentkjøringer på eget GKE-cluster. Team tar med enten konfigurasjon for et standard agentoppsett eller sitt eget containerimage. Profilen avgjør om kjøringen er kort og uten tilstand eller en lang økt
 - fleet-gateway håndhever per kall: token per MCP-server, verktøyliste, hash-låsing av verktøy, kvote og nødstopp, og reviderer hvert kall
-- fleet-radar er innsyn og revisjon: hver jobb, hvert verktøykall og hver endring i fleet-control, samlet med trace-ID. Teamet, eierne og revisorene ser det samme
+- fleet-radar er innsyn og revisjon: hver økt, hvert verktøykall og hver endring i fleet-control, samlet med trace-ID. Teamet, eierne og revisorene ser det samme
 - Registeret er en offentlig lesekopi av fleet-control
 - MCP-servere: teamene eier verktøyene, dataene og risikoen bak dem
 - Teamet tar med egen modell. Forslaget er å starte med Vertex AI i teamets eget GCP-prosjekt
@@ -598,8 +601,9 @@ layout: default
 </div>
 <div class="rt-points">
   <p><b>Eget cluster:</b> Nais vil ikke ha agentsandkasser. Root, CRD-er og isolasjon peker samme vei.</p>
-  <p><b>Agent Substrate (forslag)</b> med en egen grense per jobb. Ingen trafikk ut, nøkler utenfor sandkassen.</p>
+  <p><b>Agent Substrate (forslag)</b> med en egen grense per kjøring. Ingen trafikk ut, nøkler utenfor sandkassen.</p>
   <p><b>Runtime tar alltid kontakt:</b> med fleet-control, og med MCP-servere gjennom fleet-gateway-runtime. Team copilot drifter clusteret.</p>
+  <p><b>Harness bak én kontrakt:</b> OpenAI Agents SDK for agentøkter, OpenCode for kode. Ett felles sandkasseimage, maler senere.</p>
 </div>
 
 ::footer::
@@ -607,15 +611,17 @@ layout: default
 
 <!--
 - Detaljer: isolasjon med gVisor eller microVM. fleet-control har en offentlig ingress som bare tar imot maskin-til-maskin-kall. fleet-runtime henter kommandoer og sender status og artefakter tilbake
-- Animasjonen er tilpasset fra demoen på nettsiden til agent-substrate/substrate (Apache-2.0). Jobbene og tallene er oppdiktet
+- Animasjonen er tilpasset fra demoen på nettsiden til agent-substrate/substrate (Apache-2.0). Øktene og tallene er oppdiktet
 - Besluttet: fleet-runtime kjører i vårt eget GKE-cluster. Forslag: Agent Substrate, med agent-sandbox som reserve. Valget venter på utprøvingen. Så sier produkteieren ja eller nei
 - Trafikk går begge veier (besluttet): runtime kaller også MCP-servere gjennom sin egen Nais-app, fleet-gateway-runtime, med offentlig ingress og bare Entra M2M. Selve løsningen er under utprøving og et forslag. Den krever ROS og en gjennomgang med Digital sikkerhet før produksjon
 - Hovedgrunnen er at Nais ikke vil ha det i sine clustere. Behovene for isolasjon peker samme vei
-- Grense per jobb: hver jobb er isolert fra de andre og ryddes bort når den er ferdig. Teknisk blir det ett namespace per jobb
+- Grense per kjøring: hver økt er isolert fra de andre og ryddes bort når den er ferdig. Teknisk blir det ett namespace per kjøring
 - Nettverket: fleet-control kjører på Nais. Trafikk mellom fleet-control og fleet-runtime går gjennom en offentlig ingress som bare tar imot maskin-til-maskin-kall. fleet-runtime henter kommandoer fra fleet-control, så fleet-control trenger ikke å nå inn i clusteret
 - Dokumenterte alternativer, ikke valgt: Pub/Sub som kø mellom dem, et WireGuard-mesh (bare hvis vi drifter det selv) og peering via et nettverkshub
 - Vi eier hele clusteret: oppgradering, hendelser og kapasitet. Det står under åpne spørsmål
-- Status: fleet-runtime er ikke bygget (visjon). Valg av sandkasseløsning venter på utprøvingen, så sier produkteieren ja eller nei
+- Status: runtime er satt på pause. Valg av sandkasseløsning venter på utprøvingen, så sier produkteieren ja eller nei
+- Harness: OpenAI Agents SDK for agentøkter fra apper, OpenCode for kodearbeid, to adaptere bak samme kontrakt. Forhåndsvalg nå; teamets egen harness senere, når den består konformitetstestene. Reglene ligger utenfor harnessen
+- Sandkasse: ett felles image som tilpasses automatisk fra byggefilene. Registre: Nais-appene i Nais GAR, klyngeimagene i et privat Artifact Registry
 - Overgang: «Hvordan går et verktøykall fra agenten til MCP-serveren?»
 -->
 
@@ -628,7 +634,7 @@ layout: default
 <p class="subtitle">Fra app i Nais til MCP-servere, gjennom fleet-gateway</p>
 
 ::default::
-<svg class="dg fleet-overview" viewBox="0 0 880 272" role="img" aria-label="I Nais har team-a og team-b hvert sitt namespace med en app og en MCP-server. Til høyre vises fleet-control, fleet-runtime med fire eksempeljobber og fleet-gateway. Visjon: studio-app i team-a starter en jobb i fleet-control. Fleet-runtime henter jobben og sender verktøykall til fleet-gateway. Kjører: Fleet-gateway sjekker og logger hvert kall og sender det til riktig MCP-server i Nais. Begge MCP-serverne slipper bare inn trafikk fra fleet-gateway.">
+<svg class="dg fleet-overview" viewBox="0 0 880 272" role="img" aria-label="I Nais har team-a og team-b hvert sitt namespace med en app og en MCP-server. Til høyre vises fleet-control, fleet-runtime med fire eksempeløkter og fleet-gateway. Visjon: studio-app i team-a starter en økt i fleet-control. Fleet-runtime henter kjøringen og sender verktøykall til fleet-gateway. Kjører: Fleet-gateway sjekker og logger hvert kall og sender det til riktig MCP-server i Nais. Begge MCP-serverne slipper bare inn trafikk fra fleet-gateway.">
   <defs><marker id="ar-app-mcp" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="x"/></marker></defs>
   <rect x="1" y="1" width="418" height="270" rx="10" class="n"/>
   <rect x="461" y="1" width="418" height="270" rx="10" class="fleet-bg"/>
@@ -652,21 +658,21 @@ layout: default
     <text x="670" y="24" class="fleet-name" text-anchor="middle">fleet-plattformen</text>
     <rect x="481" y="35" width="378" height="40" rx="8" class="fleet-module"/>
     <text x="495" y="52" class="fleet-name">fleet-control</text>
-    <text x="495" y="67">ruter, godkjenninger, jobber</text>
-    <text x="670" y="90" text-anchor="middle">↓ henter jobben</text>
+    <text x="495" y="67">ruter, godkjenninger, økter</text>
+    <text x="670" y="90" text-anchor="middle">↓ henter kjøringen</text>
     <rect x="481" y="96" width="378" height="85" rx="8" class="fleet-module"/>
     <text x="495" y="113" class="fleet-name">fleet-runtime</text>
     <g class="fleet-job" style="color: #a78bfa">
       <rect x="495" y="120" width="171" height="23" rx="5"/>
-      <text x="506" y="136">jobb 01 · team-a</text>
+      <text x="506" y="136">økt 01 · team-a</text>
       <rect x="495" y="149" width="171" height="23" rx="5"/>
-      <text x="506" y="165">jobb 03 · team-a</text>
+      <text x="506" y="165">økt 03 · team-a</text>
     </g>
     <g class="fleet-job" style="color: #64b9de">
       <rect x="674" y="120" width="171" height="23" rx="5"/>
-      <text x="685" y="136">jobb 02 · team-b</text>
+      <text x="685" y="136">økt 02 · team-b</text>
       <rect x="674" y="149" width="171" height="23" rx="5"/>
-      <text x="685" y="165">jobb 04 · team-b</text>
+      <text x="685" y="165">økt 04 · team-b</text>
     </g>
     <text x="670" y="196" text-anchor="middle">↓ verktøykall</text>
     <rect x="481" y="203" width="378" height="40" rx="8" class="fleet-module"/>
@@ -680,7 +686,7 @@ layout: default
     <path d="M312 203H276" class="a" marker-end="url(#ar-app-mcp)"/>
     <rect x="435" y="44" width="10" height="22" rx="3" class="w"/>
     <rect x="435" y="212" width="10" height="22" rx="3" class="w"/>
-    <text x="374" y="45" class="s x" text-anchor="middle">starter jobb</text>
+    <text x="374" y="45" class="s x" text-anchor="middle">starter økt</text>
     <text x="374" y="241" class="s x" text-anchor="middle">verktøykall</text>
   </g>
 </svg>
@@ -692,9 +698,9 @@ layout: default
 <!--
 Overgang: «Kan vi i ettertid vise hva agenten gjorde?»
 
-- I forslaget starter appen i Nais en jobb i fleet-control. fleet-runtime henter jobben og sender verktøykall via gatewayen. fleet-runtime er fortsatt en visjon.
-- Hver jobb får sin egen sandkasse. Agenten bruker teamets egen modell, for eksempel Vertex AI.
-- I dag kaller VS Code, Copilot CLI og OpenCode fleet-gateway med brukerens innlogging. Gatewayen får ruter og godkjenninger fra fleet-control, sjekker verktøylisten og logger hvert kall. For jobber i fleet-runtime er forslaget en egen rute gjennom fleet-gateway-runtime med Entra M2M.
+- I forslaget starter appen i Nais en økt i fleet-control. fleet-runtime henter kjøringen og sender verktøykall via gatewayen. fleet-runtime er fortsatt en visjon.
+- Hver kjøring får sin egen sandkasse. Agenten bruker teamets egen modell, for eksempel Vertex AI.
+- I dag kaller VS Code, Copilot CLI og OpenCode fleet-gateway med brukerens innlogging. Gatewayen får ruter og godkjenninger fra fleet-control, sjekker verktøylisten og logger hvert kall. For økter i fleet-runtime er forslaget en egen rute gjennom fleet-gateway-runtime med Entra M2M.
 - Gatewayen sender kallet til riktig MCP-server. Hvert team eier sin server og slipper bare inn trafikk fra fleet-gateway via accessPolicy.
 - Hvert team har sitt eget namespace. MCP-serverne slipper bare inn trafikk fra fleet-gateway.
 - Pilen fra fleet-gateway til teamenes MCP-servere i Nais viser det som kjører i dag.
@@ -723,14 +729,14 @@ layout: default
 ::default::
 <div class="audit-log">
   <div class="fl-panel audit-panel">
-    <div id="audit-log-title" class="fl-top">fleet-radar · jobb 01 · team-a · studio-app</div>
+    <div id="audit-log-title" class="fl-top">fleet-radar · økt 01 · team-a · studio-app</div>
     <div id="audit-log-meta" class="audit-meta">bruker-1 · startet 09:14:02 · varighet 41 s</div>
     <table aria-labelledby="audit-log-title" aria-describedby="audit-log-meta">
       <thead>
         <tr><th scope="col">tid</th><th scope="col">steg</th><th scope="col">detalj</th><th scope="col">utfall</th></tr>
       </thead>
       <tbody>
-        <tr><td>09:14:02</td><td>jobb startet</td><td>studio-app ba om jobb via fleet-control</td><td>ok</td></tr>
+        <tr><td>09:14:02</td><td>økt startet</td><td>studio-app ba om økt via fleet-control</td><td>ok</td></tr>
         <tr><td>09:14:05</td><td>sandkasse klar</td><td>fleet-runtime</td><td>ok</td></tr>
         <tr><td>09:14:07</td><td>modellkall</td><td>teamets modell</td><td>ok</td></tr>
         <tr><td>09:14:12</td><td>verktøykall</td><td>kodeverk.sok via fleet-gateway</td><td>ok</td></tr>
@@ -738,13 +744,13 @@ layout: default
         <tr class="audit-denied"><td>09:14:18</td><td>verktøykall</td><td>dolly.lag_testperson: ikke i rutens verktøyliste</td><td>avvist</td></tr>
         <tr><td>09:14:26</td><td>utkast levert</td><td>til studio-app</td><td>ok</td></tr>
         <tr><td>09:14:39</td><td>godkjent</td><td>bruker-1 i studio-app, utenom agenten</td><td>ok</td></tr>
-        <tr><td>09:14:43</td><td>jobb avsluttet</td><td>sandkasse ryddet</td><td>ok</td></tr>
+        <tr><td>09:14:43</td><td>økt avsluttet</td><td>sandkasse ryddet</td><td>ok</td></tr>
       </tbody>
     </table>
   </div>
   <div class="audit-labels">
     <span>I dag: Hvert verktøykall logges</span>
-    <span>Neste: Fullt innsyn per jobb i fleet-radar</span>
+    <span>Neste: Fullt innsyn per økt i fleet-radar</span>
   </div>
 </div>
 
@@ -753,8 +759,8 @@ layout: default
 
 <!--
 - I dag logger fleet-gateway hvert verktøykall i den lukkede piloten i prod, med bruker, klient, verktøy og utfall.
-- Skissen viser én oppdiktet jobb. Navn og klokkeslett er oppdiktet.
-- Neste: Et fullstendig revisjonsspor per jobb i fleet-radar er planlagt. Én trace-ID skal knytte sammen oppstart, agent og profil, modell- og verktøykall med utfall, hvilke regler som ble sjekket, hvem som godkjente hva, og avslutning. Revisjon per jobb er et krav før fleet-runtime går i pilot.
+- Skissen viser én oppdiktet økt. Navn og klokkeslett er oppdiktet.
+- Neste: Et fullstendig revisjonsspor per kjøring i fleet-radar er planlagt. Én trace-ID skal knytte sammen oppstart, agent og profil, modell- og verktøykall med utfall, hvilke regler som ble sjekket, hvem som godkjente hva, og avslutning. Revisjon per kjøring er et krav før fleet-runtime går i pilot.
 - Et revisjonsspor kan for eksempel vise at en skriveoperasjon måtte godkjennes, eller at et kall ble avvist av en regel.
 - Teamet ser sine egne agenter. Eiere og revisorer ser revisjonen for teamene de har ansvar for.
 - Det er ikke avklart om vi skal lagre innholdet i prompter og svar eller agentens begrunnelse. Det avhenger av formål, grunnlag og lagringstid.
@@ -771,7 +777,7 @@ layout: default
 <p class="subtitle">Studio beholder domenet. Fleet tar fellesdelene</p>
 
 ::default::
-<svg class="dg fleet-overview" viewBox="0 0 880 332" role="img" aria-label="I dag går nettleseren via studio-api, som håndterer verktøy, forslag, kvote og tokenlagring, til studio-ki og videre til modellen. Med Fleet beholder studio-api forslagsflyten og tilbyr verktøyene som MCP-server. Studio-api starter jobben via fleet-control, og fleet-runtime kjører den i en egen sandkasse. Jobben bruker teamets modell og kaller MCP-serveren via fleet-gateway. Gatewayen sjekker reglene, logger kallet og bruker innloggingen til brukeren.">
+<svg class="dg fleet-overview" viewBox="0 0 880 332" role="img" aria-label="I dag går nettleseren via studio-api, som håndterer verktøy, forslag, kvote og tokenlagring, til studio-ki og videre til modellen. Med Fleet beholder studio-api forslagsflyten og tilbyr verktøyene som MCP-server. Studio-api starter økten via fleet-control, og fleet-runtime kjører den i en egen sandkasse. Økten bruker teamets modell og kaller MCP-serveren via fleet-gateway. Gatewayen sjekker reglene, logger kallet og bruker innloggingen til brukeren.">
   <defs><marker id="ar-studio-fleet" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
   <rect x="1" y="1" width="418" height="330" rx="10" class="n"/>
   <rect x="461" y="1" width="418" height="330" rx="10" class="fleet-bg"/>
@@ -799,7 +805,7 @@ layout: default
     <text x="599" y="158" class="fleet-name">fleet-control</text>
     <rect x="481" y="179" width="235" height="38" rx="8" class="fleet-module"/>
     <text x="599" y="195" class="fleet-name">fleet-runtime</text>
-    <text x="599" y="210">sandkasse per jobb</text>
+    <text x="599" y="210">sandkasse per kjøring</text>
     <rect x="739" y="181" width="120" height="34" rx="8" class="fleet-module"/>
     <text x="799" y="202">teamets modell</text>
     <rect x="481" y="230" width="235" height="50" rx="8" class="fleet-module"/>
@@ -832,7 +838,7 @@ layout: default
 
 <!--
 - Til venstre ser vi hvordan Aksel Studio fungerer i dag. Studio håndterer verktøy, forslag, kvote og tokenlagring selv og bruker studio-ki til modellkall.
-- Til høyre ser vi målbildet. Studio beholder forslagsflyten, og brukeren godtar forslag i Studio som før. Studio tilbyr verktøyene som en MCP-server, og Fleet tar seg av kjøringen i en sandkasse per jobb.
+- Til høyre ser vi målbildet. Studio beholder forslagsflyten, og brukeren godtar forslag i Studio som før. Studio tilbyr verktøyene som en MCP-server, og Fleet tar seg av kjøringen i en sandkasse per kjøring.
 - fleet-gateway og /fleet kjører i en lukket pilot i dag. fleet-runtime er fortsatt en visjon.
 - Overgang: «Når Fleet leverer byggeklossene, hvem eier agenten og det den gjør?»
 -->
@@ -868,7 +874,7 @@ layout: default
 - Eierteamet til MCP-serveren har ROS for serveren og bestemmer datakategorien: Åpne data og Interne data. Fortrolige data er planlagt og krever ROS. Piloten bruker syntetiske data, og ingen innbygger- eller saksdata går inn i Copilot
 - Fleet, det vil si team copilot, drifter plattformen og eier rekkverkene. Fleet tar ikke juridiske beslutninger og har ikke ansvaret for det agenten gjør
 - Nav er behandlingsansvarlig. Vi skriver derfor «teamet har ansvaret for tjenesten», ikke «behandlingsansvar». Ordlyden bør sjekkes med en jurist
-- Styring (besluttet): endringer som gir mer tilgang, godkjennes av team copilot. Andre endringer publiseres med en gang og logges. Eierteamet bestemmer hvilke konsumenter (agentprofiler) som får tilgang, som accessPolicy.inbound i Nais. Eierteamet eller plattformteamet kan stoppe en MCP-server. Tilbaketrekking og nødstopp som også stopper kjørende jobber er under arbeid. Eiere og revisorer (ledelsen, sikkerhet og internrevisjonen) ser revisjon og rapporter for sine team
+- Styring (besluttet): endringer som gir mer tilgang, godkjennes av team copilot. Andre endringer publiseres med en gang og logges. Eierteamet bestemmer hvilke konsumenter (agentprofiler) som får tilgang, som accessPolicy.inbound i Nais. Eierteamet eller plattformteamet kan stoppe en MCP-server. Tilbaketrekking og nødstopp som også stopper kjørende økter er under arbeid. Eiere og revisorer (ledelsen, sikkerhet og internrevisjonen) ser revisjon og rapporter for sine team
 - Samme tanke som i Nais: teamene eier sine egne objekter og godkjenner selv. Plattformteamet godkjenner ikke hver endring
 - Risikoen styres per verktøy: lesing, skriving, eksterne kall og kjøring på vertsmaskinen. Det avgjør hvem som godkjenner, og oppdatering av ROS
 - Et endret verktøy fjernes automatisk til det er godkjent på nytt
@@ -946,7 +952,7 @@ layout: default
     </nav>
     <main class="fl-main">
       <div class="fl-head"><h4>kodeverk <span class="fl-tag ok">Publisert</span></h4></div>
-      <p class="fl-meta"><code>/mcp/team-eksempel/kodeverk</code> · Eierteam: team-eksempel · <i class="fl-dc">Åpne data</i></p>
+      <p class="fl-meta"><code>/mcp/team-eksempel/kodeverk</code> · team-eksempel · <i class="fl-dc">Åpne data</i></p>
       <div class="fl-two">
         <div class="fl-card w">
           <b>Versjon 4 venter på godkjenning</b>
@@ -964,21 +970,26 @@ layout: default
           <p class="fl-why">Mangler regelen, svarer fleet-gateway med feil når agentene kaller verktøyene.</p>
         </div>
       </div>
-      <div class="fl-stop"><b>Har MCP-serveren et problem?</b><span>Trekk den tilbake, så kan ingen bruke den. Er feilen i appen, ruller dere den tilbake i Nais. Haster det for alle, bruker plattformteamet nødstopp.</span><u class="red">Trekk tilbake</u></div>
+      <div class="fl-stop"><b>Har MCP-serveren et problem?</b><span>Fjern tilgang, så kan ingen bruke den. Er feilen i appen, ruller dere den tilbake i Nais. Haster det for alle, bruker plattformteamet Pause.</span><u class="red">Fjern tilgang</u></div>
     </main>
   </div>
 </BrowserWindow>
-<p class="fl-api [text-wrap:balance]">Skills og MCP Apps blokkeres til de er godkjent. Hvert kall logges med bruker, klient, verktøy og utfall. Målet er fullt innsyn per jobb i <code>fleet-radar</code>.</p>
+<p class="fl-api [text-wrap:balance]">Som i Nais: en i teamet lager Repo-tilgang, App-tilgang og endrer agentprofiler alene. Team copilot godkjenner nye MCP-servere og utvidelser, ny app og «På vegne av team». Ingen godkjenner sin egen endring.</p>
 
 ::footer::
 <span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
 
 <!--
 - Besluttet: alle team kan sende inn. Endringer som gir mer tilgang (nytt verktøy, høyere risiko, ny datakategori eller endret ROS), godkjennes av team copilot. Andre endringer publiseres med en gang. Alt logges
+- «En i teamet, som Nais»: et medlem av teamet oppretter Repo-tilgang, App-tilgang og utvidelse av en agentprofil alene. Alt revideres, og teamet varsles. Team copilot godkjenner ny MCP-server, en serverversjon som utvider, ny app eller klient-ID og profiler «På vegne av team»
+- Ingen godkjenner sin egen endring, heller ikke team copilot og heller ikke i dev. Unntak: CI-innsendinger der en committer i team copilot godkjenner sin egen, revidert som self_approved
+- På tvers av team: vil et annet teams profil bruke en MCP-server, må teamet som eier serveren gi tilgang
+- Git-deploy: teamet legger .nais/fleet/*.yaml i repoet og legger til uses: navikt/copilot/.github/workflows/fleet-deploy.yaml@v1 med cluster: dev-gcp. En PR gir prøvekjøring, main publiserer. Prod er stengt til vi åpner det (status 8.12)
+- Skills og MCP Apps blokkeres til de er godkjent
 - Sliden viser siden for eierteamet mens versjon 4 venter på team copilot, fordi den legger til et verktøy. Data er oppdiktet. Kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - Siden gir kodebiten til nais.yaml som slipper inn fleet-gateway. Fleet kan ikke sjekke dette selv ennå
 - Skills og MCP Apps: gatewayen blokkerer Skills og MCP Apps til de er godkjent. MCP Apps låses på digest, mens Skills alltid henter nyeste godkjente versjon
-- Innsyn og revisjon: i dag logger fleet-gateway hvert verktøykall med bruker, klient, verktøy og utfall. Neste steg er fleet-radar med fullt innsyn per agentjobb (hvem som spurte, fra hvilken app, hvilken agent og profil, hvert modell- og verktøykall, hvilke regler som ble sjekket, hvem som godkjente, én trace-ID gjennom hele jobben). Teamet, eierne og revisorene ser det samme. Om innholdet i prompter og svar skal lagres, er ikke bestemt
+- Innsyn og revisjon: i dag logger fleet-gateway hvert verktøykall med bruker, klient, verktøy og utfall. Neste steg er fleet-radar med fullt innsyn per agentøkt (hvem som spurte, fra hvilken app, hvilken agent og profil, hvert modell- og verktøykall, hvilke regler som ble sjekket, hvem som godkjente, én trace-ID gjennom hele økten). Teamet, eierne og revisorene ser det samme. Om innholdet i prompter og svar skal lagres, er ikke bestemt
 - Eierteamet kan trekke tilbake en MCP-server uten godkjenning fra andre. Er feilen i koden, ruller teamet tilbake appen i Nais. Plattformteamet har nødstopp i fleet-gateway
 - Overgang: «Hva hindrer agenten i å bare gi seg selv tilgang?»
 -->
@@ -1004,11 +1015,11 @@ layout: default
   <section class="feature-card amber" aria-label="Planlagte tilgangssperrer">
     <h3>Planlagt</h3>
     <ul>
-      <li>Agentprofiler</li>
+      <li>Agentprofiler: på vegne av person eller team</li>
       <li>Egen agentidentitet</li>
       <li>Gatewayen sjekker agentprofilen</li>
       <li>Verktøykall går bare gjennom gatewayen</li>
-      <li>Nødstopp for jobber</li>
+      <li>Pause for agentøkter</li>
     </ul>
   </section>
 </div>
@@ -1022,7 +1033,7 @@ layout: default
 - Ingen omvei: MCP-serverne godtar bare kall fra fleet-gateway, med et token for den innloggede personen. accessPolicy.inbound slipper bare inn fleet-gateway. Begge deler kjører i produksjon
 - I dag kjenner fleet-gateway bare brukeren. Den logger inn personen og bytter tokenet (OBO) for hver MCP-server. En agent i VS Code, Copilot CLI eller OpenCode har derfor brukerens egne rettigheter, ikke flere. MCP-serveren ser brukerens identitet og håndhever rettighetene selv
 - Bare mennesker godkjenner. Endringer som gir mer tilgang, og endringer i datakategori eller ROS, går i prod til godkjenning hos team copilot (plattformteamet). Det kjører i lukket pilot i prod siden 25. november. /fleet krever Nav-innlogging, og fleet-gateway krever naisdevice
-- Under arbeid: tilbaketrekking og nødstopp for kjørende jobber
+- Under arbeid: tilbaketrekking og nødstopp for kjørende økter
 - Neste: Bare personer på eierteamet skal kunne opprette agentprofiler og gi tilgang. Agenten får en identitet atskilt fra brukeren, og fleet-gateway sjekker agentprofilen for hvert verktøykall. I produksjon skal fleet-runtime stenge all trafikk ut unntatt til fleet-gateway. Dette er ikke bygget ennå
 - Overgang: «Hva når agenten forbereder noe viktig, som et etterlevelsesvar eller en PR?»
 -->
@@ -1054,7 +1065,7 @@ layout: default
   <p class="footnote tight">Beslutningen går fra brukeren rett til systemet, utenom agenten.</p>
   <div class="mt-3 flex justify-center gap-8 text-sm">
     <span>MCP: lesing og forslag</span>
-    <span>Ingen godkjenning via gateway</span>
+    <span>Skrivekall: godkjent i appen</span>
   </div>
 </div>
 
@@ -1067,6 +1078,7 @@ layout: default
 - Agenten lager et forslag. Brukeren åpner forslaget i løsningen og ser kildene og nøyaktig hva agenten foreslår. Brukeren bestemmer i løsningens eget skjermbilde, med egen innlogging og vanlige regler for godkjenning. Kallet går direkte fra brukeren til løsningen, utenom agenten
 - Alt som går gjennom fleet-gateway, er agenttrafikk. Tokenet viser hvilken app som ber om tilgang, og det kan ikke forfalskes. Løsningen kan derfor avvise godkjenninger som kommer via gatewayen
 - Neste: Løsningen avviser godkjenninger via fleet-gateway. MCP-serveren registrerer bare verktøy som leser eller foreslår for denne ruten, og fleet-gateway slipper bare gjennom dem. Gatewayen kan skjule og avvise verktøy over «Foreslår». Andre ruter beholder verktøy som endrer, med spørsmål til brukeren først, og ber om smale rettigheter per rute i stedet for alt
+- Besluttet: skrivekall godkjennes i teamets egen app. Forespørselen kommer i øktens hendelsesstrøm, appen viser den, og godkjenningen sendes med brukerens ferske OBO-token, bundet til argumentene. fleet-gateway håndhever. Sluttbrukeren går aldri til /fleet
 - Forslaget lagres med ID og kontrollsum. Revisjonen kobler forslaget til agentøkten som laget det
 - Status: risikoklasser per verktøy finnes i Fleet i dag, men styrer bare godkjenning. Sperrene på sliden er neste steg
 - Grense: data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet
@@ -1093,6 +1105,7 @@ layout: default
       <div class="mb-2 h-4 w-full bg-slate-200" aria-hidden="true"><div class="h-full w-2/3 bg-amber-500"></div></div>
       <h3 class="!m-0 !text-base">fleet-control</h3>
       <span class="chip green">kjører</span>
+      <span class="text-xs opacity-80">Git-deploy i dev</span>
     </li>
     <li class="flex flex-col items-center gap-2 !m-0 !leading-normal">
       <div class="mb-2 h-4 w-full bg-slate-200" aria-hidden="true"><div class="h-full w-1/3 bg-amber-500"></div></div>
@@ -1102,7 +1115,7 @@ layout: default
     <li class="flex flex-col items-center gap-2 !m-0 !leading-normal">
       <div class="mb-2 h-4 w-full bg-slate-200" aria-hidden="true"></div>
       <h3 class="!m-0 !text-base">fleet-runtime</h3>
-      <span class="chip slate">visjon</span>
+      <span class="chip slate">på pause</span>
       <span class="text-xs opacity-80">f.eks. migrering av eldre systemer</span>
     </li>
     <li class="flex flex-col items-center gap-2 !m-0 !leading-normal">
@@ -1111,6 +1124,7 @@ layout: default
       <span class="chip slate">visjon</span>
     </li>
   </ol>
+  <p class="footnote tight">Pilot med agentøkter i prod starter når klarkriteriene er oppfylt. Ingen datoer.</p>
 </div>
 
 ::footer::
@@ -1118,6 +1132,7 @@ layout: default
 
 <!--
 - Status: fleet-gateway, fleet-control og selvbetjeningen under /fleet kjører i lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
+- Agentøkter (status 8.12): kontrollplanet og Git-deploy kjører i dev. Runtime er satt på pause. Agentinngangen til MCP svarer McpUnavailable til hentingen av token er merget. Intern pilot kjører i dev, prod-pilot først når klarkriteriene er oppfylt
 - Kjører: MCP-servere for Dolly, kodeverk og teamkatalogen, og det offentlige registeret
 - Vi krabber før vi går: først to–tre pilotteam med interne verktøy (som Aksel Studio, VS Code, Copilot CLI og OpenCode), deretter selvbetjent for alle produktteam, og på sikt hele seksjoner og hele Nav. Vi går videre først når vi har sett verdien i steget før
 - Fem faser, hver med krav før neste. Fasene kan overlappe. Fargene viser status; fyllgraden er ikke en måling, og vi har ingen datoer:
@@ -1126,10 +1141,10 @@ layout: default
   - Fase 2: fleet-control med selvbetjening og godkjenning kjører; regler per kall og fleet-radar med innsyn for eiere og revisorer er neste
     - Selvbetjening <span class="chip green">kjører</span>
     - Regler per kall <span class="chip amber">neste</span>
-    - Nødstopp for jobber og tilbaketrekking <span class="chip amber">under arbeid</span>
+    - Pause for agentøkter og tilbaketrekking <span class="chip amber">under arbeid</span>
   - Fase 3 (neste): målbilde for identitet med Nais, to–tre pilotteam (f.eks. Aksel Studio) og første agentprofil (f.eks. studio-api mot Dolly)
     - Agentprofiler <span class="chip amber">neste</span>
-  - Fase 4 (visjon): fleet-runtime på eget GKE-cluster er ikke bygget. Målet er en sandkasse per jobb for alle produktteam. Migrering av eldre systemer er et eksempel under fase 4, ikke en egen fase
+  - Fase 4 (visjon): fleet-runtime på eget GKE-cluster er ikke bygget. Målet er en sandkasse per kjøring for alle produktteam. Migrering av eldre systemer er et eksempel under fase 4, ikke en egen fase
     - GKE-cluster <span class="chip slate">visjon</span>
   - Fase 5 (visjon): uavhengig sikkerhetstest, oppdatert ROS og gjennomgang med sikkerhet og internrevisjonen
 - Data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet
