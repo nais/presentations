@@ -73,7 +73,7 @@ Overgang: «La oss se på fire agenter.»
 
 - Dette er en plan med gjeldende retning. Den er ikke låst, og eieren har sagt at ingenting er hugget i stein
 - Statusordene vi bruker: «finnes» og «kjører» er i drift, «under arbeid» bygges nå, «neste» er planlagt steg, «eksempel» viser en tenkt bruk, og «visjon» er retningen uten ferdig løsning
-- Rekkefølgen i fire deler: 1) Eksempel: fire agenter, isfjellet, ett spørsmål gjennom Fleet og fem lysbilder fra utviklerens stol i Aksel Studio. 2) Hvorfor og hvordan: felles behov, formål og grenser, samspillet med Nais og Nada, fire moduler, fleet-runtime og flyten fra app til MCP-servere, med notater om registrering og første kall. 3) Tillit og praksis: revisjon, Aksel Studio før og etter Fleet, ansvar, selvbetjening i /fleet, godkjenning, tilgang og menneskelige beslutninger. 4) Veien videre: status og veikart, migrering av eldre systemer, seks spørsmål og avslutning.
+- Rekkefølgen i fem deler: 1) Eksempel: fire agenter, isfjellet og ett spørsmål gjennom Fleet. 2) Hvorfor og hvordan: felles behov, formål og grenser, samspillet med Nais og Nada, fire moduler, fleet-runtime og flyten fra app til MCP-servere, med notater om registrering og første kall. 3) Tillit og praksis: revisjon, Aksel Studio før og etter Fleet, ansvar, selvbetjening i /fleet, godkjenning, tilgang og menneskelige beslutninger. 4) Fra utviklerens stol i Aksel Studio: oppsett i Git, start av en agentøkt, strømmen og godkjenning i appen. 5) Veien videre: status og veikart, migrering av eldre systemer, seks spørsmål og avslutning.
 - Status: lukket pilot i prod siden 25. november (/fleet krever Nav-innlogging, fleet-gateway krever naisdevice)
 - Navnet: nav-fleet, til daglig Fleet, på linje med Nais, Nada og Aksel. nav-pilot var én pilot. Fleet er en flåte i produksjon, og plattformen er flåtestyringen
 - Modulene er fire: fleet-gateway, fleet-control, fleet-runtime og fleet-radar for innsyn og revisjon. I tillegg kommer et offentlig register og MCP-servere som teamene eier
@@ -306,347 +306,9 @@ layout: default
 - 5: Bestillingen går gjennom fleet-gateway, som sjekker godkjenningen. Økten avsluttes, og resultatet kommer som et artefakt
 - Nederst: fleet-radar viser én revisjonslinje per steg, med bruker, agent, verktøy, utfall og trace-ID
 - Teamet har skrevet appen, chatten og agenten. Resten er Fleet
-- Overgang: «Hvordan ser dette ut for utviklerne i Aksel Studio?»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Utviklerens stol: oppsett i Git</h1>
-<p class="subtitle">Aksel Studio legger tre filer i repoet <span class="chip green align-middle ml-2">bygget, i dev</span></p>
-
-::default::
-<div class="dev-grid">
-<div>
-
-```yaml
-# .nais/fleet/studio-designer.yaml
-apiVersion: fleet.nav.no/v1alpha1
-kind: AgentProfile
-metadata: {name: studio-designer, namespace: aksel}
-spec:
-  principal: Delegated   # På vegne av person
-  grants:
-    - serverRef: {group: fleet.nav.no, kind: MCPServer,
-                  namespace: aksel, name: aksel-mcp}
-      allowedTools: [hent_komponent, sok_ikoner]
-      maxRisk: Read   # skriving kommer
-  quota: {maxInFlight: 4, requestsPerMinute: 30}
-```
-
-</div>
-<div>
-
-```yaml
-# .nais/fleet/studio-api.yaml  (App-tilgang)
-apiVersion: fleet.nav.no/v1alpha1
-kind: WorkloadBinding
-metadata: {name: studio-api, namespace: aksel}
-spec:
-  profileRef: {name: studio-designer}
-  workloads:
-    - {cluster: dev-gcp, namespace: aksel, app: studio-api}
-```
-
-```yaml
-# .github/workflows/fleet.yaml
-jobs:
-  fleet:
-    uses: navikt/copilot/.github/workflows/fleet-deploy.yaml@v1
-    with: {cluster: dev-gcp}
-    permissions: {id-token: write, contents: read}
-```
-
-</div>
-</div>
-<p class="footnote tight">PR: prøvekjøring, svaret vises i sjekken. Main: publisering. Ny app og andre teams MCP-servere krever godkjenning.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
-
-<style>
-.dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 1100px; margin: 0 auto; }
-.dev-grid :deep(pre), .dev-grid pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 0 0.5rem 0 !important; }
-</style>
-
-<!--
-- Nå går vi fra brukeren til utvikleren i Aksel Studio. Navnene (aksel, studio-api, aksel-mcp og verktøyene) er oppdiktet
-- En profil «På vegne av person» kan i dag bare få maxRisk: Read. Skriveverktøy som lagre_prototype kommer
-- Agentprofilen sier hva agenten får gjøre: «På vegne av person» (Delegated), hvilke MCP-servere og verktøy, høyeste risiko og kvote. Agenten kan aldri mer enn personen
-- App-tilgang knytter appen studio-api i Nais til profilen. fleet-control slår opp klient-ID-en selv; teamet skriver den ikke
-- Workflowen er én jobb med cluster: dev-gcp. Prod er stengt til vi åpner det
-- En i teamet publiserer endringene alene, som i Nais. En ny app krever team copilot, og et annet teams MCP-server krever samtykke fra det teamet. Ingen godkjenner sin egen endring
-- Modell og budsjett per profil står ikke i profilen ennå. Budsjettet for en økt settes av Fleet
-- Overgang: «Når profilen er publisert, kan appen starte en agentøkt.»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Start en agentøkt</h1>
-<p class="subtitle">Personens token, OBO til fleet-control, så én POST <span class="chip green align-middle ml-2">API bygget</span> <span class="chip amber align-middle">kjøring kommer</span></p>
-
-::default::
-<div class="dev-grid">
-<div>
-
-```http
-POST /apis/fleet.nav.no/v1alpha1/namespaces/aksel/agentsessions
-Authorization: Bearer <OBO-token for Ola, aud fleet-control>
-Content-Type: application/json
-
-{"apiVersion": "fleet.nav.no/v1alpha1",
- "kind": "AgentSession",
- "metadata": {"name": "designokt-7"},
- "spec": {
-   "agentProfile": {"kind": "AgentProfile",
-                    "name": "studio-designer"},
-   "title": "Skjema for søknad",
-   "message": {"text": "Lag en prototype av skjemaet"}}}
-```
-
-</div>
-<div>
-
-```http
-HTTP/1.1 201 Created
-
-{"kind": "AgentSession",
- "metadata": {"name": "designokt-7", "uid": "…"},
- "status": {
-   "conditions": [{"type": "Running",
-                   "status": "True"}],
-   "currentRun": "…",
-   "runs": 1,
-   "lastEventID": "1",
-   "createdBy": {"kind": "User", …},
-   "orderer": {"kind": "Application", …},
-   "traceID": "…"}}
-```
-
-</div>
-</div>
-<p class="footnote tight">Appen henter et ferskt token for personen ved hver handling. Fleet lagrer ingen refresh-token.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
-
-<style>
-.dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 1100px; margin: 0 auto; }
-.dev-grid :deep(pre), .dev-grid pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 !important; }
-</style>
-
-<!--
-- 1: Ola er logget inn i Aksel Studio. studio-api bytter Olas token (OBO) til et token for fleet-control
-- 2: studio-api sender POST med profilen og første melding. Idempotency-Key på denne ruten kommer
-- 3: fleet-control sjekker App-tilgangen og at profilen er publisert. Så bytter fleet-control tokenet videre til fleet-gateway og lagrer det kryptert på kjøringen. Tokenet lever aldri lenger enn kjøringen
-- Svaret er økten med status Running (en kjøring er i kø eller går). Navnet er unikt i namespacet; et navn som finnes, gir 409
-- Vedlegg i meldingen støttes ikke ennå
-- API-et for økter finnes i fleet-control. Selve kjøringen i fleet-runtime kommer: runtime er satt på pause
-- Overgang: «Appen åpner så strømmen.»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Strømmen tilbake til chatten</h1>
-<p class="subtitle">SSE med Last-Event-ID. Appen kobler til igjen uten å miste noe <span class="chip green align-middle ml-2">strøm bygget</span> <span class="chip amber align-middle">de fleste typer kommer</span></p>
-
-::default::
-<div class="dev-grid">
-<div>
-
-```http
-GET …/agentsessions/designokt-7/events
-Accept: text/event-stream
-Last-Event-ID: 41
-
-id: 42
-data: {"type":"message.delta","source":"Harness",…}
-
-id: 43
-data: {"type":"tool.call.started","source":"Fleet",
-       "data":{"tool":"hent_komponent",…}}
-
-id: 44
-data: {"type":"input.requested",
-       "data":{"tool":"lagre_prototype",
-               "argumentsHash":"9f2c…"}}
-```
-
-</div>
-<div class="ev">
-  <p><code>message.started</code> · <code>delta</code> · <code>completed</code><br>tekst til chatten</p>
-  <p><code>tool.call.started</code> · <code>completed</code><br>verktøykall, fasit fra gatewayen</p>
-  <p><code>session.status</code> · <code>run.started</code> · <code>run.finished</code><br>Running (går), InputRequired (venter på svar), Idle (i ro)</p>
-  <p><code>input.requested</code> · <code>input.resolved</code><br>godkjenning av skrivekall</p>
-  <p><code>artifact.created</code> · <code>usage</code> · <code>error</code> · <code>session.closed</code></p>
-  <p class="ev-note">Bygget nå: <code>message.completed</code> og <code>session.closed</code>. Resten kommer.</p>
-</div>
-</div>
-<p class="footnote tight">Ukjente typer ignoreres. Strømmen lukkes når tokenet går ut; appen kobler til med nytt token og siste ID.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
-
-<style>
-.dev-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
-.dev-grid :deep(pre), .dev-grid pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 !important; }
-.ev p { font-size: 0.8rem; margin: 0 0 0.55rem 0; line-height: 1.35; }
-.ev code { font-size: 0.72rem; }
-.ev-note { color: #b45309; }
-</style>
-
-<!--
-- Uten Accept: text/event-stream gir samme sti en JSON-side for apper som poller
-- Hver hendelse har en ID som bare vokser per økt. Hendelsene lagres før de sendes. Appen sender Last-Event-ID (eller ?after=) og får alt etter
-- Livstegn hvert 15. sekund. Strømmen lukkes etter session.closed, når personens token går ut, og når tilgangen forsvinner
-- source sier hvem som melder: Harness (bare visning) eller Fleet. Det som teller for revisjon, kostnad og godkjenning, kommer fra Fleet
-- Formatet er vårt eget, med en fast oversetting til AG-UI i klienten
-- Designet sier 410 EventsExpired når appen ber om en ID som er slettet. Det er ikke bygget ennå
-- Strømmen og lagringen finnes i fleet-control. Tekst og verktøykall fra agenten kommer når runtime tas opp igjen
-- Overgang: «Hva skjer når Ola svarer, eller agenten vil skrive?»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Ny melding og godkjenning i appen</h1>
-<p class="subtitle">Hver brukerhandling starter en ny kjøring i samme agentøkt <span class="chip amber align-middle ml-2">godkjenning kommer</span></p>
-
-::default::
-<div class="dev-grid">
-<div>
-<svg class="dg sq" viewBox="0 0 470 300" role="img" aria-label="Sekvens: Ola godkjenner i Aksel Studio. Agenten vil kalle lagre_prototype (kommer). fleet-gateway stopper kallet og lager en forespørsel. Studio viser den, Ola godkjenner, studio-api sender beslutningen med Olas ferske token, og en ny kjøring sender kallet til aksel-mcp.">
-  <g class="lbl"><text x="40" y="16">Ola</text><text x="135" y="16">studio-api</text><text x="250" y="16">fleet-control</text><text x="345" y="16">gateway</text><text x="430" y="16">aksel-mcp</text></g>
-  <g class="life"><line x1="40" y1="24" x2="40" y2="295"/><line x1="135" y1="24" x2="135" y2="295"/><line x1="250" y1="24" x2="250" y2="295"/><line x1="345" y1="24" x2="345" y2="295"/><line x1="430" y1="24" x2="430" y2="295"/></g>
-  <g class="m">
-    <line x1="345" y1="48" x2="430" y2="48" class="x"/><text x="388" y="42">skrivekall</text>
-    <line x1="345" y1="70" x2="250" y2="70"/><text x="297" y="64">stopper kallet</text>
-    <line x1="250" y1="98" x2="135" y2="98"/><text x="192" y="92">input.requested</text>
-    <line x1="135" y1="126" x2="40" y2="126"/><text x="88" y="120">viser i Studio</text>
-    <line x1="40" y1="156" x2="135" y2="156"/><text x="88" y="150">Godkjenn</text>
-    <line x1="135" y1="186" x2="250" y2="186"/><text x="192" y="180">beslutning, ferskt token</text>
-    <line x1="250" y1="216" x2="345" y2="216"/><text x="297" y="210">ny kjøring</text>
-    <line x1="345" y1="246" x2="430" y2="246"/><text x="388" y="240">sendes én gang</text>
-    <line x1="250" y1="276" x2="135" y2="276"/><text x="192" y="270">input.resolved</text>
-  </g>
-</svg>
-</div>
-<div>
-
-```http
-POST …/designokt-7/messages
-{"text": "Gjør overskriften større"}
-
-→ 202 Accepted  {"kind": "AgentRun", …}
-→ 409  mens en kjøring går eller en godkjenning venter
-```
-
-```http
-POST …/designokt-7/inputrequests/{id}/decision
-Authorization: Bearer <ferskt OBO-token for Ola>
-{"decision": "Approve",
- "argumentsHash": "9f2c…"}
-```
-
-</div>
-</div>
-<p class="footnote tight">Ola godkjenner i Aksel Studio. Sluttbrukeren går aldri til /fleet.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
-
-<style>
-.dev-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; max-width: 1100px; margin: 0 auto; align-items: start; }
-.dev-grid :deep(pre), .dev-grid pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 0 0.6rem 0 !important; }
-.sq { width: 100%; height: auto; font-family: Inter, sans-serif; }
-.sq .lbl text { font-size: 13px; font-weight: 600; text-anchor: middle; fill: var(--nais-heading, #0f172a); }
-.sq .life line { stroke: #cbd5e1; stroke-dasharray: 3 3; }
-.sq .m line { stroke: #0067c5; stroke-width: 1.4; }
-.sq .m line.x { stroke: #c30000; stroke-dasharray: 4 3; }
-.sq .m text { font-size: 11.5px; text-anchor: middle; fill: #334155; }
-</style>
-
-<!--
-- Mellom kjøringene kjører ingenting, og det finnes ikke noe token lagret. Økten er Idle
-- Ny melding: POST messages med ferskt token gir 202 og en ny kjøring. Mens en kjøring går (RunInProgress) eller en godkjenning venter (Conflict), gir den 409
-- Skrivekall (kommer): agenten kaller lagre_prototype. fleet-gateway stopper kallet og lager en forespørsel. Kjøringen avsluttes, og økten går til InputRequired. Ingen gateway lager forespørsler ennå
-- Studio viser verktøy, argumenter og hvem som spør i sitt eget grensesnitt. Hele argumentene hentes fra inputrequests
-- Ola godkjenner. studio-api sender beslutningen med Olas eget ferske token og hashen av argumentene, så Ola godkjenner nøyaktig det som ble vist
-- En ny kjøring sender det lagrede kallet, ikke modellen. Gatewayen slipper det gjennom én gang
-- «På vegne av person»: personen bak økten godkjenner. «På vegne av team»: et medlem av teamet, med eget token
-- Beslutnings-API-et finnes i fleet-control. At gatewayen stopper MCP-kall fra en kjøring, kommer
-- Overgang: «Og hva får appen ut til slutt?»
--->
-
----
-layout: default
----
-
-::header::
-<h1 class="text-3xl font-bold">Resultat og stopp</h1>
-<p class="subtitle">Appen viser hva agenten laget, og hvorfor den stoppet <span class="chip amber align-middle ml-2">kommer</span></p>
-
-::default::
-<div class="dev-grid">
-<div>
-
-```http
-id: 57
-data: {"type":"artifact.created",
-       "data":{"name":"prototype",
-               "sha256":"…", …}}
-
-id: 58
-data: {"type":"run.finished",
-       "data":{"outcome":"Failed",
-               "reason":"BudgetExceeded"}}
-
-id: 59
-data: {"type":"session.closed",
-       "data":{"reason":"Cancelled"}}
-```
-
-</div>
-<div class="ev">
-  <p><b>Resultat:</b> tekst, filer (artefakter) og MCP-kall, som en lagret prototype. En PR er én type.</p>
-  <p><b>Pause:</b> kjøringen stopper, og økten blir Idle. Vis «Satt på pause» og prøv igjen senere.</p>
-  <p><b>Budsjett eller frist:</b> kjøringen stopper med årsak. Vis årsaken og la brukeren sende en ny melding.</p>
-  <p><b>Avsluttet:</b> økten er lukket for godt. Vis årsaken og tilby en ny økt.</p>
-</div>
-</div>
-<p class="footnote tight">Appen leser årsaken fra hendelsen, ikke fra teksten agenten skriver.</p>
-
-::footer::
-<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
-
-<style>
-.dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
-.dev-grid :deep(pre), .dev-grid pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 !important; }
-.ev p { font-size: 0.82rem; margin: 0 0 0.7rem 0; line-height: 1.4; }
-</style>
-
-<!--
-- Artefakter og innhold i hendelsene kommer når runtime tas opp igjen. Hendelsestypene er designet
-- Artefakter valideres før artifact.created sendes. Designet har ruter for å liste og hente dem; de er ikke bygget ennå
-- Stopp-årsaker for kjøringen: Interrupted, DeadlineExceeded, BudgetExceeded, KillSwitch, SandboxRejected, HarnessError, TokenUnavailable. En kjøring prøves aldri på nytt; brukeren sender en ny melding
-- Pause lukker ikke økten. Nye meldinger gir 503 til Pause er av
-- Økten lukkes med årsak: Completed, Cancelled, Killed, KillSwitch, IdleExpired, LifetimeExpired, BudgetExceeded, ProfileRevoked, ProfileChanged
-- Avbryt (interruption) og avslutt (termination) finnes i fleet-control i dag
 - Overgang: «Hvorfor skal ikke hvert team bygge alt dette selv?»
 -->
 
----
-layout: default
 ---
 
 ::header::
@@ -1418,6 +1080,280 @@ layout: default
 - Forslaget lagres med ID og kontrollsum. Revisjonen kobler forslaget til agentøkten som laget det
 - Status: risikoklasser per verktøy finnes i Fleet i dag, men styrer bare godkjenning. Sperrene på sliden er neste steg
 - Grense: data om Navs brukere (innbyggere og saksdata) er aldri tillatt i Fleet
+- Overgang: «Hvordan ser dette ut fra utviklerens stol? Vi tar Aksel Studio.»
+-->
+
+---
+layout: default
+clicks: 2
+---
+
+::header::
+<h1 class="text-3xl font-bold">Fra utviklerens stol: oppsett i Git</h1>
+<p class="subtitle">Aksel Studio legger tre filer i repoet <span class="chip green align-middle ml-2">bygget, i dev</span></p>
+
+::default::
+<BrowserWindow url="github.com/navikt/aksel-studio (skisse)" class="fl-win repo-win" role="img" aria-label="Skisse av repoet til Aksel Studio. Til venstre et filtre med appfiler og tre Fleet-filer. Til høyre innholdet i filen som er valgt: agentprofilen, App-tilgangen og workflowen for deploy.">
+  <div class="fl-grid repo-grid">
+    <nav class="fl-side repo-tree">
+      <small>aksel-studio</small>
+      <span class="dim">src/</span>
+      <span class="dim">package.json</span>
+      <span class="dim">.nais/app.yaml</span>
+      <small>.nais/fleet/</small>
+      <span :class="{ on: $clicks === 0 }">studio-designer.yaml</span>
+      <span :class="{ on: $clicks === 1 }">studio-api.yaml</span>
+      <small>.github/workflows/</small>
+      <span :class="{ on: $clicks >= 2 }">fleet.yaml</span>
+    </nav>
+    <main class="repo-file">
+<div v-if="$clicks === 0">
+<p class="repo-cap">Agentprofil: hva agenten får gjøre, på vegne av personen</p>
+
+```yaml
+apiVersion: fleet.nav.no/v1alpha1
+kind: AgentProfile
+metadata: {name: studio-designer, namespace: aksel}
+spec:
+  principal: Delegated   # På vegne av person
+  grants:
+    - serverRef: {group: fleet.nav.no, kind: MCPServer,
+                  namespace: aksel, name: aksel-mcp}
+      allowedTools: [hent_komponent, sok_ikoner]
+      maxRisk: Read      # skriving kommer
+  quota: {maxInFlight: 4, requestsPerMinute: 30}
+```
+
+</div>
+<div v-else-if="$clicks === 1">
+<p class="repo-cap">App-tilgang: appen studio-api får bruke profilen</p>
+
+```yaml
+apiVersion: fleet.nav.no/v1alpha1
+kind: WorkloadBinding
+metadata: {name: studio-api, namespace: aksel}
+spec:
+  profileRef: {name: studio-designer}
+  workloads:
+    - {cluster: dev-gcp, namespace: aksel, app: studio-api}
+```
+
+</div>
+<div v-else>
+<p class="repo-cap">Deploy: én jobb, som nais/deploy</p>
+
+```yaml
+jobs:
+  fleet:
+    uses: navikt/copilot/.github/workflows/fleet-deploy.yaml@v1
+    with: {cluster: dev-gcp}
+    permissions: {id-token: write, contents: read}
+```
+
+</div>
+    </main>
+  </div>
+</BrowserWindow>
+<p class="repo-foot">PR gir prøvekjøring · main publiserer</p>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
+
+<style>
+.repo-win { height: 19rem !important; width: 980px; max-width: 100%; margin: 0 auto; }
+.repo-win .bw-body { font-size: 0.85rem !important; }
+.repo-grid { grid-template-columns: 210px 1fr !important; }
+.repo-tree { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; gap: 0.2rem !important; }
+.repo-tree .dim { color: #94a3b8; }
+.repo-file { padding: 0.9rem 1.1rem; }
+.repo-cap { font-size: 0.85rem !important; font-weight: 600; margin: 0 0 0.5rem 0 !important; color: #0f172a; }
+.repo-file pre { font-size: 0.78rem !important; line-height: 1.45 !important; margin: 0 !important; }
+.repo-foot { text-align: center; font-size: 0.85rem; color: #64748b; margin-top: 0.9rem; }
+</style>
+
+<!--
+- Nå går vi fra brukeren til utvikleren i Aksel Studio. Klikk gjennom de tre filene. Navnene (aksel, studio-api, aksel-mcp og verktøyene) er oppdiktet
+- Agentprofilen: «På vegne av person» (Delegated), hvilke MCP-servere og verktøy, høyeste risiko og kvote. Agenten kan aldri mer enn personen. En profil «På vegne av person» kan i dag bare få maxRisk: Read. Skriveverktøy som lagre_prototype kommer
+- App-tilgang knytter appen studio-api i Nais til profilen. fleet-control slår opp klient-ID-en selv; teamet skriver den ikke
+- Workflowen er én jobb med cluster: dev-gcp. En PR gir prøvekjøring med svaret i sjekken, main publiserer. Prod er stengt til vi åpner det
+- En i teamet publiserer endringene alene, som i Nais. En ny app krever team copilot, og et annet teams MCP-server krever samtykke fra det teamet. Ingen godkjenner sin egen endring
+- Modell og budsjett per profil står ikke i profilen ennå. Budsjettet for en økt settes av Fleet
+- Overgang: «Når profilen er publisert, kan appen starte en agentøkt.»
+-->
+
+---
+layout: default
+clicks: 1
+---
+
+::header::
+<h1 class="text-3xl font-bold">Appen starter en agentøkt</h1>
+<p class="subtitle">Personens ferske token og én POST <span class="chip green align-middle ml-2">API bygget</span> <span class="chip amber align-middle">kjøring kommer</span></p>
+
+::default::
+<div class="dev-one">
+
+```http
+POST /apis/fleet.nav.no/v1alpha1/namespaces/aksel/agentsessions
+Authorization: Bearer <OBO-token for Ola, aud fleet-control>
+
+{"kind": "AgentSession",
+ "metadata": {"name": "designokt-7"},
+ "spec": {"agentProfile": {"kind": "AgentProfile", "name": "studio-designer"},
+          "message": {"text": "Lag en prototype av skjemaet"}}}
+```
+
+<div v-click>
+
+```http
+201 Created
+{"status": {"conditions": [{"type": "Running", "status": "True"}],
+            "runs": 1, "lastEventID": "1", "traceID": "…"}}
+```
+
+</div>
+</div>
+<p class="footnote tight">Nytt token ved hver handling. Fleet lagrer ingen refresh-token.</p>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
+
+<style>
+.dev-one { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.8rem; }
+.dev-one pre { font-size: 0.8rem !important; line-height: 1.45 !important; margin: 0 !important; }
+</style>
+
+<!--
+- 1: Ola er logget inn i Aksel Studio. studio-api bytter Olas token (OBO) til et token for fleet-control
+- 2: studio-api sender POST med profilen og første melding, og kan sette en tittel. Idempotency-Key på denne ruten kommer. Vedlegg støttes ikke ennå
+- 3: fleet-control sjekker App-tilgangen og at profilen er publisert. Så bytter fleet-control tokenet videre til fleet-gateway og lagrer det kryptert på kjøringen. Tokenet lever aldri lenger enn kjøringen
+- Klikk: svaret er økten med status Running (en kjøring er i kø eller går). Svaret har også createdBy (personen) og orderer (appen). Navnet er unikt i namespacet; et navn som finnes, gir 409
+- API-et for økter finnes i fleet-control. Selve kjøringen i fleet-runtime kommer: runtime er satt på pause
+- Overgang: «Appen åpner så strømmen til chatten.»
+-->
+
+---
+layout: default
+clicks: 1
+---
+
+::header::
+<h1 class="text-3xl font-bold">Strømmen tilbake til chatten</h1>
+<p class="subtitle">SSE med Last-Event-ID, så appen kan koble til igjen <span class="chip green align-middle ml-2">strøm bygget</span> <span class="chip amber align-middle">de fleste typer kommer</span></p>
+
+::default::
+<div class="dev-two">
+<div>
+
+```http
+GET …/agentsessions/designokt-7/events
+Accept: text/event-stream
+Last-Event-ID: 41
+
+id: 42
+data: {"type": "message.completed", …}
+
+id: 43
+data: {"type": "run.finished",
+       "data": {"reason": "BudgetExceeded"}}
+```
+
+</div>
+<div v-click class="ev">
+  <p><b>Tekst</b> til chatten</p>
+  <p><b>Status:</b> Running (går), InputRequired (venter på svar), Idle (i ro)</p>
+  <p><b>Stopp:</b> vis årsaken fra hendelsen, ikke fra teksten agenten skriver</p>
+  <p class="ev-note">Bygget nå: message.completed og session.closed. Resten kommer.</p>
+</div>
+</div>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
+
+<style>
+.dev-two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.75rem; max-width: 1050px; margin: 0 auto; align-items: center; }
+.dev-two pre { font-size: 0.8rem !important; line-height: 1.45 !important; margin: 0 !important; }
+.ev p { font-size: 1rem; margin: 0 0 0.9rem 0; line-height: 1.4; }
+.ev-note { color: #b45309; font-size: 0.85rem !important; }
+</style>
+
+<!--
+- Uten Accept: text/event-stream gir samme sti en JSON-side for apper som poller
+- Hver hendelse har en ID som bare vokser per økt. Hendelsene lagres før de sendes. Appen sender Last-Event-ID (eller ?after=) og får alt etter. Rammene er id: og data:, og typen står i JSON-en
+- Strømmen lukkes etter session.closed, når personens token går ut, og når tilgangen forsvinner. Appen kobler til med nytt token og siste ID. Ukjente typer ignoreres
+- Hendelsestyper i designet: message.started/delta/completed, tool.call.started/completed, session.status, run.started/finished, input.requested/resolved, artifact.created, usage, error og session.closed. Bygget nå: message.completed og session.closed. Resten kommer, også input.requested
+- source sier hvem som melder: Harness (bare visning) eller Fleet. Det som teller for revisjon, kostnad og godkjenning, kommer fra Fleet
+- Designet sier 410 EventsExpired når appen ber om en ID som er slettet. Det er ikke bygget ennå
+- Resultat (kommer): tekst, filer (artefakter) og MCP-kall, som en lagret prototype. En PR er én type. Ruter for å liste og hente artefakter er ikke bygget ennå
+- Stopp-årsaker for kjøringen: Interrupted, DeadlineExceeded, BudgetExceeded, KillSwitch, SandboxRejected, HarnessError, TokenUnavailable. En kjøring prøves aldri på nytt; brukeren sender en ny melding
+- Pause lukker ikke økten; den blir Idle, og nye meldinger gir 503 til Pause er av. Økten lukkes med årsak: Completed, Cancelled, Killed, KillSwitch, IdleExpired, LifetimeExpired, BudgetExceeded, ProfileRevoked, ProfileChanged. Avbryt (interruption) og avslutt (termination) finnes i fleet-control i dag
+- Tekst og verktøykall fra agenten kommer når runtime tas opp igjen
+- Overgang: «Hva skjer når Ola svarer, eller agenten vil skrive?»
+-->
+
+---
+layout: default
+clicks: 1
+---
+
+::header::
+<h1 class="text-3xl font-bold">Godkjenning skjer i appen</h1>
+<p class="subtitle">Skrivekall stopper i gatewayen, Ola svarer i Aksel Studio <span class="chip amber align-middle ml-2">godkjenning kommer</span></p>
+
+::default::
+<div class="dev-two appr">
+<svg class="sq" viewBox="0 0 470 250" role="img" aria-label="Sekvens: agenten vil kalle lagre_prototype (kommer). fleet-gateway stopper kallet og lager en forespørsel. Aksel Studio viser den, Ola godkjenner, studio-api sender beslutningen med Olas ferske token, og en ny kjøring sender kallet til aksel-mcp én gang.">
+  <g class="lbl"><text x="40" y="16">Ola</text><text x="135" y="16">studio-api</text><text x="250" y="16">fleet-control</text><text x="345" y="16">gateway</text><text x="430" y="16">aksel-mcp</text></g>
+  <g class="life"><line x1="40" y1="24" x2="40" y2="245"/><line x1="135" y1="24" x2="135" y2="245"/><line x1="250" y1="24" x2="250" y2="245"/><line x1="345" y1="24" x2="345" y2="245"/><line x1="430" y1="24" x2="430" y2="245"/></g>
+  <g class="m">
+    <line x1="345" y1="48" x2="430" y2="48" class="x"/><text x="388" y="42">skrivekall</text>
+    <line x1="345" y1="74" x2="250" y2="74"/><text x="297" y="68">stopper kallet</text>
+    <line x1="250" y1="100" x2="135" y2="100"/><text x="192" y="94">input.requested</text>
+    <line x1="135" y1="126" x2="40" y2="126"/><text x="88" y="120">viser i Studio</text>
+    <line x1="40" y1="152" x2="135" y2="152"/><text x="88" y="146">Godkjenn</text>
+    <line x1="135" y1="178" x2="250" y2="178"/><text x="192" y="172">ferskt token</text>
+    <line x1="250" y1="204" x2="345" y2="204"/><text x="297" y="198">ny kjøring</text>
+    <line x1="345" y1="230" x2="430" y2="230"/><text x="388" y="224">én gang</text>
+  </g>
+</svg>
+<div v-click>
+
+```http
+POST …/inputrequests/{id}/decision
+Authorization: Bearer <ferskt token for Ola>
+
+{"decision": "Approve",
+ "argumentsHash": "9f2c…"}
+```
+
+<p class="appr-note">Sluttbrukeren går aldri til /fleet.</p>
+</div>
+</div>
+
+::footer::
+<span class="font-mono text-sm opacity-70">nav-fleet · gjeldende retning</span>
+
+<style>
+.dev-two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.75rem; max-width: 1050px; margin: 0 auto; align-items: center; }
+.dev-two pre { font-size: 0.8rem !important; line-height: 1.45 !important; margin: 0 !important; }
+.sq { width: 100%; height: auto; font-family: Inter, sans-serif; }
+.sq .lbl text { font-size: 13px; font-weight: 600; text-anchor: middle; fill: var(--nais-heading, #0f172a); }
+.sq .life line { stroke: #cbd5e1; stroke-dasharray: 3 3; }
+.sq .m line { stroke: #0067c5; stroke-width: 1.4; }
+.sq .m line.x { stroke: #c30000; stroke-dasharray: 4 3; }
+.sq .m text { font-size: 12px; text-anchor: middle; fill: #334155; }
+.appr-note { margin-top: 0.9rem; font-size: 1rem; }
+</style>
+
+<!--
+- Mellom kjøringene kjører ingenting, og det finnes ikke noe token lagret. Økten er Idle
+- Ny melding: POST messages med ferskt token gir 202 og en ny kjøring i samme økt. Mens en kjøring går (RunInProgress) eller en godkjenning venter (Conflict), gir den 409
+- Skrivekall (kommer): agenten kaller lagre_prototype. fleet-gateway stopper kallet og lager en forespørsel. Kjøringen avsluttes, og økten går til InputRequired. Ingen gateway lager forespørsler ennå
+- Studio viser verktøy, argumenter og hvem som spør i sitt eget grensesnitt. Argumentene hentes fra lista over inputrequests
+- Klikk: Ola godkjenner. studio-api sender beslutningen med Olas eget ferske token og hashen av argumentene, så Ola godkjenner nøyaktig det som ble vist
+- En ny kjøring sender det lagrede kallet, ikke modellen. Gatewayen slipper det gjennom én gang
+- «På vegne av person»: personen bak økten godkjenner. «På vegne av team»: et medlem av teamet, med eget token
+- Beslutnings-API-et finnes i fleet-control. At gatewayen stopper MCP-kall fra en kjøring, kommer
 - Overgang: «Hvor står vi i dag, og hvordan tar vi dette videre?»
 -->
 
