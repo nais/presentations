@@ -7,10 +7,9 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege: PR jobs read only; deploy alone may write to Pages.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # PR runs get one group per ref and replace each other; only deploy shares «pages».
 concurrency:
@@ -77,6 +76,9 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -122,6 +124,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     needs: [check, build]
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     name: Deploy
     steps:
       - name: Deploy to GitHub Pages
