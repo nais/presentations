@@ -287,6 +287,11 @@ pre,
   color: #b45309;
 }
 
+.chip.red {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
 .chip.slate {
   background: var(--nais-surface);
   color: #475569;
