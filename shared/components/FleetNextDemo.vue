@@ -14,18 +14,22 @@
 
 export async function POST(req: Request) {
   const { navn, text } = await req.json()
-  const obo = await requestOboToken(getToken(req)!, FLEET_AUDIENCE)
+  const obo = await requestOboToken(
+    getToken(req)!, FLEET_AUDIENCE)
   const res = await fetch(FLEET + SESSIONS, {
     method: 'POST',
     headers: {
       Authorization: \`Bearer \${obo.token}\`,
       'Idempotency-Key': req.headers.get('Idempotency-Key')!,
     },
-    body: JSON.stringify({ kind: 'AgentSession',
+    body: JSON.stringify({
+      kind: 'AgentSession',
       metadata: { name: navn },
-      spec: { agentProfile: PROFIL, message: { text } } }),
+      spec: { agentProfile: PROFIL, message: { text } },
+    }),
   })
-  return Response.json(await res.json(), { status: res.status })
+  return Response.json(await res.json(),
+    { status: res.status })
 }`,
     },
     {
@@ -38,29 +42,31 @@ export function Chat({ navn }: { navn: string }) {
     const src = new EventSource(\`/api/agent/\${navn}/events\`)
     src.onmessage = (m) => {
       const e = JSON.parse(m.data)
-      if (e.type === 'input.requested') setRequest(e.data)
-      if (e.type === 'message.completed') addMessage(e.data)
-      if (e.type === 'session.closed') setClosed(e.data.reason)
+      const on = (t: string) => e.type === t
+      if (on('input.requested')) setRequest(e.data)
+      if (on('message.completed')) addMessage(e.data)
+      if (on('session.closed')) setClosed(e.data.reason)
     }
     return () => src.close()
   }, [navn])
 
   const approve = (id: string) =>
-    fetch(\`/api/agent/\${navn}/inputrequests/\${id}/decision\`, {
+    fetch(\`/api/agent/\${navn}/decision/\${id}\`, {
       method: 'POST',
       headers: { 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify({ decision: 'approve' }),
     })
 
   return <AgentChat messages={messages} onSend={send}>
-    {request && <ApprovalCard request={request} onApprove={approve} />}
+    {request && <ApprovalCard request={request}
+      onApprove={approve} />}
   </AgentChat>
 }`,
     },
   ]
 
   // click -> [file index, first line, last line] (1-based)
-  const steps = [null, [0, 5, 15], [1, 4, 6], [1, 7, 7], [1, 14, 19], [1, 8, 8]]
+  const steps = [null, [0, 5, 18], [1, 4, 6], [1, 8, 8], [1, 15, 20], [1, 9, 9]]
   const step = computed(() => steps[Math.min($clicks.value, steps.length - 1)])
 
   const lines = files.flatMap((f, fi) => [
@@ -143,10 +149,10 @@ export function Chat({ navn }: { navn: string }) {
 </template>
 
 <style>
-  .fnd { position: relative; display: grid; grid-template-columns: 1.45fr 1fr; gap: 2rem; max-width: 1160px; margin: 0 auto; }
+  .fnd { position: relative; display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; max-width: 1160px; margin: 0 auto; }
   .fnd .editor-window, .fnd .browser-window { height: 20rem; }
   .fnd-code, .fnd-chat { height: 100%; overflow: auto; scrollbar-width: thin; scrollbar-color: #94a3b8 transparent; }
-  .fnd-code { font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.55; padding-bottom: 6rem; }
+  .fnd-code { font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.55; font-variant-ligatures: none; padding-bottom: 6rem; }
   .fnd-file { position: sticky; top: 0; z-index: 1; padding: 0.15rem 0.8rem; font-size: 11px; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
   .fnd-line { display: flex; white-space: pre; transition: background 0.4s, opacity 0.4s; }
   .fnd-line.dim { opacity: 0.45; }
