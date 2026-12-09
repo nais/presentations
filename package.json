@@ -19,7 +19,7 @@
     "check": "pnpm -r check",
     "shot": "scripts/shot.sh",
     "layout:check": "scripts/layout-check.sh",
-    "test:layout-check": "scripts/test/layout-check.test.sh",
+    "test:layout-check": "scripts/test/layout-check.test.sh && scripts/test/layout-check-guards.test.sh",
     "lint:words": "scripts/lint-words.sh",
     "test:scripts": "scripts/test/lint-words.test.sh"
   },

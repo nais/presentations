@@ -17,10 +17,23 @@ if [ ${#decks[@]} -eq 0 ]; then
   fi
 fi
 [ ${#decks[@]} -gt 0 ] || { echo "layout-check: no changed decks"; exit 0; }
-port=3092; rc=0
+pidfile=$(mktemp)
+# Always stop Chrome and the Slidev server, also when node is killed before its own cleanup.
+cleanup() {
+  [ -n "${node_pid:-}" ] && kill "$node_pid" 2>/dev/null
+  while read -r p; do [ -n "$p" ] && kill -- "-$p" 2>/dev/null; done <"$pidfile"
+  rm -f "$pidfile"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+port=${PORT:-3092}; rc=0
 for d in "${decks[@]}"; do
   [ -f "presentations/$d/slides.md" ] || continue
-  PORT=$port node scripts/layout-check.mjs "presentations/$d" "${out[@]}" || rc=1
+  LAYOUT_PIDFILE=$pidfile PORT=$port node scripts/layout-check.mjs "presentations/$d" "${out[@]}" &
+  node_pid=$!
+  wait "$node_pid" || rc=1
+  node_pid=
   port=$((port + 2))
 done
 exit $rc
