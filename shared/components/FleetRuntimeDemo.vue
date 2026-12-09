@@ -172,9 +172,9 @@
   <div class="frd fl-panel">
     <div class="fl-top"><span class="fl-live" /> eget GKE-cluster · fleet-runtime</div>
     <div class="frd-head">
-      <span class="fl-label">AGENTJOBBER</span>
+      <span class="fl-label">AGENTØKTER</span>
       <span class="frd-meta"
-        >{{ DOTS }} jobber · <b class="fl-num r">{{ count('running') }}</b> kjører ·
+        >{{ DOTS }} kjøringer · <b class="fl-num r">{{ count('running') }}</b> kjører ·
         <b class="fl-num w">{{ count('resuming') }}</b> våkner ·
         <b class="fl-num s">{{ count('suspending') }}</b> pauses</span
       >
@@ -197,7 +197,7 @@
       ><i />
     </div>
     <div class="frd-head">
-      <span class="fl-label">KLARE WORKER-PODER</span
+      <span class="fl-label">KLARE ARBEIDERE</span
       ><span class="frd-meta">{{ workers.length }} poder · én jobb hver</span>
     </div>
     <div class="frd-pods">

@@ -287,6 +287,11 @@ pre,
   color: #b45309;
 }
 
+.chip.red {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
 .chip.slate {
   background: var(--nais-surface);
   color: #475569;
@@ -2591,4 +2596,15 @@ pre,
 
 .fl-win.fl-short {
   height: 17.5rem;
+}
+
+/* Trafikklys: grønn = bygget, gul = senere/under arbeid, rød = usikkert. */
+.chip.green::before,
+.chip.amber::before,
+.chip.red::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: currentColor;
 }

@@ -55,6 +55,7 @@ const cleanup = () => {
 };
 process.on("exit", cleanup);
 process.on("SIGINT", () => process.exit(130));
+process.on("SIGTERM", () => process.exit(143));
 
 // A server already on the port would be checked instead of this deck.
 const busy = await fetch(`http://localhost:${port}`, {
@@ -92,6 +93,9 @@ kids.push(
     { detached: true, stdio: "ignore" },
   ),
 );
+// The shell wrapper kills these if this process dies without running its exit handler.
+if (process.env.LAYOUT_PIDFILE)
+  writeFileSync(process.env.LAYOUT_PIDFILE, kids.map((k) => k.pid).join("\n") + "\n", { flag: "a" });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(url) {
@@ -214,16 +218,77 @@ const inspect = String.raw`(() => {
 })()`;
 
 const deck = basename(dir);
+const stepMs = Number(process.env.STEP_TIMEOUT_MS || 15000);
+const deckMs = Number(process.env.DECK_TIMEOUT_MS || 480000);
+let where = "start";
+// A hang is a finding, never a silent pass.
+setTimeout(() => {
+  console.log(`${deck} ${where}: tidsavbrudd for hele dekket etter ${deckMs / 1000}s`);
+  process.exit(1);
+}, deckMs).unref();
+const timed = (p, label, ms = stepMs) =>
+  Promise.race([
+    p,
+    new Promise((_, rej) =>
+      setTimeout(() => rej(Object.assign(new Error(label), { timeout: true })), ms),
+    ),
+  ]);
+// The first load of a fresh server waits for Vite to optimise deps, and Vite can reload
+// the page meanwhile, which leaves an in-flight evaluate hanging. Give it more time and one retry.
+const firstMs = Number(process.env.FIRST_LOAD_TIMEOUT_MS || 60000);
 if (out) mkdirSync(out, { recursive: true });
-await open(1, 0);
-const total = await evaluate("window.__slidev__.nav.total");
+let total;
+try {
+  where = "slide 1 klikk 0";
+  for (let tries = 2; ; tries--) {
+    try {
+      await timed(open(1, 0), where, firstMs);
+      total = await timed(evaluate("window.__slidev__.nav.total"), where);
+      break;
+    } catch (e) {
+      if (!e.timeout || tries <= 1) throw e;
+    }
+  }
+} catch (e) {
+  if (!e.timeout) throw e;
+  console.log(`${deck} slide 1 klikk 0: tidsavbrudd etter ${firstMs / 1000}s`);
+  process.exit(1);
+}
 let failures = 0;
+let timeouts = 0;
+const timeoutFinding = (n, c) => {
+  console.log(`${deck} slide ${n} klikk ${c}: tidsavbrudd etter ${stepMs / 1000}s`);
+  failures++;
+  // Several hangs in a row: the page is stuck, stop instead of waiting for the deck timeout.
+  if (++timeouts >= 3) {
+    console.log(`${deck}: ${timeouts} tidsavbrudd på rad, avbryter`);
+    process.exit(1);
+  }
+};
 for (let n = 1; n <= total; n++) {
-  await open(n, 0);
-  const clicksTotal = await evaluate("window.__slidev__.nav.clicksTotal");
+  where = `slide ${n} klikk 0`;
+  let clicksTotal = 0;
+  try {
+    await timed(open(n, 0), where);
+    clicksTotal = await timed(evaluate("window.__slidev__.nav.clicksTotal"), where);
+  } catch (e) {
+    if (!e.timeout) throw e;
+    timeoutFinding(n, 0);
+    continue;
+  }
   for (let c = 0; c <= clicksTotal; c++) {
-    if (c > 0) await open(n, c);
-    const problems = await evaluate(inspect);
+    where = `slide ${n} klikk ${c}`;
+    if (process.env.LAYOUT_DEBUG) console.error(`${deck} ${where}`);
+    let problems;
+    try {
+      if (c > 0) await timed(open(n, c), where);
+      problems = await timed(evaluate(inspect), where);
+      timeouts = 0;
+    } catch (e) {
+      if (!e.timeout) throw e;
+      timeoutFinding(n, c);
+      continue;
+    }
     if (out) {
       const { data } = await send("Page.captureScreenshot", { format: "png" });
       writeFileSync(

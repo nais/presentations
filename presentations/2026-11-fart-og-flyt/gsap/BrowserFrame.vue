@@ -31,8 +31,11 @@
       <main>
         <div v-if="crumbs.length" class="crumbs">
           <template v-for="(c, i) in crumbs" :key="c">
-            <span :class="{ cur: i === crumbs.length - 1 }">{{ c }}</span
-            ><span v-if="i < crumbs.length - 1" class="slash">/</span>
+            <span :class="{ cur: i === crumbs.length - 1 }">{{ c }}</span><span
+              v-if="i < crumbs.length - 1"
+              class="slash"
+              >/</span
+            >
           </template>
         </div>
         <slot />

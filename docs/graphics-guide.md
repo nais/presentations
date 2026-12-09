@@ -10,6 +10,7 @@ For agents and humans who build figures, Vue diagram components (for example `sh
 - **One icon family, one formation.** Related icons share position, shape and size (8e9a0ed).
 - **Self-hosted fonts**, so the deck renders the same offline and in screenshots (32da087).
 - **Reuse with props** instead of copying a component and hardcoding text (transcript 6271dcbb, 2026-11-14).
+- **Step 1 shows at once.** A slide with clicks never opens with everything greyed out: click 0 shows the first step, later steps come on click (PR #16).
 
 ## Recurring failures and their guard
 
