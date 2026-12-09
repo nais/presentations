@@ -40,6 +40,12 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
+      - name: Vocabulary lint
+        run: pnpm lint:words
+
+      - name: Test check scripts
+        run: pnpm test:scripts
+
   layout:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
